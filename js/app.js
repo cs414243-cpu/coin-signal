@@ -1183,7 +1183,7 @@ function trackCard() {
   const hist = wc && wb ? `<p class="small">回測（${wc.start.slice(0, 4)} 年起，每天只用當天以前的資料，BTC、ETH 各半）：照建議年化 ${pct(wc.cagr)}、最慘時虧 ${pctS(-wc.maxdd, 0)}；一直抱著年化 ${pct(wb.cagr)}、最慘時虧 ${pctS(-wb.maxdd, 0)}。猜漲跌的準確度 ${pct0(wc.hit)}，跟丟銅板差不多。</p>` : '';
   return `<section class="card track" id="track">
     <h2>預測成績單</h2>
-    <p class="small" id="track-rec">${TBR.recordLine(ch, first ? closeMD(first) : '', nDays, first ? closeMD(addDays(first, 7)) : '')}</p>
+    <p class="small" id="track-rec">${TBR.recordLine(ch, first ? closeMD(first) : '', nDays, first ? closeMD(addDays(first, 7)) : '', TRUST?.forecasts)}</p>
     <div class="kpis two">
       <div><div class="label">虛擬投資：照建議</div><div class="num sm">${ret(ch)}</div></div>
       <div><div class="label">虛擬投資：一直抱著</div><div class="num sm">${ret(b)}</div></div>

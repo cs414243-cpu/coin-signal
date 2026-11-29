@@ -6,10 +6,17 @@
 // simplified summary disclosure); Loewenstein, Sunstein & Golman 2014 Annu. Rev. Econ. 6:391–419 (doi 10.1146/annurev-economics-080213-041341).
 
 /** Visible record line. ch = LIVE.track.champion, firstMD = closeMD(first), nDays = live days so far. */
-export function recordLine(ch, firstMD, nDays, firstAnswerMD) {
+export function recordLine(ch, firstMD, nDays, firstAnswerMD, F) {
   if (!ch) return '';
   const n = ch.n_forecasts || 0, ns = ch.scores?.n || 0;
   const ans = ns ? `已對答案 ${ns} 筆` : `第一次對答案在 ${firstAnswerMD || '—'}`;
+  // v103: when the ledger has missed days (F = trust.json forecasts), say so instead of 「每天記錄、第 N 天」 (N counted logged days only).
+  const miss = Array.isArray(F?.missing_days) ? F.missing_days : [];
+  if (miss.length && F.last_asof) {
+    const am = s => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+    const list = miss.length <= 3 ? `（${miss.map(am).join('、')}）` : '';
+    return `從 ${firstMD || '—'} 開始每天早上記錄、記錄後不能修改；到 ${am(F.last_asof)} 有 ${miss.length} 個早上沒記到${list}，沒跑的日子事後不能補——所以是 ${nDays} 天、${n} 筆（兩個幣合計；${ans}）。`;
+  }
   return `從 ${firstMD || '—'} 開始每天記錄、記錄後不能修改（第 ${nDays} 天、${n} 筆，兩個幣合計；${ans}）。`;
 }
 

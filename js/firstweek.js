@@ -42,7 +42,7 @@ export function headline(T, champ = 'trend_vt@1', base = 'baseline@1') {
   if (!c || !b) return null;
   const rank = T.rows.findIndex(r => r.model === champ) + 1;
   const vs = c.brier < b.brier ? '比「基準」好一點' : c.brier > b.brier ? '比「基準」差一點' : '和「基準」一樣';
-  return `已經對答案：5 個方法誰說得比較準？現在用的方法第 ${rank} 名、${vs}——但只有 ${T.days.length} 天的預測（${T.n} 筆），還看不出來`;
+  return `已經對答案：5 個方法誰說得比較準？現在用的方法第 ${rank} 名、${vs}——但只有 ${T.days.length} 天的預測（5 個方法、兩個幣合計 ${T.n} 筆），還看不出來`;
 }
 
 /** Collapsed block for the scorecard. T = table(), BN = briernoise.json. */

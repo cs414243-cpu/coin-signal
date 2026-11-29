@@ -40,6 +40,18 @@ export function gapText(V, need) {
   return `因為中間缺了 ${G.missing_n} 天（沒跑的日子事後不能補記），第 ${need} 天的預測要到 ${esc(G.last_needed_asof)} 才會有（假設 ${esc(G.assumes_no_more_gaps_after)} 之後不再缺日），${esc(G.scored_by)} 收盤（台北 ${closeMD(G.scored_by)} 08:00）到期；所以最早是 <strong>${md(G.earliest_review)}（週一）09:00 的檢討</strong>才可能換冠軍——${G.delay_weeks > 0 ? `比不缺日時（${md(G.earliest_review_no_gap)}）晚了 ${G.delay_weeks} 週` : `跟不缺日時同一天，還沒被延後`}；之後${G.slack_days > 0 ? `再缺 ${G.slack_days + 1} 天以上` : '只要再缺 1 天'}就會再晚一週。`;
 }
 
+/** v103: 每天幾點更新好 — R = trust.json forecasts.runs (ledger created_at, Taipei). '' when missing. */
+export function runLine(R) {
+  if (!R || !(R.n_mornings > 0) || !Array.isArray(R.rows)) return '';
+  const md = s => { const d = new Date(s + 'T00:00:00Z'); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+  const ok = R.n_written - (R.n_late || 0);
+  const times = R.earliest ? (R.earliest === R.latest ? `都在 ${R.earliest}` : `在 ${R.earliest}～${R.latest} 之間（中間 ${R.median}）`) : '';
+  const late = R.n_late > 0 ? `；${R.n_late} 次晚到 09:00 以後才寫好` : '';
+  const miss = R.n_missed > 0 ? `；<strong>${R.n_missed} 個早上沒有更新</strong>（${R.missed_mornings.map(md).join('、')}，${R.n_missed > 1 ? '那幾天' : '那天'}的每日預測沒跑成，事後不能補記）` : '，沒有漏掉';
+  const tip = R.latest && R.latest < '09:00' ? `所以早上 ${R.latest.slice(0, 2) === '08' && R.latest < '08:40' ? '8:40' : '9:00'} 以後打開，看到的應該就是當天的建議（網站要等 GitHub 更新，可能再晚幾分鐘）；` : '';
+  return `<p id="trust-runs"><strong>每天幾點更新好：</strong>最近 ${R.n_mornings} 個早上（${md(R.rows[0]?.morning || R.from_asof)}～${md(R.rows[R.rows.length - 1]?.morning || R.to_asof)}），${ok} 次${times}寫進帳本${late}${miss}。${tip}到 9:00 還是前一天的，首頁會出現黃色提醒「先別照做」。<span class="muted small">（時間是帳本每筆自己記的寫入時間，台北時間。）</span></p>`;
+}
+
 async function sha256hex(str) {
   const b = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -100,6 +112,7 @@ export function trustCard(T, live, now, dev) {
     <p class="small muted">第一天的虧損就是買進的手續費和台幣溢價（還沒有價格變動）。</p>` : '<p>虛擬投資：尚無實盤紀錄。</p>';
   return `<section class="card" id="trust"><h2>預測新鮮度與紀錄可信度</h2>
     <p><strong>新鮮度：</strong>${fresh}。晚 1 天首頁會出現黃色提醒、晚 2 天以上變紅色，都寫「先別照做」。</p>
+    ${runLine(F.runs)}
     <p><strong>雜湊鏈：</strong>${T.chain_ok ? '✅ 建置時驗證通過' : '❌ 建置時驗證沒通過'}（用每日預測同一套檢查 <code>forecast/common.py</code> 的 <code>verify_chain</code>＋<code>verify_forecast_frames</code>）；${T.frames.ok ? '每筆預測的計算框架雜湊都符合' : `框架雜湊不符：${esc(T.frames.error || '')}`}；${T.models_frozen.ok ? `${T.models_frozen.n} 個模型的程式碼都和登記時的 sha256 相同（凍結，沒被改過）` : '❌ 有模型程式碼和登記時不同'}。</p>
     <p id="trust-dev">${devLine}</p>
     <div class="scroll"><table class="bt"><thead><tr><th>帳本檔</th><th>筆數</th><th>建置時</th><th>這支手機</th><th>最後雜湊</th></tr></thead><tbody>${fileRows}</tbody></table></div>

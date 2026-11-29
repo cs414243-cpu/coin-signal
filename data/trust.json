@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T00:38:04Z",
+ "generated_at": "2026-11-29T16:53:35Z",
  "schema": 1,
  "files": {
   "forecasts.jsonl": {
@@ -86,7 +86,97 @@
   "missing_days": [
    "2026-11-26",
    "2026-11-27"
-  ]
+  ],
+  "runs": {
+   "window": 14,
+   "from_asof": "2026-11-15",
+   "to_asof": "2026-11-28",
+   "n_mornings": 14,
+   "n_written": 12,
+   "n_missed": 2,
+   "missed_mornings": [
+    "2026-11-27",
+    "2026-11-28"
+   ],
+   "earliest": "08:28",
+   "latest": "08:37",
+   "median": "08:31",
+   "n_late": 0,
+   "rows": [
+    {
+     "asof": "2026-11-15",
+     "morning": "2026-11-16",
+     "written_tpe": "08:32",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-16",
+     "morning": "2026-11-17",
+     "written_tpe": "08:30",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-17",
+     "morning": "2026-11-18",
+     "written_tpe": "08:29",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-18",
+     "morning": "2026-11-19",
+     "written_tpe": "08:31",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-19",
+     "morning": "2026-11-20",
+     "written_tpe": "08:31",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-20",
+     "morning": "2026-11-21",
+     "written_tpe": "08:30",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-21",
+     "morning": "2026-11-22",
+     "written_tpe": "08:29",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-22",
+     "morning": "2026-11-23",
+     "written_tpe": "08:31",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-23",
+     "morning": "2026-11-24",
+     "written_tpe": "08:28",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-24",
+     "morning": "2026-11-25",
+     "written_tpe": "08:34",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-25",
+     "morning": "2026-11-26",
+     "written_tpe": "08:37",
+     "same_morning": true
+    },
+    {
+     "asof": "2026-11-28",
+     "morning": "2026-11-29",
+     "written_tpe": "08:31",
+     "same_morning": true
+    }
+   ]
+  }
  },
  "scores": {
   "n": 120,
