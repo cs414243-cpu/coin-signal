@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T00:31:35Z",
+ "generated_at": "2026-11-29T00:38:04Z",
  "schema": 1,
  "files": {
   "forecasts.jsonl": {
@@ -99,7 +99,17 @@
   "first_score_due": "2026-11-17",
   "last_needed_asof": "2027-01-04",
   "scored_by": "2027-01-11",
-  "days_logged": 17
+  "days_logged": 17,
+  "gap_adjusted": {
+   "missing_n": 2,
+   "last_needed_asof": "2027-01-06",
+   "scored_by": "2027-01-13",
+   "earliest_review": "2027-01-18",
+   "earliest_review_no_gap": "2027-01-18",
+   "delay_weeks": 0,
+   "slack_days": 4,
+   "assumes_no_more_gaps_after": "2026-11-28"
+  }
  },
  "paper": {
   "start_twd": 1000000,

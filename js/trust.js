@@ -32,6 +32,14 @@ export function topLine(live, trust, now, dev) {
   return `<p class="stale stale-${s.level}" id="fc-stale" data-level="${s.level}" data-missed="${s.missed ?? ''}">${s.level === 'red' ? '⛔' : '⚠️'} 預測資料已 ${n} 天沒更新，先別照做${asof ? `（下面還是 ${closeMD(asof)} 早上的建議）` : ''}。</p>`;
 }
 
+/** v102: the earliest-review sentence, corrected for days the ledger actually missed (missed days are never back-filled). */
+export function gapText(V, need) {
+  const G = V?.gap_adjusted;
+  if (!G || !(G.missing_n > 0)) return `照每天記錄、不缺日，最早要等第 ${need} 天（${esc(V.last_needed_asof)}）的預測在 ${esc(V.scored_by)} 收盤（台北 ${closeMD(V.scored_by)} 08:00）到期之後的週檢討。`;
+  const md = s => { const d = new Date(s + 'T00:00:00Z'); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+  return `因為中間缺了 ${G.missing_n} 天（沒跑的日子事後不能補記），第 ${need} 天的預測要到 ${esc(G.last_needed_asof)} 才會有（假設 ${esc(G.assumes_no_more_gaps_after)} 之後不再缺日），${esc(G.scored_by)} 收盤（台北 ${closeMD(G.scored_by)} 08:00）到期；所以最早是 <strong>${md(G.earliest_review)}（週一）09:00 的檢討</strong>才可能換冠軍——${G.delay_weeks > 0 ? `比不缺日時（${md(G.earliest_review_no_gap)}）晚了 ${G.delay_weeks} 週` : `跟不缺日時同一天，還沒被延後`}；之後${G.slack_days > 0 ? `再缺 ${G.slack_days + 1} 天以上` : '只要再缺 1 天'}就會再晚一週。`;
+}
+
 async function sha256hex(str) {
   const b = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -85,7 +93,7 @@ export function trustCard(T, live, now, dev) {
   const dayN = F.first_asof ? Math.max(0, Math.round(Math.max(dnum(s.expected), asof ? dnum(asof) : -Infinity) - dnum(F.first_asof)) + 1) : 0;   // v64: 08:20–09:00 新預測已出來時，跟成績單同一天數
   const need = V.min_live_days;
   const verif = F.first_asof
-    ? `從 ${esc(F.first_asof)} 收盤開始記錄，今天是第 <strong>${Math.min(dayN, 9999)}</strong> 天／需要 ${need} 天（${V.min_weeks} 週）。帳本實際有 ${F.n_days} 天的預測${F.missing_days.length ? `，中間缺 ${F.missing_days.length} 天（${F.missing_days.map(esc).join('、')}）` : '，中間沒有缺日'}。每個預測 7 天後才能對答案：第一批 ${esc(V.first_score_due)} 收盤到期，目前已評分 ${T.scores.n} 筆${scoredSplit(T, F)}。換冠軍的規則要每個幣都有 ≥ ${need} 天「已評分」的預測，照每天記錄、不缺日，最早要等第 ${need} 天（${esc(V.last_needed_asof)}）的預測在 ${esc(V.scored_by)} 收盤（台北 ${closeMD(V.scored_by)} 08:00）到期之後的週檢討。`
+    ? `從 ${esc(F.first_asof)} 收盤開始記錄，今天是第 <strong>${Math.min(dayN, 9999)}</strong> 天／需要 ${need} 天（${V.min_weeks} 週）。帳本實際有 ${F.n_days} 天的預測${F.missing_days.length ? `，中間缺 ${F.missing_days.length} 天（${F.missing_days.map(esc).join('、')}）` : '，中間沒有缺日'}。每個預測 7 天後才能對答案：第一批 ${esc(V.first_score_due)} 收盤到期，目前已評分 ${T.scores.n} 筆${scoredSplit(T, F)}。換冠軍的規則要每個幣都有 ≥ ${need} 天「已評分」的預測，${gapText(V, need)}`
     : '尚無實盤紀錄。';
   const P = T.paper, role = Object.fromEntries((T.models_frozen?.models || []).map(m => [m.key, ROLE_ZH[m.status] || m.status]));
   const paper = P && Object.keys(P.models).length ? `<div class="scroll"><table class="bt"><thead><tr><th>虛擬投資（NT$${(P.start_twd / 1e4).toFixed(0)} 萬起）</th><th>目前</th><th>報酬</th><th>累計成本</th><th>期間</th></tr></thead><tbody>${Object.entries(P.models).map(([k, x]) => `<tr${k === T.champion ? ' class="hl"' : ''}><th>${esc(role[k] || '模型')}<div class="muted small">${esc(k)}</div></th><td>${ntd(x.equity)}</td><td>${spct(x.ret)}</td><td>${ntd(x.cum_cost)}</td><td>${esc(x.start)}～${esc(x.end)}（${x.rows} 天）</td></tr>`).join('')}</tbody></table></div>
