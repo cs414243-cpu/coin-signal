@@ -222,7 +222,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v101';   // v101: 進階「這週要不要動手？」組「翻轉價還差很多：等到建議真的轉成要放那天，價格會比今天貴多少？」（data/buyprice.json）; v100: 進階「現在空手」組「空手時價格已經從最低點反彈一段了，建議還是 0：要自己先買嗎？」（data/rebound.json）
+const VERSION = 'v104';   // v104: 進階「試過但沒通過的訊號」卡加「看到新聞說 X，要理嗎？」搜尋框＋主題按鈕（只篩選，不改數字）；v102／v103 沒有改這裡
+// was: const VERSION = 'v101';   // v101: 進階「這週要不要動手？」組「翻轉價還差很多：等到建議真的轉成要放那天，價格會比今天貴多少？」（data/buyprice.json）; v100: 進階「現在空手」組「空手時價格已經從最低點反彈一段了，建議還是 0：要自己先買嗎？」（data/rebound.json）
 // was: const VERSION = 'v99';   // v99: 進階「我的錢」組「我也有台股（0050）：台股大跌那週，幣也一起跌嗎？照建議能少賠嗎？」（data/stockweek.json）
 // was: const VERSION = 'v98';   // v98: 進階「我的錢」組「建議剛好在美國重要數據公布前變了：要等公布完再動手嗎？」＋首頁「本週要注意」有公布時一句（data/eventwait.json）
 // was: const VERSION = 'v97';   // v97: 進階「我的錢」組「建議快要轉成買進：要不要先把台幣轉進 MAX？」＋首頁「差不到 3%」時一句（data/prepalert.json）
@@ -1539,9 +1540,22 @@ async function renderAdv(force = false) {
     ADV = 'error';
     el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p>${LIVE ? journalHtml() : ''}${FR.withAsof(OC.outcomesCard(OUTC, LIVE), FR.asofOf('outcomes', OUTC), Date.now())}${FR.withAsof(WR.weekRiskCard(WRISK), FR.asofOf('weekrisk', WRISK), Date.now())}${FR.withAsof(TB.tradeBandCard(TBAND), FR.asofOf('tradeband', TBAND), Date.now())}${FR.withAsof(nextMoveHtml(), NMOVE?.as_of ?? null, Date.now())}${FR.withAsof(spellsHtml(), SPELLS?.as_of ?? null, Date.now())}${FR.withAsof(tripsHtml(), TRIPS?.as_of ?? null, Date.now())}${FR.withAsof(uwHtml(), UWATER?.as_of ?? null, Date.now())}${FR.withAsof(recentCard(), FR.asofOf('flips', FLIPS), Date.now())}${TR.trustCard(TRUST, LIVE, Date.now(), DEV)}${FR.withAsof(modelsCard(), FR.asofOf('walkforward', LIVE), Date.now())}${eventsCard(EV, pcuNote)}</section>`;
   }
-  updateOuts();
+  updateOuts(); applyTs();   // v104
 }
 
+// v104: 「看到新聞說 X，要理嗎？」— filter the 試過但沒通過的訊號 rows by keyword / topic (display only; TS.matchIds is pure)
+let TSQ = '', TST = '';
+function applyTs() {
+  const box = document.querySelector('#tested'); if (!box || !TESTED?.signals) return;
+  const q = box.querySelector('#ts-q'); if (q && q.value !== TSQ) q.value = TSQ;
+  const ids = new Set(TS.matchIds(TESTED, TSQ, TST));
+  box.querySelectorAll('.ts-item').forEach(li => { li.hidden = !ids.has(li.dataset.id); });
+  box.querySelectorAll('.ts-grp').forEach(g => { g.hidden = !g.querySelector('.ts-item:not([hidden])'); });
+  box.querySelectorAll('.ts-chip').forEach(b => b.setAttribute('aria-pressed', String(!!TST && b.dataset.topic === TST)));
+  const r = box.querySelector('#ts-res'); if (r) r.innerHTML = TS.resultLine(TESTED, TSQ, TST);
+}
+$('#content').addEventListener('input', e => { if (e.target.id === 'ts-q') { TSQ = e.target.value; applyTs(); } });
+$('#content').addEventListener('keydown', e => { if (e.target.id === 'ts-q' && e.key === 'Enter') e.target.blur(); });
 const onInput = e => {
   const k = e.target.dataset?.k; if (!k) return;
   S[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
@@ -1556,6 +1570,7 @@ $('#content').addEventListener('change', e => {
   if (f && box) box.querySelector('.jr-pct').value = String(Math.round(f.exposure * 1000) / 10);
 });
 $('#content').addEventListener('click', e => {
+  const tc = e.target.closest('#tested .ts-chip'); if (tc) { TST = TST === tc.dataset.topic ? '' : tc.dataset.topic; applyTs(); return; }   // v104
   if (e.target.closest('.chg-x')) { dismissChange(); return; }
   if (backupClick(e)) return;   // v84
   if (e.target.closest('.jr-go')) { e.preventDefault(); goJournal(); return; }

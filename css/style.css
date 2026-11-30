@@ -138,6 +138,10 @@ details.adv .tabs{display:inline-flex;margin:4px 0 10px}
 /* v14 試過但沒通過的訊號 */
 .ts-list{list-style:none;margin:0;padding:0}.ts-item{border-top:1px solid #2a3044;padding:8px 0}.ts-item:first-child{border-top:0}
 .ts-item p{margin:3px 0}.ts-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ts-sum{margin:8px 0}
+.ts-find{background:#1d2333;border-radius:10px;padding:2px 12px 8px;margin:10px 0}.ts-q{width:100%;box-sizing:border-box;font-size:1rem;padding:9px 12px;border-radius:10px;border:1px solid #3a4260;background:#0f1320;color:inherit;-webkit-appearance:none;appearance:none}
+.ts-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.ts-chip{background:#262d42;border:1px solid #3a4260;color:inherit;border-radius:16px;padding:5px 10px;font-size:.85rem;line-height:1.3;max-width:100%;text-align:left}
+.ts-chip[aria-pressed="true"]{background:#2f6fed;border-color:#2f6fed;color:#fff}.ts-chip[aria-pressed="true"] .muted{color:#e6ecff}
+.ts-item[hidden],.ts-grp[hidden]{display:none!important}
 .ts-note{background:#1d2333;border-radius:10px;padding:2px 12px 6px;margin-top:12px}
 /* v26 空手要等多久 */
 .spell-home:empty { display: none; }
