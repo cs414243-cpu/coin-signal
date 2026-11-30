@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-22",
+ "as_of": "2026-11-29",
  "labels": {
   "up_any": "盤中站上任何一條翻轉價就先買那一半",
   "up_zero": "只在空手時，盤中站上翻轉價就先買",
@@ -134,19 +134,19 @@
  "OOS": {
   "trend_vt@1": {
    "pooled": {
-    "sharpe": 0.8321,
-    "cagr": 0.1578,
+    "sharpe": 0.8293,
+    "cagr": 0.1567,
     "maxdd": -0.1842,
-    "cost_yr": 0.032
+    "cost_yr": 0.0317
    },
    "BTC": {
-    "sharpe": 0.7285,
-    "cagr": 0.1497,
+    "sharpe": 0.7261,
+    "cagr": 0.1487,
     "maxdd": -0.2121
    },
    "ETH": {
-    "sharpe": 0.8585,
-    "cagr": 0.1676,
+    "sharpe": 0.8557,
+    "cagr": 0.1664,
     "maxdd": -0.1955
    },
    "early_buys": {
@@ -156,19 +156,19 @@
   },
   "up_any": {
    "pooled": {
-    "sharpe": 0.6732,
-    "cagr": 0.1246,
+    "sharpe": 0.671,
+    "cagr": 0.1238,
     "maxdd": -0.2154,
-    "cost_yr": 0.0526
+    "cost_yr": 0.0523
    },
    "BTC": {
-    "sharpe": 0.603,
-    "cagr": 0.1193,
+    "sharpe": 0.6011,
+    "cagr": 0.1185,
     "maxdd": -0.2298
    },
    "ETH": {
-    "sharpe": 0.676,
-    "cagr": 0.1305,
+    "sharpe": 0.6738,
+    "cagr": 0.1296,
     "maxdd": -0.2345
    },
    "early_buys": {
@@ -178,19 +178,19 @@
   },
   "up_zero": {
    "pooled": {
-    "sharpe": 0.7633,
-    "cagr": 0.1426,
+    "sharpe": 0.7608,
+    "cagr": 0.1416,
     "maxdd": -0.2035,
-    "cost_yr": 0.0428
+    "cost_yr": 0.0425
    },
    "BTC": {
-    "sharpe": 0.6719,
-    "cagr": 0.1356,
+    "sharpe": 0.6697,
+    "cagr": 0.1346,
     "maxdd": -0.2269
    },
    "ETH": {
-    "sharpe": 0.784,
-    "cagr": 0.1507,
+    "sharpe": 0.7814,
+    "cagr": 0.1496,
     "maxdd": -0.2167
    },
    "early_buys": {
@@ -200,19 +200,19 @@
   },
   "up_buf2": {
    "pooled": {
-    "sharpe": 0.8274,
-    "cagr": 0.1592,
+    "sharpe": 0.8247,
+    "cagr": 0.1581,
     "maxdd": -0.1972,
-    "cost_yr": 0.0357
+    "cost_yr": 0.0355
    },
    "BTC": {
-    "sharpe": 0.7449,
-    "cagr": 0.1544,
+    "sharpe": 0.7425,
+    "cagr": 0.1533,
     "maxdd": -0.2157
    },
    "ETH": {
-    "sharpe": 0.8226,
-    "cagr": 0.165,
+    "sharpe": 0.8198,
+    "cagr": 0.1638,
     "maxdd": -0.1974
    },
    "early_buys": {
@@ -223,45 +223,45 @@
  },
  "WF": {
   "trend_vt@1": {
-   "sharpe": 0.7889,
-   "cagr": 0.1443,
+   "sharpe": 0.7874,
+   "cagr": 0.1437,
    "maxdd": -0.1842,
-   "cost_yr": 0.0306
+   "cost_yr": 0.0304
   },
   "up_any": {
-   "sharpe": 0.6561,
-   "cagr": 0.1174,
+   "sharpe": 0.6548,
+   "cagr": 0.1169,
    "maxdd": -0.2154,
-   "cost_yr": 0.0516
+   "cost_yr": 0.0513
   },
   "up_zero": {
-   "sharpe": 0.7257,
-   "cagr": 0.1309,
+   "sharpe": 0.7243,
+   "cagr": 0.1303,
    "maxdd": -0.2035,
-   "cost_yr": 0.0417
+   "cost_yr": 0.0414
   },
   "up_buf2": {
-   "sharpe": 0.7927,
-   "cagr": 0.1467,
+   "sharpe": 0.7912,
+   "cagr": 0.146,
    "maxdd": -0.1972,
-   "cost_yr": 0.034
+   "cost_yr": 0.0338
   }
  },
  "significance": {
   "up_any": {
-   "p_better": 0.0055,
+   "p_better": 0.0045,
    "holm_better_p": 1.0,
-   "holm_worse_p": 0.0165
+   "holm_worse_p": 0.0135
   },
   "up_zero": {
-   "p_better": 0.0495,
+   "p_better": 0.049,
    "holm_better_p": 1.0,
-   "holm_worse_p": 0.099
+   "holm_worse_p": 0.098
   },
   "up_buf2": {
-   "p_better": 0.444,
+   "p_better": 0.4465,
    "holm_better_p": 1.0,
-   "holm_worse_p": 0.444
+   "holm_worse_p": 0.4465
   }
  },
  "verdict": "unclear",
@@ -298,11 +298,11 @@
   }
  },
  "slippage_030_OOS_sharpe": {
-  "up_any": 0.6132,
-  "up_zero": 0.7286,
-  "up_buf2": 0.812
+  "up_any": 0.6112,
+  "up_zero": 0.7262,
+  "up_buf2": 0.8094
  },
- "generated_at": "2026-11-23T00:53:19Z",
+ "generated_at": "2026-11-30T00:52:13Z",
  "source": "Binance 現貨日K＋1小時K（已收完）",
  "script": "backtest/early_entry.py"
 }

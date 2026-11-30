@@ -1,6 +1,6 @@
 {
- "as_of": "2026-11-22",
- "generated_at": "2026-11-23T00:53:23Z",
+ "as_of": "2026-11-29",
+ "generated_at": "2026-11-30T00:52:18Z",
  "is_only": false,
  "source": "forecast/proposals/proto_*_results.json signal_study（各提案自己的 IS 三分位）＋ Binance 已收完日K（30 天波動對照）",
  "periods": {
@@ -14,29 +14,56 @@
  "min_spread": 0.1,
  "a_min": 0.6,
  "min_clues": 2,
- "n_proposals": 35,
+ "n_proposals": 40,
  "coins": {
   "BTC": {
-   "chance_expected": 0.9,
-   "share_big_is": 0.224,
-   "share_big_oos": 0.119,
-   "n_features": 67,
-   "n_both": 55,
-   "agree": 26,
-   "agree_share": 0.473,
-   "agree_p": 0.705,
-   "spearman": -0.12,
-   "replicated": [],
-   "n_rep": 0,
-   "n_rep_up": 0,
+   "chance_expected": 1.1,
+   "share_big_is": 0.247,
+   "share_big_oos": 0.117,
+   "n_features": 77,
+   "n_both": 64,
+   "agree": 33,
+   "agree_share": 0.516,
+   "agree_p": 0.4503,
+   "spearman": -0.056,
+   "replicated": [
+    {
+     "proposal": "infl_expect",
+     "group": "ie_z",
+     "IS": {
+      "low": 0.086,
+      "mid": 0.114,
+      "high": 0.257,
+      "n": [
+       35,
+       35,
+       35
+      ],
+      "s": 0.171
+     },
+     "OOS": {
+      "low": 0.033,
+      "mid": 0.105,
+      "high": 0.136,
+      "n": [
+       30,
+       19,
+       103
+      ],
+      "s": 0.103
+     }
+    }
+   ],
+   "n_rep": 1,
+   "n_rep_up": 1,
    "n_rep_down": 0,
-   "rep_min_median": null,
+   "rep_min_median": 0.103,
    "vol": {
     "cut": [
      0.4231,
      0.5815
     ],
-    "last_bar": "2026-11-22",
+    "last_bar": "2026-11-29",
     "IS": {
      "low": 0.086,
      "n": [
@@ -54,18 +81,18 @@
      "low": 0.113,
      "n": [
       71,
-      60,
+      61,
       21
      ],
-     "mid": 0.067,
+     "mid": 0.066,
      "high": 0.048,
      "all": 0.113,
-     "n_all": 150,
+     "n_all": 151,
      "s": -0.065
     },
     "now": {
-     "date": "2026-11-22",
-     "vol30": 0.4678,
+     "date": "2026-11-29",
+     "vol30": 0.4602,
      "tercile": "mid"
     }
    },
@@ -74,15 +101,15 @@
    "verdict": "none"
   },
   "ETH": {
-   "chance_expected": 5.9,
-   "share_big_is": 0.493,
-   "share_big_oos": 0.358,
-   "n_features": 67,
-   "n_both": 64,
-   "agree": 27,
-   "agree_share": 0.422,
-   "agree_p": 0.9157,
-   "spearman": -0.184,
+   "chance_expected": 7.1,
+   "share_big_is": 0.506,
+   "share_big_oos": 0.364,
+   "n_features": 77,
+   "n_both": 74,
+   "agree": 32,
+   "agree_share": 0.432,
+   "agree_p": 0.8997,
+   "spearman": -0.154,
    "replicated": [
     {
      "proposal": "margin_positioning",
@@ -161,18 +188,70 @@
       ],
       "s": -0.132
      }
+    },
+    {
+     "proposal": "sahm_rule",
+     "group": "sm_z",
+     "IS": {
+      "low": 0.171,
+      "mid": 0.314,
+      "high": 0.056,
+      "n": [
+       35,
+       35,
+       36
+      ],
+      "s": -0.115
+     },
+     "OOS": {
+      "low": 0.22,
+      "mid": 0.341,
+      "high": 0.111,
+      "n": [
+       82,
+       44,
+       27
+      ],
+      "s": -0.109
+     }
+    },
+    {
+     "proposal": "infl_expect",
+     "group": "ie_z",
+     "IS": {
+      "low": 0.114,
+      "mid": 0.257,
+      "high": 0.371,
+      "n": [
+       35,
+       35,
+       35
+      ],
+      "s": 0.257
+     },
+     "OOS": {
+      "low": 0.133,
+      "mid": 0.105,
+      "high": 0.233,
+      "n": [
+       30,
+       19,
+       103
+      ],
+      "s": 0.1
+     }
     }
    ],
-   "n_rep": 3,
-   "n_rep_up": 2,
-   "n_rep_down": 1,
-   "rep_min_median": 0.138,
+   "n_rep": 5,
+   "n_rep_up": 3,
+   "n_rep_down": 2,
+   "rep_min_median": 0.132,
    "vol": {
     "cut": [
      0.5019,
      0.7675
     ],
-    "last_bar": "2026-11-22",
+    "last_bar": "2026-11-29",
     "IS": {
      "low": 0.114,
      "n": [
@@ -190,18 +269,18 @@
      "low": 0.342,
      "n": [
       38,
-      78,
+      79,
       35
      ],
-     "mid": 0.269,
+     "mid": 0.266,
      "high": 0.143,
-     "all": 0.247,
-     "n_all": 150,
+     "all": 0.245,
+     "n_all": 151,
      "s": -0.199
     },
     "now": {
-     "date": "2026-11-22",
-     "vol30": 0.6589,
+     "date": "2026-11-29",
+     "vol30": 0.6461,
      "tercile": "mid"
     }
    },
@@ -789,6 +868,122 @@
      46
     ],
     "s": -0.1
+   }
+  },
+  {
+   "proposal": "consumer_sentiment",
+   "group": "cs_d",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_consumer_sentiment_results.json",
+   "last_closed_bar": "2026-11-25",
+   "IS": {
+    "low": 0.194,
+    "mid": 0.2,
+    "high": 0.1,
+    "n": [
+     31,
+     35,
+     40
+    ],
+    "s": -0.094
+   },
+   "OOS": {
+    "low": 0.105,
+    "mid": 0.162,
+    "high": 0.088,
+    "n": [
+     57,
+     37,
+     57
+    ],
+    "s": -0.017
+   }
+  },
+  {
+   "proposal": "consumer_sentiment",
+   "group": "cs_z",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_consumer_sentiment_results.json",
+   "last_closed_bar": "2026-11-25",
+   "IS": {
+    "low": 0.2,
+    "mid": 0.143,
+    "high": 0.171,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": -0.029
+   },
+   "OOS": {
+    "low": 0.106,
+    "mid": 0.084,
+    "high": 0.091,
+    "n": [
+     47,
+     83,
+     22
+    ],
+    "s": -0.015
+   }
+  },
+  {
+   "proposal": "consumer_sentiment",
+   "group": "cs_d",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_consumer_sentiment_results.json",
+   "last_closed_bar": "2026-11-25",
+   "IS": {
+    "low": 0.387,
+    "mid": 0.314,
+    "high": 0.15,
+    "n": [
+     31,
+     35,
+     40
+    ],
+    "s": -0.237
+   },
+   "OOS": {
+    "low": 0.263,
+    "mid": 0.216,
+    "high": 0.246,
+    "n": [
+     57,
+     37,
+     57
+    ],
+    "s": -0.017
+   }
+  },
+  {
+   "proposal": "consumer_sentiment",
+   "group": "cs_z",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_consumer_sentiment_results.json",
+   "last_closed_bar": "2026-11-25",
+   "IS": {
+    "low": 0.257,
+    "mid": 0.143,
+    "high": 0.057,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": -0.2
+   },
+   "OOS": {
+    "low": 0.255,
+    "mid": 0.193,
+    "high": 0.318,
+    "n": [
+     47,
+     83,
+     22
+    ],
+    "s": 0.063
    }
   },
   {
@@ -2126,6 +2321,122 @@
    }
   },
   {
+   "proposal": "infl_expect",
+   "group": "ie_d",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_infl_expect_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.171,
+    "mid": 0.171,
+    "high": 0.222,
+    "n": [
+     35,
+     35,
+     36
+    ],
+    "s": 0.051
+   },
+   "OOS": {
+    "low": 0.083,
+    "mid": 0.109,
+    "high": 0.127,
+    "n": [
+     24,
+     64,
+     63
+    ],
+    "s": 0.044
+   }
+  },
+  {
+   "proposal": "infl_expect",
+   "group": "ie_z",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_infl_expect_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.086,
+    "mid": 0.114,
+    "high": 0.257,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.171
+   },
+   "OOS": {
+    "low": 0.033,
+    "mid": 0.105,
+    "high": 0.136,
+    "n": [
+     30,
+     19,
+     103
+    ],
+    "s": 0.103
+   }
+  },
+  {
+   "proposal": "infl_expect",
+   "group": "ie_d",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_infl_expect_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.2,
+    "mid": 0.229,
+    "high": 0.306,
+    "n": [
+     35,
+     35,
+     36
+    ],
+    "s": 0.106
+   },
+   "OOS": {
+    "low": 0.292,
+    "mid": 0.203,
+    "high": 0.222,
+    "n": [
+     24,
+     64,
+     63
+    ],
+    "s": -0.07
+   }
+  },
+  {
+   "proposal": "infl_expect",
+   "group": "ie_z",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_infl_expect_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.114,
+    "mid": 0.257,
+    "high": 0.371,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.257
+   },
+   "OOS": {
+    "low": 0.133,
+    "mid": 0.105,
+    "high": 0.233,
+    "n": [
+     30,
+     19,
+     103
+    ],
+    "s": 0.1
+   }
+  },
+  {
    "proposal": "margin_positioning",
    "group": "long_r",
    "coin": "BTC",
@@ -3054,6 +3365,122 @@
    }
   },
   {
+   "proposal": "sahm_rule",
+   "group": "sm_d",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_sahm_rule_results.json",
+   "last_closed_bar": "2026-11-28",
+   "IS": {
+    "low": 0.2,
+    "mid": 0.346,
+    "high": 0.068,
+    "n": [
+     35,
+     26,
+     44
+    ],
+    "s": -0.132
+   },
+   "OOS": {
+    "low": 0.084,
+    "mid": 0.182,
+    "high": 0.057,
+    "n": [
+     95,
+     22,
+     35
+    ],
+    "s": -0.027
+   }
+  },
+  {
+   "proposal": "sahm_rule",
+   "group": "sm_z",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_sahm_rule_results.json",
+   "last_closed_bar": "2026-11-28",
+   "IS": {
+    "low": 0.143,
+    "mid": 0.171,
+    "high": 0.111,
+    "n": [
+     35,
+     35,
+     36
+    ],
+    "s": -0.032
+   },
+   "OOS": {
+    "low": 0.085,
+    "mid": 0.159,
+    "high": 0.074,
+    "n": [
+     82,
+     44,
+     27
+    ],
+    "s": -0.011
+   }
+  },
+  {
+   "proposal": "sahm_rule",
+   "group": "sm_d",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_sahm_rule_results.json",
+   "last_closed_bar": "2026-11-28",
+   "IS": {
+    "low": 0.2,
+    "mid": 0.462,
+    "high": 0.159,
+    "n": [
+     35,
+     26,
+     44
+    ],
+    "s": -0.041
+   },
+   "OOS": {
+    "low": 0.242,
+    "mid": 0.182,
+    "high": 0.086,
+    "n": [
+     95,
+     22,
+     35
+    ],
+    "s": -0.156
+   }
+  },
+  {
+   "proposal": "sahm_rule",
+   "group": "sm_z",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_sahm_rule_results.json",
+   "last_closed_bar": "2026-11-28",
+   "IS": {
+    "low": 0.171,
+    "mid": 0.314,
+    "high": 0.056,
+    "n": [
+     35,
+     35,
+     36
+    ],
+    "s": -0.115
+   },
+   "OOS": {
+    "low": 0.22,
+    "mid": 0.341,
+    "high": 0.111,
+    "n": [
+     82,
+     44,
+     27
+    ],
+    "s": -0.109
+   }
+  },
+  {
    "proposal": "ssr",
    "group": "ssr_r30",
    "coin": "BTC",
@@ -3167,6 +3594,122 @@
      48
     ],
     "s": 0.029
+   }
+  },
+  {
+   "proposal": "term_premium",
+   "group": "tp_d",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_term_premium_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.086,
+    "mid": 0.114,
+    "high": 0.2,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.114
+   },
+   "OOS": {
+    "low": 0.106,
+    "mid": 0.141,
+    "high": 0.074,
+    "n": [
+     47,
+     78,
+     27
+    ],
+    "s": -0.032
+   }
+  },
+  {
+   "proposal": "term_premium",
+   "group": "tp_z",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_term_premium_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.086,
+    "mid": 0.257,
+    "high": 0.2,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.114
+   },
+   "OOS": {
+    "low": 0.125,
+    "mid": 0.118,
+    "high": 0.098,
+    "n": [
+     32,
+     68,
+     51
+    ],
+    "s": -0.027
+   }
+  },
+  {
+   "proposal": "term_premium",
+   "group": "tp_d",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_term_premium_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.229,
+    "mid": 0.229,
+    "high": 0.257,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.028
+   },
+   "OOS": {
+    "low": 0.213,
+    "mid": 0.295,
+    "high": 0.074,
+    "n": [
+     47,
+     78,
+     27
+    ],
+    "s": -0.139
+   }
+  },
+  {
+   "proposal": "term_premium",
+   "group": "tp_z",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_term_premium_results.json",
+   "last_closed_bar": "2026-11-24",
+   "IS": {
+    "low": 0.086,
+    "mid": 0.229,
+    "high": 0.286,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.2
+   },
+   "OOS": {
+    "low": 0.281,
+    "mid": 0.294,
+    "high": 0.196,
+    "n": [
+     32,
+     68,
+     51
+    ],
+    "s": -0.085
    }
   },
   {
@@ -3399,6 +3942,122 @@
      59
     ],
     "s": -0.181
+   }
+  },
+  {
+   "proposal": "twd",
+   "group": "twd_r20",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_twd_results.json",
+   "last_closed_bar": "2026-11-23",
+   "IS": {
+    "low": 0.171,
+    "mid": 0.114,
+    "high": 0.171,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.0
+   },
+   "OOS": {
+    "low": 0.069,
+    "mid": 0.188,
+    "high": 0.043,
+    "n": [
+     58,
+     48,
+     46
+    ],
+    "s": -0.026
+   }
+  },
+  {
+   "proposal": "twd",
+   "group": "twd_r5",
+   "coin": "BTC",
+   "file": "forecast/proposals/proto_twd_results.json",
+   "last_closed_bar": "2026-11-23",
+   "IS": {
+    "low": 0.086,
+    "mid": 0.257,
+    "high": 0.114,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.028
+   },
+   "OOS": {
+    "low": 0.105,
+    "mid": 0.12,
+    "high": 0.111,
+    "n": [
+     57,
+     50,
+     45
+    ],
+    "s": 0.006
+   }
+  },
+  {
+   "proposal": "twd",
+   "group": "twd_r20",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_twd_results.json",
+   "last_closed_bar": "2026-11-23",
+   "IS": {
+    "low": 0.2,
+    "mid": 0.171,
+    "high": 0.229,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.029
+   },
+   "OOS": {
+    "low": 0.207,
+    "mid": 0.208,
+    "high": 0.174,
+    "n": [
+     58,
+     48,
+     46
+    ],
+    "s": -0.033
+   }
+  },
+  {
+   "proposal": "twd",
+   "group": "twd_r5",
+   "coin": "ETH",
+   "file": "forecast/proposals/proto_twd_results.json",
+   "last_closed_bar": "2026-11-23",
+   "IS": {
+    "low": 0.2,
+    "mid": 0.257,
+    "high": 0.257,
+    "n": [
+     35,
+     35,
+     35
+    ],
+    "s": 0.057
+   },
+   "OOS": {
+    "low": 0.211,
+    "mid": 0.24,
+    "high": 0.244,
+    "n": [
+     57,
+     50,
+     45
+    ],
+    "s": 0.033
    }
   },
   {
