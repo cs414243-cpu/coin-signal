@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-23T00:52:46Z",
+ "generated_at": "2026-11-30T00:51:39Z",
  "source": "冠軍 trend_vt@1 逐日重做的建議比例（forecast/reports/walkforward，凍結程式碼、每天只用當天以前的資料）＋Binance 現貨日K（只用已收完的）＋paper_sim 成本",
  "model": "trend_vt@1",
- "as_of": "2026-11-22",
- "end_arg": "2026-11-22",
+ "as_of": "2026-11-29",
+ "end_arg": "2026-11-29",
  "is_only": false,
  "is_period": [
   "2022-01-01",
@@ -52,13 +52,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.8321,
-    "cagr": 0.1578,
+    "sharpe": 0.8293,
+    "cagr": 0.1567,
     "maxdd": -0.1842,
     "ret": 0.5286,
     "end_per_1m": 1528579,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -66,8 +66,8 @@
      "turnover_per_year": 9.3275
     },
     "oos": {
-     "trade_days_per_year": 68.3728,
-     "turnover_per_year": 11.2293
+     "trade_days_per_year": 67.9229,
+     "turnover_per_year": 11.1555
     }
    }
   },
@@ -82,13 +82,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.4289,
-    "cagr": 0.0703,
+    "sharpe": 0.4275,
+    "cagr": 0.0699,
     "maxdd": -0.2472,
     "ret": 0.2176,
     "end_per_1m": 1217555,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -96,8 +96,8 @@
      "turnover_per_year": 4.7839
     },
     "oos": {
-     "trade_days_per_year": 30.7332,
-     "turnover_per_year": 6.1429
+     "trade_days_per_year": 30.531,
+     "turnover_per_year": 6.1025
     }
    },
    "trips": {
@@ -124,13 +124,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.4389,
-    "cagr": 0.0725,
+    "sharpe": 0.4374,
+    "cagr": 0.072,
     "maxdd": -0.265,
     "ret": 0.2246,
     "end_per_1m": 1224600,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -138,8 +138,8 @@
      "turnover_per_year": 4.9377
     },
     "oos": {
-     "trade_days_per_year": 27.6254,
-     "turnover_per_year": 5.4558
+     "trade_days_per_year": 27.4436,
+     "turnover_per_year": 5.4199
     }
    },
    "trips": {
@@ -166,13 +166,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.5416,
-    "cagr": 0.0945,
+    "sharpe": 0.5399,
+    "cagr": 0.0939,
     "maxdd": -0.2408,
     "ret": 0.2989,
     "end_per_1m": 1298898,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -180,8 +180,8 @@
      "turnover_per_year": 5.548
     },
     "oos": {
-     "trade_days_per_year": 29.0066,
-     "turnover_per_year": 5.3189
+     "trade_days_per_year": 28.8158,
+     "turnover_per_year": 5.2839
     }
    },
    "trips": {
@@ -208,13 +208,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.6505,
-    "cagr": 0.1206,
+    "sharpe": 0.6483,
+    "cagr": 0.1198,
     "maxdd": -0.2474,
     "ret": 0.3908,
     "end_per_1m": 1390766,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -222,8 +222,8 @@
      "turnover_per_year": 4.4398
     },
     "oos": {
-     "trade_days_per_year": 27.6254,
-     "turnover_per_year": 5.2249
+     "trade_days_per_year": 27.4436,
+     "turnover_per_year": 5.1905
     }
    },
    "trips": {
@@ -250,13 +250,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.7669,
-    "cagr": 0.1436,
+    "sharpe": 0.7644,
+    "cagr": 0.1426,
     "maxdd": -0.1972,
     "ret": 0.4748,
     "end_per_1m": 1474780,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -264,8 +264,8 @@
      "turnover_per_year": 4.1149
     },
     "oos": {
-     "trade_days_per_year": 28.6613,
-     "turnover_per_year": 5.1224
+     "trade_days_per_year": 28.4727,
+     "turnover_per_year": 5.0887
     }
    },
    "trips": {
@@ -292,13 +292,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.4557,
-    "cagr": 0.0741,
+    "sharpe": 0.4542,
+    "cagr": 0.0736,
     "maxdd": -0.2272,
     "ret": 0.2299,
     "end_per_1m": 1229902,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -306,8 +306,8 @@
      "turnover_per_year": 4.2615
     },
     "oos": {
-     "trade_days_per_year": 29.6973,
-     "turnover_per_year": 6.0679
+     "trade_days_per_year": 29.5019,
+     "turnover_per_year": 6.028
     }
    },
    "trips": {
@@ -334,13 +334,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.4893,
-    "cagr": 0.0819,
+    "sharpe": 0.4876,
+    "cagr": 0.0813,
     "maxdd": -0.2321,
     "ret": 0.256,
     "end_per_1m": 1255993,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -348,8 +348,8 @@
      "turnover_per_year": 4.3584
     },
     "oos": {
-     "trade_days_per_year": 30.7332,
-     "turnover_per_year": 6.0591
+     "trade_days_per_year": 30.531,
+     "turnover_per_year": 6.0192
     }
    },
    "trips": {
@@ -376,13 +376,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.6301,
-    "cagr": 0.107,
+    "sharpe": 0.628,
+    "cagr": 0.1063,
     "maxdd": -0.1973,
     "ret": 0.3423,
     "end_per_1m": 1342303,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -390,8 +390,8 @@
      "turnover_per_year": 5.7479
     },
     "oos": {
-     "trade_days_per_year": 48.3444,
-     "turnover_per_year": 8.1318
+     "trade_days_per_year": 48.0263,
+     "turnover_per_year": 8.0783
     }
    },
    "trips": {
@@ -418,13 +418,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.5388,
-    "cagr": 0.0869,
+    "sharpe": 0.537,
+    "cagr": 0.0863,
     "maxdd": -0.2081,
     "ret": 0.273,
     "end_per_1m": 1273044,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -432,8 +432,8 @@
      "turnover_per_year": 5.4743
     },
     "oos": {
-     "trade_days_per_year": 45.9272,
-     "turnover_per_year": 7.8348
+     "trade_days_per_year": 45.625,
+     "turnover_per_year": 7.7832
     }
    },
    "trips": {
@@ -460,13 +460,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.6231,
-    "cagr": 0.1035,
+    "sharpe": 0.6211,
+    "cagr": 0.1028,
     "maxdd": -0.1936,
     "ret": 0.3299,
     "end_per_1m": 1329928,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -474,8 +474,8 @@
      "turnover_per_year": 7.2705
     },
     "oos": {
-     "trade_days_per_year": 42.474,
-     "turnover_per_year": 7.2339
+     "trade_days_per_year": 42.1945,
+     "turnover_per_year": 7.1863
     }
    },
    "trips": {
@@ -502,13 +502,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.6615,
-    "cagr": 0.1111,
+    "sharpe": 0.6593,
+    "cagr": 0.1103,
     "maxdd": -0.1854,
     "ret": 0.3567,
     "end_per_1m": 1356654,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -516,8 +516,8 @@
      "turnover_per_year": 5.868
     },
     "oos": {
-     "trade_days_per_year": 41.0927,
-     "turnover_per_year": 7.3157
+     "trade_days_per_year": 40.8224,
+     "turnover_per_year": 7.2676
     }
    },
    "trips": {
@@ -544,13 +544,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.7138,
-    "cagr": 0.1208,
+    "sharpe": 0.7115,
+    "cagr": 0.12,
     "maxdd": -0.1897,
     "ret": 0.3914,
     "end_per_1m": 1391448,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -558,8 +558,8 @@
      "turnover_per_year": 5.1133
     },
     "oos": {
-     "trade_days_per_year": 37.9849,
-     "turnover_per_year": 6.6055
+     "trade_days_per_year": 37.735,
+     "turnover_per_year": 6.562
     }
    },
    "trips": {
@@ -586,13 +586,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.6109,
-    "cagr": 0.1001,
+    "sharpe": 0.6089,
+    "cagr": 0.0995,
     "maxdd": -0.2062,
     "ret": 0.3184,
     "end_per_1m": 1318361,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -600,8 +600,8 @@
      "turnover_per_year": 5.2797
     },
     "oos": {
-     "trade_days_per_year": 41.7833,
-     "turnover_per_year": 7.4128
+     "trade_days_per_year": 41.5085,
+     "turnover_per_year": 7.364
     }
    },
    "trips": {
@@ -628,13 +628,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.6578,
-    "cagr": 0.1114,
+    "sharpe": 0.6556,
+    "cagr": 0.1106,
     "maxdd": -0.1904,
     "ret": 0.3577,
     "end_per_1m": 1357654,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -642,8 +642,8 @@
      "turnover_per_year": 5.262
     },
     "oos": {
-     "trade_days_per_year": 44.2006,
-     "turnover_per_year": 7.6918
+     "trade_days_per_year": 43.9098,
+     "turnover_per_year": 7.6412
     }
    },
    "trips": {
@@ -686,32 +686,32 @@
     }
    },
    "oos": {
-    "mean_sharpe": 0.5388,
+    "mean_sharpe": 0.537,
     "mean_maxdd": -0.2367,
-    "min_sharpe": 0.4289,
-    "max_sharpe": 0.7669,
+    "min_sharpe": 0.4275,
+    "max_sharpe": 0.7644,
     "min_end": 1217555,
     "max_end": 1474780,
     "mean_end": 1298928,
     "worst_maxdd": -0.265,
     "skipped_share": 0.2347,
     "mean_wait": 1.6467,
-    "trade_days_per_year": 29.1546,
-    "turnover_per_year": 5.6274,
+    "trade_days_per_year": 28.9628,
+    "turnover_per_year": 5.5904,
     "blend": {
-     "sharpe": 0.5477,
-     "cagr": 0.0945,
+     "sharpe": 0.5459,
+     "cagr": 0.0939,
      "maxdd": -0.2291,
      "ret": 0.2989,
      "end_per_1m": 1298928,
      "start": "2023-12-31",
-     "end": "2026-11-22"
+     "end": "2026-11-29"
     }
    },
    "best_is_day": "fri",
    "best_is_day_oos_rank": 1,
    "best_oos_day": "fri",
-   "oos_p_worse": 0.991
+   "oos_p_worse": 0.9945
   },
   "cut": {
    "is_": {
@@ -738,32 +738,32 @@
     }
    },
    "oos": {
-    "mean_sharpe": 0.6337,
+    "mean_sharpe": 0.6316,
     "mean_maxdd": -0.1958,
-    "min_sharpe": 0.5388,
-    "max_sharpe": 0.7138,
+    "min_sharpe": 0.537,
+    "max_sharpe": 0.7115,
     "min_end": 1273044,
     "max_end": 1391448,
     "mean_end": 1338485,
     "worst_maxdd": -0.2081,
     "skipped_share": 0.3435,
     "mean_wait": 2.5269,
-    "trade_days_per_year": 43.1153,
-    "turnover_per_year": 7.4609,
+    "trade_days_per_year": 42.8316,
+    "turnover_per_year": 7.4118,
     "blend": {
-     "sharpe": 0.6381,
-     "cagr": 0.1059,
+     "sharpe": 0.636,
+     "cagr": 0.1052,
      "maxdd": -0.1937,
      "ret": 0.3385,
      "end_per_1m": 1338485,
      "start": "2023-12-31",
-     "end": "2026-11-22"
+     "end": "2026-11-29"
     }
    },
    "best_is_day": "fri",
    "best_is_day_oos_rank": 1,
    "best_oos_day": "fri",
-   "oos_p_worse": 0.986
+   "oos_p_worse": 0.99
   }
  },
  "verdict": {

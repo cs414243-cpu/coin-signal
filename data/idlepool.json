@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-23T00:52:46Z",
+ "generated_at": "2026-11-30T00:51:40Z",
  "source": "冠軍 trend_vt@1 逐日重做的建議比例（forecast/reports/walkforward，凍結程式碼、每天只用當天以前的資料）＋Binance 現貨日K（只用已收完的）＋paper_sim 成本",
  "model": "trend_vt@1",
- "as_of": "2026-11-22",
- "end_arg": "2026-11-22",
+ "as_of": "2026-11-29",
+ "end_arg": "2026-11-29",
  "is_only": false,
  "is_period": [
   "2022-01-01",
@@ -35,13 +35,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.8321,
-    "cagr": 0.1578,
+    "sharpe": 0.8293,
+    "cagr": 0.1567,
     "maxdd": -0.1842,
     "ret": 0.5286,
     "end_per_1m": 1528579,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -51,9 +51,9 @@
      "worst_7d": -0.0766
     },
     "oos": {
-     "avg_in_coins": 0.3496,
+     "avg_in_coins": 0.3473,
      "max_in_coins": 0.8967,
-     "trade_days_per_year": 56.2867,
+     "trade_days_per_year": 55.9164,
      "worst_7d": -0.092
     }
    }
@@ -69,13 +69,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.7167,
-    "cagr": 0.1372,
+    "sharpe": 0.7143,
+    "cagr": 0.1362,
     "maxdd": -0.2024,
     "ret": 0.451,
     "end_per_1m": 1451041,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -85,9 +85,9 @@
      "worst_7d": -0.0766
     },
     "oos": {
-     "avg_in_coins": 0.3738,
+     "avg_in_coins": 0.3713,
      "max_in_coins": 0.9507,
-     "trade_days_per_year": 56.632,
+     "trade_days_per_year": 56.2594,
      "worst_7d": -0.0928
     }
    }
@@ -103,13 +103,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.7298,
-    "cagr": 0.1398,
+    "sharpe": 0.7274,
+    "cagr": 0.1388,
     "maxdd": -0.1996,
     "ret": 0.4608,
     "end_per_1m": 1460797,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -119,9 +119,9 @@
      "worst_7d": -0.0767
     },
     "oos": {
-     "avg_in_coins": 0.3709,
+     "avg_in_coins": 0.3685,
      "max_in_coins": 0.9507,
-     "trade_days_per_year": 56.632,
+     "trade_days_per_year": 56.2594,
      "worst_7d": -0.0922
     }
    }
@@ -137,13 +137,13 @@
     "end": "2023-12-31"
    },
    "oos": {
-    "sharpe": 0.8202,
-    "cagr": 0.1556,
+    "sharpe": 0.8175,
+    "cagr": 0.1545,
     "maxdd": -0.2006,
     "ret": 0.5201,
     "end_per_1m": 1520072,
     "start": "2023-12-31",
-    "end": "2026-11-22"
+    "end": "2026-11-29"
    },
    "desc": {
     "is_": {
@@ -153,9 +153,9 @@
      "worst_7d": -0.0766
     },
     "oos": {
-     "avg_in_coins": 0.352,
+     "avg_in_coins": 0.3497,
      "max_in_coins": 0.8948,
-     "trade_days_per_year": 56.2867,
+     "trade_days_per_year": 55.9164,
      "worst_7d": -0.0925
     }
    }
@@ -170,11 +170,11 @@
    "both_on": 0.5192
   },
   "oos": {
-   "n_days": 1057,
-   "both_off": 0.2337,
-   "only_btc": 0.106,
-   "only_eth": 0.0274,
-   "both_on": 0.6329
+   "n_days": 1064,
+   "both_off": 0.2387,
+   "only_btc": 0.1053,
+   "only_eth": 0.0273,
+   "both_on": 0.6288
   }
  },
  "verdict": {
@@ -216,9 +216,9 @@
    ]
   },
   "oos_p_worse": {
-   "pool": 0.9235,
-   "pool_btc": 0.8975,
-   "pool_eth": 0.598
+   "pool": 0.926,
+   "pool_btc": 0.91,
+   "pool_eth": 0.582
   },
   "answer": "unclear"
  },
