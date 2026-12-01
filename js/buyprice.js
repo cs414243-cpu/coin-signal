@@ -93,7 +93,7 @@ export function you() {
 }
 
 /** Advanced card. nows = { BTC: nowGap(...), ETH: nowGap(...) } */
-export function buyPriceCard(D, nows) {
+export function buyPriceCard(D, nows, extra = '') {   // v106: extra = buysize.advPara (「放約 X%」真的會放多少)
   const id = 'buyprice', h2 = '翻轉價還差很多（例：+19%）：等到建議真的轉成要放那天，價格會比今天貴多少？要等多久？';
   if (!valid(D)) return `<section class="card" id="${id}"><h2>${h2}</h2><p class="muted small">資料讀不到，稍後再試。</p></section>`;
   const cur = ['BTC', 'ETH'].map(c => nows?.[c]).filter(n => n?.flat && Number.isFinite(n.g)).map(n => bucketOf(n.g));
@@ -111,6 +111,7 @@ export function buyPriceCard(D, nows) {
     <details><summary class="small">每一次（首頁差 10% 以上那天）</summary>
       <div class="scroll"><table class="bt"><thead><tr><th>那天</th><th>幣</th><th>首頁差</th><th>轉買那天</th><th>等幾天</th><th>vs 那天收盤</th><th>vs 那天翻轉價</th></tr></thead><tbody>${eventsHtml(D)}</tbody></table></div>
     </details>
+    ${extra}
     <p class="small"><strong>對你來說</strong>：${you()}</p>
     <p class="small muted">算法：<code>backtest/buy_price.py</code> → <code>data/buyprice.json</code>（Binance 已收完日K、2018 年起；冠軍 trend_vt@1 凍結公式，和凍結的逐日重做檔核對相同；翻轉價＝首頁同一算法；那天只用當天以前的價格，轉買那天之後的價格只用來對答案；${asofInline(D.as_of)}，${WEEKLY_NOTE}）。「現在」用手機抓到的已收完日K。只看價格、沒有買賣，不涉及手續費。2018–23 年只算轉買也在 2023 年底前的次數；還在空手、還沒轉買的不算。判定事先固定（commit 632ddf3）：兩段的「vs 翻轉價」一般值都小於 0＝比較便宜、都大於 0＝比較貴、其他＝說不準，每段至少 3 次。研究用途，不是投資建議。</p>
   </section>`;
