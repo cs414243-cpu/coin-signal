@@ -69,6 +69,7 @@ import * as SWK from './stockweek.js';   // v99
 import * as DDP from './deepdrop.js';   // v91
 import * as RBD from './rebound.js';   // v100
 import * as BPM from './buyprice.js';   // v101
+import * as BSZ from './buysize.js';   // v106
 import * as WKC from './weeklycheck.js';   // v92
 import * as IPL from './idlepool.js';   // v93
 import * as SZU from './sizeup.js';   // v95
@@ -222,7 +223,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v105';   // v105: 進階「試過但沒通過的訊號」補 P-hl-spread（用高低價估的買賣價差／流動性變差）白話列；不改建議、不改首頁
+const VERSION = 'v106';   // v106: 首頁「轉為加碼（放約 X%）」差很多時多一句「真的轉成要放那天一般放約 Y%」＋進階「翻轉價還差很多」卡多一段（data/buysize.json）；不改建議
+// was: const VERSION = 'v105';   // v105: 進階「試過但沒通過的訊號」補 P-hl-spread（用高低價估的買賣價差／流動性變差）白話列；不改建議、不改首頁
 // was: const VERSION = 'v104';   // v104: 進階「試過但沒通過的訊號」卡加「看到新聞說 X，要理嗎？」搜尋框＋主題按鈕（只篩選，不改數字）；v102／v103 沒有改這裡
 // was: const VERSION = 'v101';   // v101: 進階「這週要不要動手？」組「翻轉價還差很多：等到建議真的轉成要放那天，價格會比今天貴多少？」（data/buyprice.json）; v100: 進階「現在空手」組「空手時價格已經從最低點反彈一段了，建議還是 0：要自己先買嗎？」（data/rebound.json）
 // was: const VERSION = 'v99';   // v99: 進階「我的錢」組「我也有台股（0050）：台股大跌那週，幣也一起跌嗎？照建議能少賠嗎？」（data/stockweek.json）
@@ -795,6 +797,7 @@ let PREPA = null;   // v97
 let DDROP = null;   // v91
 let RBND = null;   // v100
 let BPRICE = null;   // v101
+let BSIZE = null;   // v106
 let WCHK = null;   // v92
 let IPOOL = null;   // v93
 let SIZEUP = null;   // v95
@@ -944,7 +947,10 @@ function closeLabel(f) {
 // everything else from v5–v28 is unchanged but folded into 「看 X 的細節」/「更多說明」 (progressive disclosure, same IDs).
 // v30: when the yellow 「接近翻轉」 box (relLine, < 1% from the flip price) is showing, it already says the same price and
 // action — so the plain trigger line is left empty instead of repeating it.
-function trigHome(c) { try { if (relInfo(c)?.near) return ''; const t = NM.triggerLine(c, nmCur()[c]); return t ? esc(t + FD.homeClause(fdCur(c)) + paHome(c)) : ''; } catch { return ''; } }
+function trigHome(c) { try { if (relInfo(c)?.near) return ''; const t = NM.triggerLine(c, nmCur()[c]); return t ? esc(t + bsHome(c) + FD.homeClause(fdCur(c)) + paHome(c)) : ''; } catch { return ''; } }
+// v106: 「放約 X%」是明天一口氣漲到的情況；差很多時真的轉成要放那天一般放多少（data/buysize.json ← backtest/buy_size.py）
+function bsNow(c) { try { return BSZ.estimate(BSIZE, nmCur()[c]); } catch { return null; } }
+function bsHome(c) { try { return BSZ.homeClause(bsNow(c)); } catch { return ''; } }
 // v35: 翻轉價會自己移動 — projection from the phone's closed daily bars only (the same closes that produced the card's price)
 function fdCur(c) {
   try {
@@ -1003,7 +1009,7 @@ function bpNows() { const P = fpCur(), o = {}; for (const c of ['BTC', 'ETH']) {
 function bpDetail(c) {
   try { const I = relInfo(c); if (I && I.rel.level === 'red') return ''; return esc(BPM.detailLine(c, BPRICE, bpNows()[c])); } catch { return ''; }
 }
-function bpHtml() { try { return BPM.buyPriceCard(BPRICE, bpNows()); } catch (e) { return `<section class="card" id="buyprice"><h2>翻轉價還差很多（例：+19%）：等到建議真的轉成要放那天，價格會比今天貴多少？要等多久？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
+function bpHtml() { try { let x = ''; try { x = BSZ.advPara(BSIZE, { BTC: bsNow('BTC'), ETH: bsNow('ETH') }); } catch { x = ''; } return BPM.buyPriceCard(BPRICE, bpNows(), x); } catch (e) { return `<section class="card" id="buyprice"><h2>翻轉價還差很多（例：+19%）：等到建議真的轉成要放那天，價格會比今天貴多少？要等多久？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 // v48: 空手的錢放銀行活儲（data/cashyield.json）
 const cyDetail = c => { try { return esc(CYM.detailLine(c, CYIELD, LIVE)); } catch { return ''; } };
 // v49: 如果今天才開始照做（data/startany.json）
@@ -1382,6 +1388,7 @@ async function render(force = false) {
   try { DDROP = await fetch('data/deepdrop.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || DDROP; } catch { DDROP = DDROP || null; }   // v91
   try { RBND = await fetch('data/rebound.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RBND; } catch { RBND = RBND || null; }   // v100
   try { BPRICE = await fetch('data/buyprice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BPRICE; } catch { BPRICE = BPRICE || null; }   // v101
+  try { BSIZE = await fetch('data/buysize.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BSIZE; } catch { BSIZE = BSIZE || null; }   // v106
   try { WCHK = await fetch('data/weeklycheck.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || WCHK; } catch { WCHK = WCHK || null; }   // v92
   try { IPOOL = await fetch('data/idlepool.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || IPOOL; } catch { IPOOL = IPOOL || null; }   // v93
   try { SIZEUP = await fetch('data/sizeup.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SIZEUP; } catch { SIZEUP = SIZEUP || null; }   // v95
