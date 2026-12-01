@@ -70,6 +70,7 @@ import * as DDP from './deepdrop.js';   // v91
 import * as RBD from './rebound.js';   // v100
 import * as BPM from './buyprice.js';   // v101
 import * as BSZ from './buysize.js';   // v106
+import * as LF from './longflat.js';   // v108
 import * as WKC from './weeklycheck.js';   // v92
 import * as IPL from './idlepool.js';   // v93
 import * as SZU from './sizeup.js';   // v95
@@ -223,7 +224,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v107';   // v107: 進階「試過但沒通過的訊號」補 P-absorption（吸收比率：山寨幣綁在一起動的程度）白話列；不改建議、不改首頁
+const VERSION = 'v108';   // v108: 進階「空手要等多久」卡最後多一段（收合）「空手很久（2 個月以上）之後第一次轉加碼：會是假的嗎？要等第二次再跟嗎？」（data/longflat.json，一次快照）；不改建議、不改首頁
+// was: const VERSION = 'v107';   // v107: 進階「試過但沒通過的訊號」補 P-absorption（吸收比率：山寨幣綁在一起動的程度）白話列；不改建議、不改首頁
 // was: const VERSION = 'v106';   // v106: 首頁「轉為加碼（放約 X%）」差很多時多一句「真的轉成要放那天一般放約 Y%」＋進階「翻轉價還差很多」卡多一段（data/buysize.json）；不改建議
 // was: const VERSION = 'v105';   // v105: 進階「試過但沒通過的訊號」補 P-hl-spread（用高低價估的買賣價差／流動性變差）白話列；不改建議、不改首頁
 // was: const VERSION = 'v104';   // v104: 進階「試過但沒通過的訊號」卡加「看到新聞說 X，要理嗎？」搜尋框＋主題按鈕（只篩選，不改數字）；v102／v103 沒有改這裡
@@ -799,6 +801,7 @@ let DDROP = null;   // v91
 let RBND = null;   // v100
 let BPRICE = null;   // v101
 let BSIZE = null;   // v106
+let LFLAT = null;   // v108
 let WCHK = null;   // v92
 let IPOOL = null;   // v93
 let SIZEUP = null;   // v95
@@ -864,7 +867,11 @@ function nextMoveHtml() {
   } catch (e) { return `<section class="card" id="nextmove"><h2>這週可能要動手嗎</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; }
 }
 function spellsHtml() {
-  try { return SP.spellsCard(SPELLS, spellCur(), LIVE); }
+  try {
+    const h = SP.spellsCard(SPELLS, spellCur(), LIVE).trimEnd();
+    let x = ''; try { x = LF.section(LFLAT, spellCur()); } catch { x = ''; }   // v108
+    return x && h.endsWith('</section>') ? h.slice(0, -'</section>'.length) + x + '</section>' : h;
+  }
   catch (e) { return `<section class="card" id="spells"><h2>空手要等多久</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; }
 }
 const ZH = FL.ACTION_ZH;
@@ -1390,6 +1397,7 @@ async function render(force = false) {
   try { RBND = await fetch('data/rebound.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RBND; } catch { RBND = RBND || null; }   // v100
   try { BPRICE = await fetch('data/buyprice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BPRICE; } catch { BPRICE = BPRICE || null; }   // v101
   try { BSIZE = await fetch('data/buysize.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BSIZE; } catch { BSIZE = BSIZE || null; }   // v106
+  try { LFLAT = await fetch('data/longflat.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || LFLAT; } catch { LFLAT = LFLAT || null; }   // v108
   try { WCHK = await fetch('data/weeklycheck.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || WCHK; } catch { WCHK = WCHK || null; }   // v92
   try { IPOOL = await fetch('data/idlepool.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || IPOOL; } catch { IPOOL = IPOOL || null; }   // v93
   try { SIZEUP = await fetch('data/sizeup.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SIZEUP; } catch { SIZEUP = SIZEUP || null; }   // v95
