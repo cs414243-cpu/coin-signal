@@ -224,7 +224,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v108';   // v108: 進階「空手要等多久」卡最後多一段（收合）「空手很久（2 個月以上）之後第一次轉加碼：會是假的嗎？要等第二次再跟嗎？」（data/longflat.json，一次快照）；不改建議、不改首頁
+const VERSION = 'v109';   // v109: 提案 P-new-listings（幣安新幣上架潮）沒通過 → 進階「試過但沒通過的訊號」補一列白話（tested_signals 111 列）；不改建議、不改首頁
+// was: const VERSION = 'v108';   // v108: 進階「空手要等多久」卡最後多一段（收合）「空手很久之後第一次轉加碼」（data/longflat.json，一次快照）
 // was: const VERSION = 'v107';   // v107: 進階「試過但沒通過的訊號」補 P-absorption（吸收比率：山寨幣綁在一起動的程度）白話列；不改建議、不改首頁
 // was: const VERSION = 'v106';   // v106: 首頁「轉為加碼（放約 X%）」差很多時多一句「真的轉成要放那天一般放約 Y%」＋進階「翻轉價還差很多」卡多一段（data/buysize.json）；不改建議
 // was: const VERSION = 'v105';   // v105: 進階「試過但沒通過的訊號」補 P-hl-spread（用高低價估的買賣價差／流動性變差）白話列；不改建議、不改首頁

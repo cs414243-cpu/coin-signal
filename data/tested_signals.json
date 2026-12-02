@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-01T08:45:25+00:00",
- "as_of": "2026-12-01",
+ "generated_at": "2026-12-02T00:47:47+00:00",
+ "as_of": "2026-12-02",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 110,
+ "count": 111,
  "topics": [
   {
    "key": "macro",
@@ -3698,6 +3698,40 @@
    "brier_dm_p": null,
    "result_text": "2024 年起：夏普 0.811（冠軍 0.829）、年化 13.9%（15.7%）、最大跌幅 −15.8%（−18.4%）。",
    "judge_text": "比冠軍差。"
+  },
+  {
+   "id": "new_listings",
+   "group": "news",
+   "topic": "mood",
+   "name": "幣安一個月內「上架很多新幣」（新幣上架潮＝市場過熱？）",
+   "what": "常聽說「交易所一直上新幣、新幣一個接一個發行，就是市場過熱、快到頂了」；股市研究也發現新股（IPO）一窩蜂上市、公司大量發新股之後，股市之後的報酬常常比較差（Baker 與 Wurgler 2000、2006，Lowry 2003）。用幣安現貨每個新的山寨幣／USDT 交易對第一天出現的日期（含後來下架的，不算穩定幣、槓桿代幣、代幣化股票），數最近 30 天上架幾個，和自己過去一年比（只用前一天以前的資料）。版本：上架數特別多（過去一年前 20%）時投入減半（主要說法）、比一年平均多一個標準差以上時減半、兩個都成立才減半，以及依多寡調整上漲機率。",
+   "why": "2022–23 年選模期間三個減半版本都明顯比冠軍差（夏普約 0.51 vs 冠軍 0.723），沒有一個合格：那兩年上架潮之後幣反而偏漲（BTC 下週平均 +2.2% vs 其他時候 −0.2%），和「上架多＝過熱要跌」的說法相反。2024 年後減半版本變成比冠軍好一點（夏普約 0.91 vs 0.829），但前後方向相反、統計上不顯著（比冠軍好的把握約 73–78%，門檻 97.5%），也沒有明顯贏過單純少放 15%。上漲機率沒有變準。拿來預告下週大漲大跌：BTC 有一點點幫助，但加上自己最近的波動後在 2022–23 年反而更不準，ETH 2024 年後也變差，不算事前線索。所以看到「交易所狂上新幣、新幣上架潮」的新聞，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-02",
+   "file": "forecast/proposals/proto_new_listings_results.json",
+   "proposal": "forecast/proposals/P-new-listings.md",
+   "variant": "nl_hi_cut",
+   "is_failed": true,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.913,
+    "cagr": 0.1503,
+    "maxdd": -0.149,
+    "brier": 0.2523
+   },
+   "champ_oos": {
+    "sharpe": 0.829,
+    "cagr": 0.1564,
+    "maxdd": -0.1842,
+    "brier": 0.2523
+   },
+   "is_sharpe": 0.506,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.7265,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.913（冠軍 0.829）、年化 15.0%（15.6%）、最大跌幅 −14.9%（−18.4%）。",
+   "judge_text": "只比冠軍多一點點，比冠軍好的把握 72.7%（規則要約 97.5%），很可能只是運氣。"
   },
   {
    "id": "turning_points",
