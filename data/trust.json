@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-01T00:31:20Z",
+ "generated_at": "2026-12-02T00:32:16Z",
  "schema": 1,
  "files": {
   "forecasts.jsonl": {
-   "rows": 190,
+   "rows": 200,
    "ok": true,
    "error": null,
-   "last_hash": "8aaae54f275e7b96e10a019dc3ef98d8a619e7c92b365496b01f7eb5b7324b9d"
+   "last_hash": "25cbd69f2f6bd1f3c3b67d1c5df4bc90ac84deacb0c8884b621f4608375d4530"
   },
   "scores.jsonl": {
-   "rows": 140,
+   "rows": 150,
    "ok": true,
    "error": null,
-   "last_hash": "955b2cdf94dd562f26082c298fd3ea9196b39a8cbc7b2f9aafea6f3e37f97ced"
+   "last_hash": "5b1939091074008e640215b67e32ca78551c7bb71044e49d6a3159776d3e55bb"
   },
   "paper.jsonl": {
-   "rows": 105,
+   "rows": 110,
    "ok": true,
    "error": null,
-   "last_hash": "0965ef282e63be79c6c58898231e03166b8d1e94e0e8ca1873bdf1c510bb8928"
+   "last_hash": "bb266604d4b9376350a5afb0e40e008a9fe81a36c4caa3272319bcf5e98603b8"
   },
   "events.jsonl": {
    "rows": 6,
@@ -65,32 +65,32 @@
  "champion": "trend_vt@1",
  "chain_ok": true,
  "forecasts": {
-  "n": 190,
-  "n_champion": 38,
+  "n": 200,
+  "n_champion": 40,
   "by_model": {
-   "baseline@1": 38,
-   "trend_vt@1": 38,
-   "knn@1": 38,
-   "tsmom@1": 38,
-   "logit@1": 38
+   "baseline@1": 40,
+   "trend_vt@1": 40,
+   "knn@1": 40,
+   "tsmom@1": 40,
+   "logit@1": 40
   },
   "coins": [
    "BTC",
    "ETH"
   ],
-  "n_days": 19,
+  "n_days": 20,
   "first_asof": "2026-11-10",
-  "last_asof": "2026-11-30",
+  "last_asof": "2026-12-01",
   "first_created_at": "2026-11-11T04:37:28Z",
-  "last_created_at": "2026-12-01T00:30:58Z",
+  "last_created_at": "2026-12-02T00:31:52Z",
   "missing_days": [
    "2026-11-26",
    "2026-11-27"
   ],
   "runs": {
    "window": 14,
-   "from_asof": "2026-11-17",
-   "to_asof": "2026-11-30",
+   "from_asof": "2026-11-18",
+   "to_asof": "2026-12-01",
    "n_mornings": 14,
    "n_written": 12,
    "n_missed": 2,
@@ -103,12 +103,6 @@
    "median": "08:31",
    "n_late": 0,
    "rows": [
-    {
-     "asof": "2026-11-17",
-     "morning": "2026-11-18",
-     "written_tpe": "08:29",
-     "same_morning": true
-    },
     {
      "asof": "2026-11-18",
      "morning": "2026-11-19",
@@ -174,13 +168,19 @@
      "morning": "2026-12-01",
      "written_tpe": "08:30",
      "same_morning": true
+    },
+    {
+     "asof": "2026-12-01",
+     "morning": "2026-12-02",
+     "written_tpe": "08:31",
+     "same_morning": true
     }
    ]
   }
  },
  "scores": {
-  "n": 140,
-  "n_champion": 28
+  "n": 150,
+  "n_champion": 30
  },
  "verification": {
   "min_live_days": 56,
@@ -189,7 +189,7 @@
   "first_score_due": "2026-11-17",
   "last_needed_asof": "2027-01-04",
   "scored_by": "2027-01-11",
-  "days_logged": 19,
+  "days_logged": 20,
   "gap_adjusted": {
    "missing_n": 2,
    "last_needed_asof": "2027-01-06",
@@ -198,7 +198,7 @@
    "earliest_review_no_gap": "2027-01-18",
    "delay_weeks": 0,
    "slack_days": 4,
-   "assumes_no_more_gaps_after": "2026-11-30"
+   "assumes_no_more_gaps_after": "2026-12-01"
   }
  },
  "paper": {
@@ -206,40 +206,40 @@
   "models": {
    "baseline@1": {
     "start": "2026-11-10",
-    "rows": 21,
-    "end": "2026-11-30",
-    "equity": 806098.43,
+    "rows": 22,
+    "end": "2026-12-01",
+    "equity": 806184.49,
     "cum_cost": 4182.43,
-    "ret": -0.193902
+    "ret": -0.193816
    },
    "knn@1": {
     "start": "2026-11-10",
-    "rows": 21,
-    "end": "2026-11-30",
+    "rows": 22,
+    "end": "2026-12-01",
     "equity": 811680.03,
     "cum_cost": 5401.78,
     "ret": -0.18832
    },
    "logit@1": {
     "start": "2026-11-10",
-    "rows": 21,
-    "end": "2026-11-30",
-    "equity": 959586.22,
-    "cum_cost": 1350.36,
-    "ret": -0.040414
+    "rows": 22,
+    "end": "2026-12-01",
+    "equity": 959598.09,
+    "cum_cost": 1368.26,
+    "ret": -0.040402
    },
    "trend_vt@1": {
     "start": "2026-11-10",
-    "rows": 21,
-    "end": "2026-11-30",
+    "rows": 22,
+    "end": "2026-12-01",
     "equity": 992047.62,
     "cum_cost": 1203.47,
     "ret": -0.007952
    },
    "tsmom@1": {
     "start": "2026-11-10",
-    "rows": 21,
-    "end": "2026-11-30",
+    "rows": 22,
+    "end": "2026-12-01",
     "equity": 967446.82,
     "cum_cost": 1361.36,
     "ret": -0.032553
