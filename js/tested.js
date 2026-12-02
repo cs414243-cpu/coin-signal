@@ -23,7 +23,7 @@ export function holdHtml(T) {
   return `<div class="ts-note">${hold}${p50}</div>`;
 }
 
-export function testedCard(T) {
+export function testedCard(T, note = '') {   // v111: note = OF.testedNote() (回測比較好看，為什麼還是不採用？)
   if (!T || !Array.isArray(T.signals) || !T.signals.length) return '<section class="card" id="tested"><h2>試過但沒通過的訊號</h2><p class="small">資料暫時讀不到。</p></section>';
   const n = T.signals.length, rej = T.signals.filter(s => s.verdict === '沒通過').length;
   const groups = GROUPS.map(([g, title]) => {
@@ -35,6 +35,7 @@ export function testedCard(T) {
   return `<section class="card" id="tested"><h2>試過但沒通過的訊號</h2>
     <p class="small">這些都是新聞或研究常提到、聽起來有道理的訊號。每一個都和目前的預測規則（冠軍）比過：先只用 2022–23 年的資料事先選好版本，再看 <strong>2024 年起</strong>（選的時候沒看過的期間，BTC＋ETH 合計）的結果。</p>
     <p class="ts-sum"><strong>共 ${n} 個，${rej} 個沒通過${n > rej ? `，${n - rej} 個說明整理中` : ''}，0 個採用。</strong>看到這些標題時，不用為了它們調整買賣。</p>
+    ${note || ''}
     ${searchHtml(T)}
     ${groups}
     ${holdHtml(T)}
