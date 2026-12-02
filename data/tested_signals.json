@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-02T00:47:47+00:00",
+ "generated_at": "2026-12-02T08:43:14+00:00",
  "as_of": "2026-12-02",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 111,
+ "count": 112,
  "topics": [
   {
    "key": "macro",
@@ -3596,6 +3596,40 @@
    "brier_dm_p": null,
    "result_text": "2024 年起：夏普 1.002（冠軍 0.830）、年化 14.2%（15.7%）、最大跌幅 −15.7%（−18.4%）。",
    "judge_text": "只比冠軍多一點點，比冠軍好的把握 77%（規則要約 97.5%），很可能只是運氣。"
+  },
+  {
+   "id": "mfg_survey",
+   "group": "tweak",
+   "topic": "macro",
+   "name": "美國「製造業景氣調查」（ISM／PMI 類，用費城、紐約聯準銀行每月的工廠景氣調查）三個月內快速轉差、或比過去一年偏弱",
+   "what": "常聽說「比特幣跟著 ISM 製造業指數（景氣循環）走：工廠景氣轉差，幣就會跌」。ISM 本身不在免費的聯準會資料庫裡，所以用每個月當月就公布、走勢和 ISM 很像的兩個區域調查（費城聯準銀行製造業調查、紐約聯準銀行 Empire State 調查）取平均；第 M 個月的值到 M+1 月 1 日才用（只用當時已公布的數字）。看最近 3 個月的變化，以及和前 12 個月比的高低。版本：快速轉差時投入減半（主要說法）、比過去一年偏弱時減半、偏弱又在轉差時減半、快速轉好時減半（股市研究說景氣差時之後報酬反而較高），以及依變化調整上漲機率。",
+   "why": "2022–23 年選模期間主要說法「快速轉差就減半」看起來不錯（夏普 0.877 vs 冠軍 0.723），但 2024 年後和冠軍一樣（0.824 vs 0.829，比冠軍好的把握 51%，門檻 97.5%），沒有贏過單純少放 15%。「比過去一年偏弱就減半」2024 年後明顯比冠軍差（0.554 vs 0.829）：那段時間工廠景氣偏弱之後，幣反而大漲（照規則有放時，下一週平均 BTC +6.1%、ETH +9.9%，但只有約 8 週）。上漲機率沒有變準（p＝0.75）。景氣偏弱的週，下一週大漲大跌（±10% 以上）確實比較常見，但事後補做的檢查顯示，扣掉「最近本來就波動大」之後就沒有幫助，不算事前線索。所以看到「ISM／製造業景氣轉差、幣要跌」的說法，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-02",
+   "file": "forecast/proposals/proto_mfg_survey_results.json",
+   "proposal": "forecast/proposals/P-mfg-survey.md",
+   "variant": "ms_fall_cut",
+   "is_failed": false,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.824,
+    "cagr": 0.1513,
+    "maxdd": -0.1795,
+    "brier": 0.2523
+   },
+   "champ_oos": {
+    "sharpe": 0.829,
+    "cagr": 0.1564,
+    "maxdd": -0.1842,
+    "brier": 0.2523
+   },
+   "is_sharpe": 0.877,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.506,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.824（冠軍 0.829）、年化 15.1%（15.6%）、最大跌幅 −17.9%（−18.4%）。",
+   "judge_text": "比冠軍差。"
   },
   {
    "id": "return_dispersion",
