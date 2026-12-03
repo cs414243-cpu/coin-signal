@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-02T08:43:14+00:00",
- "as_of": "2026-12-02",
+ "generated_at": "2026-12-03T08:43:07+00:00",
+ "as_of": "2026-12-03",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 112,
+ "count": 113,
  "topics": [
   {
    "key": "macro",
@@ -3630,6 +3630,40 @@
    "brier_dm_p": null,
    "result_text": "2024 年起：夏普 0.824（冠軍 0.829）、年化 15.1%（15.6%）、最大跌幅 −17.9%（−18.4%）。",
    "judge_text": "比冠軍差。"
+  },
+  {
+   "id": "risk_appetite",
+   "group": "tweak",
+   "topic": "markets",
+   "name": "美股「小型股、晶片股」跑輸大盤（羅素 2000、半導體 ETF 相對標普 500 變弱＝美股投機胃口轉弱）",
+   "what": "常聽說「幣是美股風險胃口的最前端：小型股、晶片股開始跑輸大盤，代表投機的錢在退，比特幣就會跟著跌」。財金研究也發現，投資人情緒最先反映在小型、難估值的股票上（Baker 與 Wurgler 2006、Kumar 與 Lee 2006）。用美股小型股 ETF（IWM）和半導體 ETF（SMH）各自相對標普 500 ETF（SPY）的強弱取平均，看最近約一個月（20 個交易日）的變化，以及和前一年比的高低；美股收盤要到幣的下一根日K才用（只用當時已知的價格）。版本：快速轉弱時投入減半（主要說法）、比過去一年偏弱時減半、偏弱又在轉弱時減半、快速轉強（過熱）時減半，以及依變化調整上漲機率。",
+   "why": "2022–23 年選模期間主要說法「快速轉弱就減半」看起來不錯（夏普 0.839 vs 冠軍 0.723），但 2024 年後和冠軍一樣（0.830 vs 0.828，比冠軍好的把握 50%，門檻 97.5%），沒有贏過單純少放 15%，買賣次數還變多。方向其實兩段都對：照規則有放、又遇到美股投機胃口快速轉弱時，下一週 2024 年後 BTC 平均 −1.6%（其他時候 +0.9%）、ETH −1.3%（+1.0%）——但差距小、不穩定，減半後扣掉成本就沒有好處。「偏弱又在轉弱」2024 年後略好（0.856）但不顯著（把握 70%）。上漲機率沒有變準（p＝0.67）。拿來預告下週大漲大跌也沒有幫助（扣掉最近本來的波動後就沒用）。所以看到「小型股、晶片股跑輸，幣要跌」的說法，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-03",
+   "file": "forecast/proposals/proto_risk_appetite_results.json",
+   "proposal": "forecast/proposals/P-risk-appetite.md",
+   "variant": "ra_fall_cut",
+   "is_failed": false,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.83,
+    "cagr": 0.1499,
+    "maxdd": -0.1843,
+    "brier": 0.2523
+   },
+   "champ_oos": {
+    "sharpe": 0.828,
+    "cagr": 0.1562,
+    "maxdd": -0.1842,
+    "brier": 0.2523
+   },
+   "is_sharpe": 0.839,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.501,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.830（冠軍 0.828）、年化 15.0%（15.6%）、最大跌幅 −18.4%（−18.4%）。",
+   "judge_text": "只比冠軍多一點點，比冠軍好的把握 50.1%（規則要約 97.5%），很可能只是運氣。"
   },
   {
    "id": "return_dispersion",

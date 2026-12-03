@@ -224,7 +224,7 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v112';   // v112: 「一週後約」翻轉價兩條平均價都估（空手／持有時一週內可能換成另一條比較近，例 BTC 12/3）；進階「翻轉價會自己移動」多一段「會換一條線」；不改建議
+const VERSION = 'v113';   // v113: 進階「試過但沒通過的訊號」補 P-risk-appetite（美股小型股、晶片股跑輸大盤）白話列；首頁、建議不變
 // prev:   // v110: 提案 P-mfg-survey（美國製造業景氣調查 ISM 替身）沒通過 → 進階「試過但沒通過的訊號」補一列白話（tested_signals 112 列）；不改建議、不改首頁
 // was: const VERSION = 'v108';   // v108: 進階「空手要等多久」卡最後多一段（收合）「空手很久之後第一次轉加碼」（data/longflat.json，一次快照）
 // was: const VERSION = 'v107';   // v107: 進階「試過但沒通過的訊號」補 P-absorption（吸收比率：山寨幣綁在一起動的程度）白話列；不改建議、不改首頁
