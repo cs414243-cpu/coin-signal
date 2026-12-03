@@ -65,6 +65,7 @@ import * as ETR from './etfroute.js';   // v89
 import * as FT from './fundtiming.js';   // v90
 import * as PA from './prepalert.js';   // v97
 import * as EW from './eventwait.js';   // v98
+import * as RN from './relnight.js';   // v114: 數據公布那一晚（本週要注意跟著手機時間＋進階卡）
 import * as SWK from './stockweek.js';   // v99
 import * as DDP from './deepdrop.js';   // v91
 import * as RBD from './rebound.js';   // v100
@@ -224,7 +225,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v113';   // v113: 進階「試過但沒通過的訊號」補 P-risk-appetite（美股小型股、晶片股跑輸大盤）白話列；首頁、建議不變
+const VERSION = 'v114';   // v114: 首頁「本週要注意」跟著手機時間（哪天早上 8 點的建議才會反映、已公布、過了就拿掉）＋進階「我的錢」組「數據公布那一晚：要半夜看盤嗎？」（data/releasenight.json，一次快照）
+// was: const VERSION = 'v113';   // v113: 進階「試過但沒通過的訊號」補 P-risk-appetite（美股小型股、晶片股跑輸大盤）白話列；首頁、建議不變
 // prev:   // v110: 提案 P-mfg-survey（美國製造業景氣調查 ISM 替身）沒通過 → 進階「試過但沒通過的訊號」補一列白話（tested_signals 112 列）；不改建議、不改首頁
 // was: const VERSION = 'v108';   // v108: 進階「空手要等多久」卡最後多一段（收合）「空手很久之後第一次轉加碼」（data/longflat.json，一次快照）
 // was: const VERSION = 'v107';   // v107: 進階「試過但沒通過的訊號」補 P-absorption（吸收比率：山寨幣綁在一起動的程度）白話列；不改建議、不改首頁
@@ -804,6 +806,7 @@ let RBND = null;   // v100
 let BPRICE = null;   // v101
 let BSIZE = null;   // v106
 let LFLAT = null;   // v108
+let RNIGHT = null;   // v114
 let WCHK = null;   // v92
 let IPOOL = null;   // v93
 let SIZEUP = null;   // v95
@@ -1081,7 +1084,9 @@ function ftHtml() { try { return FT.fundTimingCard(FTIM); } catch (e) { return `
 function ewHtml() { try { return EW.eventWaitCard(EWAIT, EV, weekLine); } catch (e) { return `<section class="card" id="eventwait"><h2>建議剛好在美國重要數據公布前變了：要等公布完再動手嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 // v99: 我也有台股（0050）：台股大跌那週，幣也一起跌嗎？（data/stockweek.json ← backtest/stock_week.py）
 function stockWeekHtml() { try { return SWK.stockWeekCard(STWK); } catch (e) { return `<section class="card" id="stockweek"><h2>我也有台股（0050）：台股大跌那週，幣也一起跌嗎？照建議能少賠嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
-const ewWeek = () => { try { return EW.weekExtra(EWAIT, EV); } catch { return ''; } };
+const ewWeek = () => { try { return EW.weekExtra(EWAIT, RN.timedEV(EV, Date.now())); } catch { return ''; } };   // v114: timed
+const evNow = () => { try { return RN.timedEV(EV, Date.now()); } catch { return EV; } };   // v114
+function rnHtml() { try { return RN.card(RNIGHT); } catch (e) { return `<section class="card" id="relnight"><h2>數據公布那一晚：要半夜看盤嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }   // v114
 function xlHtml() { try { return XL.execLagCard(XLAG); } catch (e) { return `<section class="card" id="execlag"><h2>建議變了，我晚幾天才照做，會差多少？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 // v62: 加碼之後價格跌破買進價，要不要自己先全賣？（data/dipstop.json ← backtest/dip_stop.py）
 // v72: 照建議比一直抱著少賺很多，要不要改成一直抱著？（data/rellag.json ← backtest/rel_lag.py）
@@ -1384,6 +1389,7 @@ async function render(force = false) {
   try { QEXIT = await fetch('data/quickexit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || QEXIT; } catch { QEXIT = QEXIT || null; }   // v63
   try { XLAG = await fetch('data/execlag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || XLAG; } catch { XLAG = XLAG || null; }   // v66
   try { EWAIT = await fetch('data/eventwait.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || EWAIT; } catch { EWAIT = EWAIT || null; }   // v98
+  try { RNIGHT = await fetch('data/releasenight.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RNIGHT; } catch { RNIGHT = RNIGHT || null; }   // v114
   try { BRN = await fetch('data/briernoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BRN; } catch { BRN = BRN || null; }   // v79
   try { PPOW = await fetch('data/promopower.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PPOW; } catch { PPOW = PPOW || null; }   // v78
   try { STWK = await fetch('data/stockweek.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || STWK; } catch { STWK = STWK || null; }   // v99
@@ -1429,7 +1435,7 @@ async function render(force = false) {
   PENDING = LIVE ? FL.pendingChanges(localStorage, LIVE.coins) : {};
   FL.setBadge(Object.keys(PENDING).length);
   el.innerHTML = `
-    ${LIVE ? forecastCard() + weekCard(EV, pcuWeek() + ewWeek()) + trackCard() : '<section class="card"><p class="warn">⚠️ 預測資料暫時讀不到，請按右上角 ↻ 重試。</p></section>'}
+    ${LIVE ? forecastCard() + weekCard(evNow(), pcuWeek() + ewWeek()) + trackCard() : '<section class="card"><p class="warn">⚠️ 預測資料暫時讀不到，請按右上角 ↻ 重試。</p></section>'}
     <details id="adv" class="card adv"${advOpen() ? ' open' : ''}><summary>進階（可不看）</summary>
       <p class="small muted">技術指標、回測和各種試算工具，給 cs 做決策時參考。</p>
       <nav class="tabs" role="tablist"><button role="tab" data-coin="BTC" aria-selected="${coin === 'BTC'}">BTC</button><button role="tab" data-coin="ETH" aria-selected="${coin === 'ETH'}">ETH</button></nav>
@@ -1474,7 +1480,7 @@ async function renderAdv(force = false) {
         <div class="ix-row" data-grp="act"><b class="ix-q">這週要不要動手？</b><a href="#today">今天</a><a href="#nextmove">這週要動手嗎</a><a href="#fullpath">放回最多要多遠</a><a href="#buyprice">真正轉買的價格</a><a href="#intraday">盤中離翻轉價</a><a href="#xsrc">台幣翻轉價</a><a href="#recent">建議變化</a><a href="#splitexit">一次賣完還是分天</a><a href="#dipstop">跌破買進價要先賣嗎</a><a href="#takeprofit">賺了要先落袋嗎</a><a href="#breakeven">賠著要等回本嗎</a><a href="#quickexit">會不會很快又賣掉</a></div>
         <div class="ix-row" data-grp="flat"><b class="ix-q">現在空手怎麼辦？</b><a href="#spells">空手要等多久</a><a href="#lateentry">轉加碼時已漲很多</a><a href="#cashyield">空手的錢放哪</a><a href="#usdtpark">留 USDT 還是換台幣</a><a href="#startany">今天才開始照做</a><a href="#moveweeks">大跌週照建議</a><a href="#dipbuy">大跌後要不要買</a><a href="#deepdrop">跌一半了算便宜嗎</a><a href="#rebound">反彈了要先買嗎</a><a href="#events">大漲跌原因</a><a href="#precursors">大動前兆現在有沒有</a></div>
         <div class="ix-row" data-grp="record"><b class="ix-q">過去賺多少、虧多少？</b><a href="#outcomes">建議之後一週</a><a href="#weekrisk">運氣差的一週</a><a href="#tradeband">差一點要不要動</a><a href="#trips">每一次進場</a><a href="#underwater">跌下來多久回來</a><a href="#years">每一年 vs 抱著</a><a href="#blend">留一部分抱著</a><a href="#sameavg">時機還是放得少</a><a href="#quitcost">連賠想放棄</a><a href="#rellag">落後抱著想換</a></div>
-        <div class="ix-row" data-grp="money"><b class="ix-q">我的錢和成本</b><a href="#journal">我的決策紀錄</a><a href="#risk">我的部位</a><a href="#execlag">晚幾天才照做</a><a href="#eventwait">數據公布前要等嗎</a><a href="#fundtiming">錢放銀行來得及嗎</a><a href="#prepalert">快要買進，先轉台幣</a><a href="#weeklycheck">一週只看一次</a><a href="#coinsplit">BTC／ETH 怎麼分</a><a href="#idlepool">空手那份挪去買另一個？</a><a href="#sizeup">可以放多一點嗎</a><a href="#plan">定期定額</a><a href="#cost">買幣成本</a><a href="#costsens">成本多少還划算</a><a href="#taxdrag">稅後還划算嗎</a><a href="#custody">幣放哪裡</a><a href="#etfroute">改買美股 ETF？</a><a href="#lev">槓桿</a><a href="#twdview">用台幣算成績</a><a href="#stockweek">台股大跌那週</a><a href="#backup">備份／換手機</a></div>
+        <div class="ix-row" data-grp="money"><b class="ix-q">我的錢和成本</b><a href="#journal">我的決策紀錄</a><a href="#risk">我的部位</a><a href="#execlag">晚幾天才照做</a><a href="#eventwait">數據公布前要等嗎</a><a href="#relnight">公布那晚要看盤嗎</a><a href="#fundtiming">錢放銀行來得及嗎</a><a href="#prepalert">快要買進，先轉台幣</a><a href="#weeklycheck">一週只看一次</a><a href="#coinsplit">BTC／ETH 怎麼分</a><a href="#idlepool">空手那份挪去買另一個？</a><a href="#sizeup">可以放多一點嗎</a><a href="#plan">定期定額</a><a href="#cost">買幣成本</a><a href="#costsens">成本多少還划算</a><a href="#taxdrag">稅後還划算嗎</a><a href="#custody">幣放哪裡</a><a href="#etfroute">改買美股 ETF？</a><a href="#lev">槓桿</a><a href="#twdview">用台幣算成績</a><a href="#stockweek">台股大跌那週</a><a href="#backup">備份／換手機</a></div>
         <div class="ix-row" data-grp="trust"><b class="ix-q">數字可信嗎？</b><a href="#data">資料可靠度</a><a href="#trust">紀錄可信度</a><a href="#health">預測方法還正常嗎</a><a href="#pupcal">說 X% 會漲準不準</a><a href="#review">每週檢討換了沒</a><a href="#models">模型驗證</a><a href="#tested">沒通過的訊號</a><a href="#bigclues">能預告大漲大跌嗎</a><a href="#notes">研究</a><a href="#signals">訊號細節</a></div></nav>
       ${digHtml()}
       ${AG.wrap('act', `
@@ -1518,6 +1524,7 @@ async function renderAdv(force = false) {
       ${FR.withAsof(riskCard(), FR.asofOf('weekly', DEC), NOW)}
       <div id="xl-wrap">${FR.withAsof(xlHtml(), XLAG?.as_of ?? null, NOW)}</div>
       <div id="ew-wrap">${FR.withAsof(ewHtml(), EWAIT?.as_of ?? null, NOW)}</div>
+      ${rnHtml()}
       ${FR.withAsof(ftHtml(), FTIM?.as_of ?? null, NOW)}
       ${FR.withAsof(paHtml(), PREPA?.as_of ?? null, NOW)}
       ${FR.withAsof(wkHtml(), WCHK?.as_of ?? null, NOW)}

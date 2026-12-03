@@ -15,9 +15,9 @@ export function weekCard(EV, extra = '') {   // v81: extra = PC.weekExtra (only 
   if (!EV) return '';
   const up = EV.upcoming || [];
   const body = up.length
-    ? `<ul class="week-list">${up.map(e => `<li>${esc(weekLine(e))}</li>`).join('')}</ul>`
+    ? `<ul class="week-list">${up.map(e => `<li>${esc(weekLine(e))}${e._note ? ` <span class="small muted wk-note">${esc(e._note)}</span>` : ''}</li>`).join('')}</ul>`   // v114: _note from relnight.timedEV
     : `<p>未來 7 天沒有排定的美國 CPI、聯準會利率決議或非農就業公布。${EV.next_after ? `下一個是 ${esc(weekLine(EV.next_after))}。` : ''}</p>`;
-  return `<section class="card week" id="week"><h2>本週要注意</h2>${body}${extra || ''}<p class="small muted">時間為台北時間；來源是美國聯準會和勞工統計局的官方日程。</p></section>`;
+  return `<section class="card week" id="week"><h2>本週要注意</h2>${body}${extra || ''}<p class="small muted">時間為台北時間；${EV._foot ? esc(EV._foot) : ''}來源是美國聯準會和勞工統計局的官方日程。</p></section>`;   // v114: _foot from relnight.timedEV
 }
 
 function srcLinks(ev) {
