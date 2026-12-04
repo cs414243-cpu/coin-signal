@@ -26,6 +26,7 @@ import * as RLG from './rellag.js';
 import * as DDP from './deepdrop.js';
 import * as RBD from './rebound.js';
 import * as SAV from './sameavg.js';
+import * as PEER from './peers.js';   // v116
 
 /** Answer classes, in display order of the summary. */
 export const CLS = {
@@ -118,6 +119,11 @@ export const ITEMS = [
     const v = D.verdict;
     return v === 'better' ? r('rule', '照建議比較好：時機有加分。') : v === 'worse' ? r('alt', '固定放同樣平均比例，過去一樣或更好。')
       : r('unclear', `還沒有證明時機有加分${SAV.ruleAhead(D) ? '，但兩段照建議都賺得比較多、跌得比較淺' : ''}。`); } },
+  // v116: 冠軍空手、多數挑戰者想放（data/peervote.json ← backtest/peer_vote.py, rule f2）
+  { id: 'models', key: 'peervote', ok: PEER.validVote, q: '首頁說空手，但別的預測方法多數想放，要先跟著放一點嗎？', answer: D => {
+    const a = D.verdict.answer.f2;
+    return a === 'follow_hurts' ? r('rule', '不要：過去這種時候先跟著放，兩段時間都比只照首頁差。') : a === 'follow_helps' ? r('alt', '過去先跟著放一點比較好（仍只是回測）。')
+      : a === 'no_difference' ? r('same', '跟著放和照首頁差不多，沒有比較好。') : r('unclear', '跟著放有沒有比較好，說不準；照首頁就好。'); } },
 ];
 
 /** data = { <key>: parsed json or null }. Returns rows [{item, ok, c, t, asof}] and counts. */

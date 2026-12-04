@@ -225,7 +225,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v115';   // v115: 進階「試過但沒通過的訊號」補 P-fomc-cycle（聯準會開會週期的偶數週）白話列；首頁、建議不變
+const VERSION = 'v116';   // v116: 進階「預測模型」卡「今天每個方法怎麼說」照今天幾個挑戰者想放回答（data/peervote.json，每週一重算）＋進階總表多一列；首頁、建議不變
+// was: const VERSION = 'v115';   // v115: 進階「試過但沒通過的訊號」補 P-fomc-cycle（聯準會開會週期的偶數週）白話列；首頁、建議不變
 // was: const VERSION = 'v114';   // v114: 首頁「本週要注意」跟著手機時間（哪天早上 8 點的建議才會反映、已公布、過了就拿掉）＋進階「我的錢」組「數據公布那一晚：要半夜看盤嗎？」（data/releasenight.json，一次快照）
 // was: const VERSION = 'v113';   // v113: 進階「試過但沒通過的訊號」補 P-risk-appetite（美股小型股、晶片股跑輸大盤）白話列；首頁、建議不變
 // prev:   // v110: 提案 P-mfg-survey（美國製造業景氣調查 ISM 替身）沒通過 → 進階「試過但沒通過的訊號」補一列白話（tested_signals 112 列）；不改建議、不改首頁
@@ -929,6 +930,7 @@ function recentCard() {
 }
 
 // ======================= v4: 未來一週預測建議（來自每日預測帳本 data/live.json） =======================
+let PVOTE = null;   // v116: data/peervote.json
 let LIVE = null, EV = null, TRUST = null, DEV, FROWS = null, PEERS = null, PWAIT = null, EARLY = null;   // v75: FROWS, PEERS; v76: PWAIT; v77: EARLY
 const ACT_CLS = { add: 'st-hold', hold: 'st-hold', reduce: 'st-reduce', out: 'st-out' };
 const ACT_HINT = { add: '比前一天建議多放一些', hold: '維持建議的比例', reduce: '比全部放進去少', out: '先不要放' };
@@ -1072,7 +1074,7 @@ function idlePoolHtml() { try { return IPL.idlePoolCard(IPOOL); } catch (e) { re
 // v96: 想自己改一下做法？過去試過的答案，一張看完（只讀各卡資料檔自己的 verdict；不算新回測、不改建議）
 function digHtml() {
   try { return DGS.digestCard({ execlag: XLAG, eventwait: EWAIT, weeklycheck: WCHK, fundtiming: FTIM, splitexit: SPLITX, earlyentry: EARLY, tradeband: TBAND, lateentry: LENTRY, dipstop: DSTOP,
-    takeprofit: TPROF, breakeven: BEVEN, sizeup: SIZEUP, idlepool: IPOOL, coinsplit: CSPLIT, etfroute: ETFR, deepdrop: DDROP, rebound: RBND, quitcost: QCOST, rellag: RLAG, sameavg: SAVG }); }
+    takeprofit: TPROF, breakeven: BEVEN, sizeup: SIZEUP, idlepool: IPOOL, coinsplit: CSPLIT, etfroute: ETFR, deepdrop: DDROP, rebound: RBND, quitcost: QCOST, rellag: RLAG, sameavg: SAVG, peervote: PVOTE }); }
   catch (e) { return `<section class="card" id="digest"><h2>想自己改一下做法？過去試過的答案，一張看完</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; }
 }
 function sizeUpHtml() { try { return SZU.sizeUpCard(SIZEUP); } catch (e) { return `<section class="card" id="sizeup"><h2>建議只放一點點，我可以放多一點嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
@@ -1233,7 +1235,7 @@ function modelsCard() {
   return `<section class="card" id="models"><h2>預測模型與自我改善機制</h2>
     <p class="small">每天早上 8 點收盤後，所有登記的模型各自預測 BTC、ETH 未來 7 天（上漲機率、價格區間、建議部位），寫進只能新增、不能改的帳本（每筆都有雜湊鏈，並推到公開 GitHub）。7 天到期就自動評分，每個模型也各自跑一個虛擬 NT$100 萬的投資組合。每週檢討一次：挑戰者要實際累積 ≥ 8 週，而且「預測分數（Brier）」和「虛擬投資的風險調整報酬」都顯著比冠軍好、歷史回測不更差、最大跌幅不多跌 5 個百分點以上，才會取代冠軍。模型程式碼一登記就凍結；想改參數只能登記新版本、從零開始累積紀錄。</p>
     <div class="scroll"><table class="bt"><thead><tr><th>模型</th><th>實盤預測／已評分</th><th>實盤 Brier</th><th>虛擬投資</th><th>回測 Brier</th><th>回測年化</th><th>回測最大跌幅</th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${(() => { try { return PEER.block(FROWS, LIVE, PEERS); } catch { return ''; } })()}
+    ${(() => { try { return PEER.block(FROWS, LIVE, PEERS, PVOTE); } catch { return ''; } })()}
     <p class="small muted" id="pup-note">${esc(PU.advNote(LIVE))}</p>
     ${RB.robustLine()}
     ${CH.closeHourLine()}
@@ -1430,6 +1432,7 @@ async function render(force = false) {
   try { EARLY = await fetch('data/earlyentry.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || EARLY; } catch { EARLY = EARLY || null; }   // v77
   try { PWAIT = await fetch('data/premwait.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PWAIT; } catch { PWAIT = PWAIT || null; }   // v76
   try { PEERS = await fetch('data/peers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PEERS; } catch { PEERS = PEERS || null; }   // v75
+  try { PVOTE = await fetch('data/peervote.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PVOTE; } catch { PVOTE = PVOTE || null; }   // v116
   try { BNOISE = await fetch('data/bandnoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BNOISE; } catch { BNOISE = BNOISE || null; }
   try { XSRC = await fetch('data/xsrc.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || XSRC; } catch { XSRC = XSRC || null; }
   TICK = { BTC: { status: 'loading' }, ETH: { status: 'loading' } };
