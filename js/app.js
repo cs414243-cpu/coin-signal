@@ -225,7 +225,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v116';   // v116: 進階「預測模型」卡「今天每個方法怎麼說」照今天幾個挑戰者想放回答（data/peervote.json，每週一重算）＋進階總表多一列；首頁、建議不變
+const VERSION = 'v117';   // v117: 進階「試過但沒通過的訊號」補 P-downside-vol（只看下跌的波動／下行半變異數）白話列；首頁、建議不變
+// was: const VERSION = 'v116';   // v116: 進階「預測模型」卡「今天每個方法怎麼說」照今天幾個挑戰者想放回答（data/peervote.json，每週一重算）＋進階總表多一列；首頁、建議不變
 // was: const VERSION = 'v115';   // v115: 進階「試過但沒通過的訊號」補 P-fomc-cycle（聯準會開會週期的偶數週）白話列；首頁、建議不變
 // was: const VERSION = 'v114';   // v114: 首頁「本週要注意」跟著手機時間（哪天早上 8 點的建議才會反映、已公布、過了就拿掉）＋進階「我的錢」組「數據公布那一晚：要半夜看盤嗎？」（data/releasenight.json，一次快照）
 // was: const VERSION = 'v113';   // v113: 進階「試過但沒通過的訊號」補 P-risk-appetite（美股小型股、晶片股跑輸大盤）白話列；首頁、建議不變
