@@ -225,7 +225,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v114';   // v114: 首頁「本週要注意」跟著手機時間（哪天早上 8 點的建議才會反映、已公布、過了就拿掉）＋進階「我的錢」組「數據公布那一晚：要半夜看盤嗎？」（data/releasenight.json，一次快照）
+const VERSION = 'v115';   // v115: 進階「試過但沒通過的訊號」補 P-fomc-cycle（聯準會開會週期的偶數週）白話列；首頁、建議不變
+// was: const VERSION = 'v114';   // v114: 首頁「本週要注意」跟著手機時間（哪天早上 8 點的建議才會反映、已公布、過了就拿掉）＋進階「我的錢」組「數據公布那一晚：要半夜看盤嗎？」（data/releasenight.json，一次快照）
 // was: const VERSION = 'v113';   // v113: 進階「試過但沒通過的訊號」補 P-risk-appetite（美股小型股、晶片股跑輸大盤）白話列；首頁、建議不變
 // prev:   // v110: 提案 P-mfg-survey（美國製造業景氣調查 ISM 替身）沒通過 → 進階「試過但沒通過的訊號」補一列白話（tested_signals 112 列）；不改建議、不改首頁
 // was: const VERSION = 'v108';   // v108: 進階「空手要等多久」卡最後多一段（收合）「空手很久之後第一次轉加碼」（data/longflat.json，一次快照）
