@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-04T00:36:14Z",
+ "generated_at": "2026-12-05T00:29:05Z",
  "schema": 1,
  "files": {
   "forecasts.jsonl": {
-   "rows": 220,
+   "rows": 230,
    "ok": true,
    "error": null,
-   "last_hash": "07d291a1acc1b4089108e37802f2580543eea5f5abfe5dee7781d210ff09fa6a"
+   "last_hash": "eed45e5565dc04eca9c4431a503c684ecb37db116a6fb9e6383b24f7a47d0284"
   },
   "scores.jsonl": {
    "rows": 160,
@@ -15,10 +15,10 @@
    "last_hash": "f7851abba8be9170c5b8be1f5c02a7d8b053202d0bec02ad12098b326ff8c0f8"
   },
   "paper.jsonl": {
-   "rows": 120,
+   "rows": 125,
    "ok": true,
    "error": null,
-   "last_hash": "7dbbc369b3bbdd361d0fdcdb92d45ad84183e4ddc1aee19d9516317f5d3bcfc6"
+   "last_hash": "31906267c41484821911025c08a74cf555cf156fe15fc7a33c9b2fc51f7cfdf0"
   },
   "events.jsonl": {
    "rows": 6,
@@ -65,32 +65,32 @@
  "champion": "trend_vt@1",
  "chain_ok": true,
  "forecasts": {
-  "n": 220,
-  "n_champion": 44,
+  "n": 230,
+  "n_champion": 46,
   "by_model": {
-   "baseline@1": 44,
-   "trend_vt@1": 44,
-   "knn@1": 44,
-   "tsmom@1": 44,
-   "logit@1": 44
+   "baseline@1": 46,
+   "trend_vt@1": 46,
+   "knn@1": 46,
+   "tsmom@1": 46,
+   "logit@1": 46
   },
   "coins": [
    "BTC",
    "ETH"
   ],
-  "n_days": 22,
+  "n_days": 23,
   "first_asof": "2026-11-10",
-  "last_asof": "2026-12-03",
+  "last_asof": "2026-12-04",
   "first_created_at": "2026-11-11T04:37:28Z",
-  "last_created_at": "2026-12-04T00:35:50Z",
+  "last_created_at": "2026-12-05T00:28:42Z",
   "missing_days": [
    "2026-11-26",
    "2026-11-27"
   ],
   "runs": {
    "window": 14,
-   "from_asof": "2026-11-20",
-   "to_asof": "2026-12-03",
+   "from_asof": "2026-11-21",
+   "to_asof": "2026-12-04",
    "n_mornings": 14,
    "n_written": 12,
    "n_missed": 2,
@@ -103,12 +103,6 @@
    "median": "08:31",
    "n_late": 0,
    "rows": [
-    {
-     "asof": "2026-11-20",
-     "morning": "2026-11-21",
-     "written_tpe": "08:30",
-     "same_morning": true
-    },
     {
      "asof": "2026-11-21",
      "morning": "2026-11-22",
@@ -174,6 +168,12 @@
      "morning": "2026-12-04",
      "written_tpe": "08:35",
      "same_morning": true
+    },
+    {
+     "asof": "2026-12-04",
+     "morning": "2026-12-05",
+     "written_tpe": "08:28",
+     "same_morning": true
     }
    ]
   }
@@ -189,7 +189,7 @@
   "first_score_due": "2026-11-17",
   "last_needed_asof": "2027-01-04",
   "scored_by": "2027-01-11",
-  "days_logged": 22,
+  "days_logged": 23,
   "gap_adjusted": {
    "missing_n": 2,
    "last_needed_asof": "2027-01-06",
@@ -198,7 +198,7 @@
    "earliest_review_no_gap": "2027-01-18",
    "delay_weeks": 0,
    "slack_days": 4,
-   "assumes_no_more_gaps_after": "2026-12-03"
+   "assumes_no_more_gaps_after": "2026-12-04"
   }
  },
  "paper": {
@@ -206,43 +206,43 @@
   "models": {
    "baseline@1": {
     "start": "2026-11-10",
-    "rows": 24,
-    "end": "2026-12-03",
-    "equity": 748115.88,
+    "rows": 25,
+    "end": "2026-12-04",
+    "equity": 649995.64,
     "cum_cost": 4182.43,
-    "ret": -0.251884
+    "ret": -0.350004
    },
    "knn@1": {
     "start": "2026-11-10",
-    "rows": 24,
-    "end": "2026-12-03",
-    "equity": 809953.61,
+    "rows": 25,
+    "end": "2026-12-04",
+    "equity": 752765.99,
     "cum_cost": 7128.21,
-    "ret": -0.190046
+    "ret": -0.247234
    },
    "logit@1": {
     "start": "2026-11-10",
-    "rows": 24,
-    "end": "2026-12-03",
-    "equity": 951048.23,
-    "cum_cost": 1409.14,
-    "ret": -0.048952
+    "rows": 25,
+    "end": "2026-12-04",
+    "equity": 939599.76,
+    "cum_cost": 1442.01,
+    "ret": -0.0604
    },
    "trend_vt@1": {
     "start": "2026-11-10",
-    "rows": 24,
-    "end": "2026-12-03",
+    "rows": 25,
+    "end": "2026-12-04",
     "equity": 992047.62,
     "cum_cost": 1203.47,
     "ret": -0.007952
    },
    "tsmom@1": {
     "start": "2026-11-10",
-    "rows": 24,
-    "end": "2026-12-03",
-    "equity": 965628.64,
-    "cum_cost": 1684.56,
-    "ret": -0.034371
+    "rows": 25,
+    "end": "2026-12-04",
+    "equity": 956180.58,
+    "cum_cost": 1783.72,
+    "ret": -0.043819
    }
   }
  }
