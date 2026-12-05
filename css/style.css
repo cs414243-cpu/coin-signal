@@ -212,3 +212,16 @@ html[data-text] .num{overflow-wrap:anywhere}
 .bn .bn-clear{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 10px;font-size:0.8667rem}
 .bn .bn-steps{padding-left:20px;margin:6px 0;font-size:0.9rem}.bn .bn-steps li{margin:4px 0}
 .bn .bn-safe{padding-left:18px;margin:10px 0 6px;color:var(--mut)}
+
+/* v122: 現在價格 */
+.px { margin: .8rem 0 .4rem; padding: .7rem .8rem; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.px-head { margin: 0 0 .35rem; font-weight: 700; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+.px-ref { font-weight: 400; font-size: .8rem; opacity: .7; }
+.px-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; margin: .15rem 0; }
+.px-coin { font-weight: 700; min-width: 2.6em; }
+.px-val { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.px-unit { font-size: .8rem; opacity: .7; }
+.px-chg { font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.px-chg.up { color: #3ecf8e; } .px-chg.down { color: #ff6b6b; } .px-chg.flat { opacity: .75; }
+.px-status, .px-note { margin: .3rem 0 0; }
+.px-cross { margin: .4rem 0 0; color: #ffcc66; }

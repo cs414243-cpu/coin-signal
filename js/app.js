@@ -15,6 +15,7 @@ import * as EE from './earlyentry.js';   // v77
 import * as TS from './tested.js';
 import * as TB from './tradeband.js';
 import * as BN from './binance.js';   // v121: 在幣安怎麼做
+import * as PX from './price.js';   // v122: 即時價格（公開行情、不需金鑰）
 import * as RB from './robust.js';
 import * as CH from './closehour.js';
 import * as OF from './overfit.js';
@@ -226,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v121';   // v121: 首頁「未來一週預測建議」正下方加「在幣安怎麼做」（每個幣一個動詞：不用動／買進／賣出／全部賣成 USDT；可填打算投入的 USDT 與持有數量算金額，只存這支手機；幣安 App 現貨點法；建議和計算不變）
+const VERSION = 'v122';   // v122: 打開更快（先用手機存的資料畫、背景更新）＋首頁「現在價格」（BTC、ETH 即時 USDT 價、和早上 8 點收盤比、每 20 秒更新）
+// was: const VERSION = 'v121';   // v121: 首頁「未來一週預測建議」正下方加「在幣安怎麼做」（每個幣一個動詞：不用動／買進／賣出／全部賣成 USDT；可填打算投入的 USDT 與持有數量算金額，只存這支手機；幣安 App 現貨點法；建議和計算不變）
 // was: const VERSION = 'v120';   // v120: 進階「試過但沒通過的訊號」補 P-nvt（鏈上本益比 NVT：總市值 ÷ 鏈上轉帳金額）白話列；首頁、建議不變
 // was: const VERSION = 'v119';   // v119: 系統優化：首頁資料約 70 個檔案改成同時下載（原本一個接一個，慢網路要等很久）；首頁、建議、卡片內容都不變
 // was: const VERSION = 'v118';   // v118: 進階「大動前兆」卡多一段：大漲大跌之前一天，前兆有沒有先亮（2024 年起每一次＋最近 10 次）、照建議那天放多少（data/movewarn.json，每週一重算）；首頁、建議不變
@@ -756,11 +758,39 @@ function liveLine(c) {
   const L = liveInfo(c);
   return ID.homeLine(c, t, L, INTRA) + (() => { try { return EE.homeHint(EARLY, L); } catch { return ''; } })();   // v77
 }
-async function loadTickers() {
-  TICK = { BTC: { status: 'loading' }, ETH: { status: 'loading' } };
-  await Promise.all(['BTC', 'ETH'].map(async c => { TICK[c] = await fetchTicker(c, CTX[c]?.live?.candleSrc).catch(e => ({ status: 'error', errors: [String(e.message || e)], at: Date.now() })); }));
-  updateOuts();
+async function loadTickers() { await pxTick(); }   // v122: one shared live-price loop (price.js) feeds TICK
+// ======================= v122: 現在價格（BTC、ETH 即時 USDT 價；只供參考，建議看早上 8 點收盤） =======================
+let PXLAST = PX.load(localStorage), PXTRY = null, PXSTOP = null;
+const pxCloses = () => ({ BTC: LIVE?.coins?.BTC?.price_usd ?? null, ETH: LIVE?.coins?.ETH?.price_usd ?? null });
+function pxCross() {
+  // v77 finding kept: crossing a flip price intraday is not a signal; say so next to the price
+  const lines = ['BTC', 'ETH'].map(c => { const L = liveInfo(c); return L && !L.stale && L.changed ? c : null; }).filter(Boolean);
+  if (!lines.length) return '';
+  const early = ['BTC', 'ETH'].map(c => { try { return EE.homeHint(EARLY, liveInfo(c)); } catch { return ''; } }).find(Boolean) || '';
+  return `<p class="px-cross small" data-crossed="1">${lines.join('、')} 盤中已穿過翻轉價，但規則只看早上 8 點收盤，盤中穿過不算訊號，先別動手。</p>${early}`;
 }
+function pxHtml() {
+  const any = LIVE?.coins?.BTC || LIVE?.coins?.ETH;
+  try { return PX.stripHtml({ last: PXLAST, lastTry: PXTRY, closes: pxCloses(), closeLabel: closeLabel(any), now: Date.now() }) + pxCross(); }
+  catch (e) { return `<p class="warn small">即時價格顯示失敗：${esc(e.message || e)}</p>`; }
+}
+function pxUpdate() {
+  const w = document.getElementById('px-wrap'); if (w) w.innerHTML = pxHtml();
+  for (const c of ['BTC', 'ETH']) { const el = document.getElementById(`fc-live-${c}`); if (el) { try { el.innerHTML = liveLine(c); } catch {} } }
+  const io = document.getElementById('intra-out'); if (io) { try { io.innerHTML = intraOut(); } catch {} }
+}
+async function pxTick() {
+  const q = await PX.fetchLive({ ref: LIVE ? pxCloses() : null });
+  PXTRY = q;
+  if (q.status === 'ok') {
+    PXLAST = q; PX.save(localStorage, q);
+    for (const c of ['BTC', 'ETH']) TICK[c] = { status: 'ok', source: q.ticker || q.source, price: q.prices[c], at: q.at, errors: q.errors };
+  } else {
+    for (const c of ['BTC', 'ETH']) if (TICK[c]?.status !== 'ok') TICK[c] = { status: 'error', errors: q.errors, at: q.at };
+  }
+  pxUpdate();
+}
+function pxStart() { if (!PXSTOP) PXSTOP = PX.startLoop({ tick: pxTick }); }
 function intraCard() {
   return `<section class="card" id="intraday"><h2>盤中離翻轉價多遠</h2><div id="intra-out">${intraOut()}</div></section>`;
 }
@@ -1221,6 +1251,7 @@ function forecastCard() {
     <div id="fc-stale-wrap">${staleTop()}</div>
     <div id="fc-pre-wrap">${preHome()}</div>
     ${coinBlock('BTC')}${coinBlock('ETH')}
+    <div id="px-wrap">${pxHtml()}</div>
     <div id="jr-hint-wrap">${JR.homeHint(JR.load(localStorage), LIVE)}</div>
     <p class="small muted">「打算投入的錢」是你願意放在這個幣的上限。建議只看趨勢和波動，<strong>還沒有證明能贏過一直抱著</strong>；它的主要作用是大跌時少虧。</p>
     <details class="fc-more" id="fc-more-all"><summary>更多說明（空手多久、這週動手的機率、要不要每天微調、加到行事曆）</summary>
@@ -1390,7 +1421,9 @@ async function goJournal() {
 
 async function render(force = false) {
   const el = $('#content');
-  el.innerHTML = '<p class="loading">載入中…</p>';
+  if (!el.querySelector('#forecast')) el.innerHTML = '<p class="loading">載入中…</p>';   // v122: on a redraw keep the old screen until the new one is ready
+  if (force) swFresh();   // v122: ↻ = network first for a few seconds
+  pxStart();   // v122: the live price starts loading at once, not after 進階
   // v119 (system optimization): start every data download at once. Before, ~70 files were fetched one after another, so on a
   // slow phone the homepage waited ~70 network round trips. Each value is still awaited and assigned in the same order with
   // the same keep-the-last-good-copy fallback, so what is shown is unchanged; only the waiting overlaps.
@@ -1466,7 +1499,24 @@ async function render(force = false) {
     LEDGER: Promise.all(['forecasts', 'scores'].map(n => fetch(`ledger/${n}.jsonl`, { cache: 'no-cache' }).then(r => r.ok ? r.text() : null))),   // v42
   };
   for (const p of Object.values(PF)) p.catch(() => {});   // failures are handled where each one is awaited
+  // v122: draw the top (recommendation + 現在價格 + 在幣安怎麼做) as soon as live.json and the trade-band file are in, if the
+  // other ~70 files are not all there within 250 ms (first visit / slow network). The full page below then replaces it.
+  // On a repeat open everything comes from the phone's copy within a few ms, so this early pass is skipped (no double work).
+  const btP = (!BT || !DEC || !DCA) ? Promise.all(['backtest', 'decision', 'dca'].map(n => fetch(`data/${n}.json`).then(r => r.json()))) : null;
+  btP?.catch(() => {});
+  if (!el.querySelector('#forecast')) {
+    const all = Promise.allSettled([...Object.values(PF), btP].filter(Boolean)).then(() => true);
+    const quick = await Promise.race([all, new Promise(r => setTimeout(() => r(false), 250))]);
+    if (!quick) {
+      const [lv, tb] = await Promise.allSettled([PF.LIVE, PF.TBAND]);
+      if (lv.status === 'fulfilled' && lv.value) {
+        LIVE = lv.value; if (tb.status === 'fulfilled' && tb.value) TBAND = tb.value;
+        try { el.innerHTML = forecastCard() + binanceCard() + '<p class="loading">其他內容載入中…</p>'; bnWire(); } catch {}
+      }
+    }
+  }
   try {
+    if (btP) [BT, DEC, DCA] = await btP;
     if (!BT || !DEC || !DCA) [BT, DEC, DCA] = await Promise.all(['backtest', 'decision', 'dca'].map(n => fetch(`data/${n}.json`).then(r => r.json())));
   } catch (e) {
     el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p></section>`; return;
@@ -1545,7 +1595,7 @@ async function render(force = false) {
   try { PVOTE = await PF.PVOTE || PVOTE; } catch { PVOTE = PVOTE || null; }   // v116
   try { BNOISE = await PF.BNOISE || BNOISE; } catch { BNOISE = BNOISE || null; }
   try { XSRC = await PF.XSRC || XSRC; } catch { XSRC = XSRC || null; }
-  TICK = { BTC: { status: 'loading' }, ETH: { status: 'loading' } };
+  if (!PXLAST || PXLAST.saved) TICK = { BTC: { status: 'loading' }, ETH: { status: 'loading' } };   // v122: keep a live price the loop already has
   PENDING = LIVE ? FL.pendingChanges(localStorage, LIVE.coins) : {};
   FL.setBadge(Object.keys(PENDING).length);
   el.innerHTML = `
@@ -1562,7 +1612,7 @@ async function render(force = false) {
   devCheck();
   await bkEnv();   // v84: ask once to keep this phone's data (persistent storage) before the 進階 cards render
   await renderAdv(force);
-  await loadTickers();
+  pxUpdate();   // v122: 進階 loaded the daily bars → the flip-price lines next to the live price can be computed now
 }
 // v9: re-verify the published ledger chain on this phone (once per render); refresh the top line and the 進階 card
 async function devCheck() {
@@ -1735,11 +1785,33 @@ $('#content').addEventListener('toggle', e => {
   const s = AG.loadOpen(localStorage); if (d.open) s.add(d.dataset.grp); else s.delete(d.dataset.grp); AG.saveOpen(localStorage, s); syncAllBtn();
 }, true);
 // v41: 連上網路就自動更新（只在剛才是用手機存的資料時）
-window.addEventListener('online', () => { if (document.getElementById('fc-off')) render(true); });
+window.addEventListener('online', () => { if (document.getElementById('fc-off')) render(true); pxTick(); });
+// v122: the SW answers from the saved copy first; it tells us when a background download found newer files → redraw once
+function swFresh() { try { navigator.serviceWorker?.controller?.postMessage({ type: 'fresh', ms: 8000 }); } catch {} }
+let SWUPD = null;
+function swRedraw() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { a.addEventListener('blur', swRedraw, { once: true }); return; }   // never redraw under the user's typing
+  render(false);
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', e => {
+    const m = e.data || {};
+    if (m.type === 'data-updated' && /\/(data|ledger)\//.test(m.path || '')) { clearTimeout(SWUPD); SWUPD = setTimeout(swRedraw, 800); }
+    if (m.type === 'net-fail' && /\/data\/live\.json$/.test(m.path || '')) {   // v41 notice still works: background refresh failed → we are on the saved copy
+      const at = Date.parse(m.date || ''); OFFINFO = { saved: true, at: Number.isFinite(at) ? at : null };
+      const w = document.getElementById('fc-stale-wrap'); if (w && LIVE) w.innerHTML = staleTop();
+    }
+  });
+}
 if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
-  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
 }
-render();
+// v122: register / update-check the SW only after the first screen is drawn (or 8 s), so on a first visit its ~3 MB
+// precache does not compete with the page's own downloads
+let SWREG = false;
+function swRegister() { if (SWREG || !('serviceWorker' in navigator)) return; SWREG = true; navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}); }
+setTimeout(swRegister, 8000);
+render().finally(() => setTimeout(swRegister, 500));
