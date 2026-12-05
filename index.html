@@ -10,12 +10,103 @@
 <meta name="apple-mobile-web-app-title" content="幣訊號">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://data-api.binance.vision https://api.kraken.com https://www.okx.com https://api.exchange.coinbase.com https://fapi.binance.com https://api.bybit.com https://api.alternative.me https://api.coingecko.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://data-api.binance.vision https://api.binance.com https://api.kraken.com https://www.okx.com https://api.exchange.coinbase.com https://fapi.binance.com https://api.bybit.com https://api.alternative.me https://api.coingecko.com">
 <title>幣訊號：未來一週預測建議</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
+<!-- v122: fetch every module at once (no import waterfall); tests/v122.test.mjs checks this list matches the imports -->
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/advgroups.js">
+<link rel="modulepreload" href="js/answers.js">
+<link rel="modulepreload" href="js/backup.js">
+<link rel="modulepreload" href="js/bandregime.js">
+<link rel="modulepreload" href="js/bigclues.js">
+<link rel="modulepreload" href="js/binance.js">
+<link rel="modulepreload" href="js/blend.js">
+<link rel="modulepreload" href="js/breakeven.js">
+<link rel="modulepreload" href="js/buyprice.js">
+<link rel="modulepreload" href="js/buysize.js">
+<link rel="modulepreload" href="js/calendar.js">
+<link rel="modulepreload" href="js/cashyield.js">
+<link rel="modulepreload" href="js/closehour.js">
+<link rel="modulepreload" href="js/coinsplit.js">
+<link rel="modulepreload" href="js/costsens.js">
+<link rel="modulepreload" href="js/custody.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/decision.js">
+<link rel="modulepreload" href="js/deepdrop.js">
+<link rel="modulepreload" href="js/digest.js">
+<link rel="modulepreload" href="js/dipbuy.js">
+<link rel="modulepreload" href="js/dipstop.js">
+<link rel="modulepreload" href="js/earlyentry.js">
+<link rel="modulepreload" href="js/etfroute.js">
+<link rel="modulepreload" href="js/events.js">
+<link rel="modulepreload" href="js/eventwait.js">
+<link rel="modulepreload" href="js/execlag.js">
+<link rel="modulepreload" href="js/firstweek.js">
+<link rel="modulepreload" href="js/flipdrift.js">
+<link rel="modulepreload" href="js/flips.js">
+<link rel="modulepreload" href="js/fresh.js">
+<link rel="modulepreload" href="js/fullpath.js">
+<link rel="modulepreload" href="js/fundtiming.js">
+<link rel="modulepreload" href="js/guard.js">
+<link rel="modulepreload" href="js/health.js">
+<link rel="modulepreload" href="js/idlepool.js">
+<link rel="modulepreload" href="js/intraday.js">
+<link rel="modulepreload" href="js/journal.js">
+<link rel="modulepreload" href="js/ladder.js">
+<link rel="modulepreload" href="js/lateentry.js">
+<link rel="modulepreload" href="js/limitorder.js">
+<link rel="modulepreload" href="js/longflat.js">
+<link rel="modulepreload" href="js/moveweeks.js">
+<link rel="modulepreload" href="js/nextmove.js">
+<link rel="modulepreload" href="js/offline.js">
+<link rel="modulepreload" href="js/outcomes.js">
+<link rel="modulepreload" href="js/overfit.js">
+<link rel="modulepreload" href="js/paperlog.js">
+<link rel="modulepreload" href="js/peers.js">
+<link rel="modulepreload" href="js/preclose.js">
+<link rel="modulepreload" href="js/precursors.js">
+<link rel="modulepreload" href="js/prepalert.js">
+<link rel="modulepreload" href="js/price.js">
+<link rel="modulepreload" href="js/promopower.js">
+<link rel="modulepreload" href="js/pup.js">
+<link rel="modulepreload" href="js/pupcal.js">
+<link rel="modulepreload" href="js/quickexit.js">
+<link rel="modulepreload" href="js/quitcost.js">
+<link rel="modulepreload" href="js/rebound.js">
+<link rel="modulepreload" href="js/reliability.js">
+<link rel="modulepreload" href="js/rellag.js">
+<link rel="modulepreload" href="js/relnight.js">
+<link rel="modulepreload" href="js/review.js">
+<link rel="modulepreload" href="js/robust.js">
+<link rel="modulepreload" href="js/sameavg.js">
+<link rel="modulepreload" href="js/scorenoise.js">
+<link rel="modulepreload" href="js/scoretalk.js">
+<link rel="modulepreload" href="js/signals.js">
+<link rel="modulepreload" href="js/sizeup.js">
+<link rel="modulepreload" href="js/spells.js">
+<link rel="modulepreload" href="js/splitexit.js">
+<link rel="modulepreload" href="js/startany.js">
+<link rel="modulepreload" href="js/stockweek.js">
+<link rel="modulepreload" href="js/takeprofit.js">
+<link rel="modulepreload" href="js/taxdrag.js">
+<link rel="modulepreload" href="js/tested.js">
+<link rel="modulepreload" href="js/textsize.js">
+<link rel="modulepreload" href="js/trackbrief.js">
+<link rel="modulepreload" href="js/tradeband.js">
+<link rel="modulepreload" href="js/trips.js">
+<link rel="modulepreload" href="js/trust.js">
+<link rel="modulepreload" href="js/twcost.js">
+<link rel="modulepreload" href="js/twdview.js">
+<link rel="modulepreload" href="js/underwater.js">
+<link rel="modulepreload" href="js/usdtpark.js">
+<link rel="modulepreload" href="js/weeklycheck.js">
+<link rel="modulepreload" href="js/weekrisk.js">
+<link rel="modulepreload" href="js/xsrc.js">
+<link rel="modulepreload" href="js/years.js">
 </head>
 <body>
 <header class="top">
