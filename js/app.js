@@ -225,7 +225,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v118';   // v118: 進階「大動前兆」卡多一段：大漲大跌之前一天，前兆有沒有先亮（2024 年起每一次＋最近 10 次）、照建議那天放多少（data/movewarn.json，每週一重算）；首頁、建議不變
+const VERSION = 'v119';   // v119: 系統優化：首頁資料約 70 個檔案改成同時下載（原本一個接一個，慢網路要等很久）；首頁、建議、卡片內容都不變
+// was: const VERSION = 'v118';   // v118: 進階「大動前兆」卡多一段：大漲大跌之前一天，前兆有沒有先亮（2024 年起每一次＋最近 10 次）、照建議那天放多少（data/movewarn.json，每週一重算）；首頁、建議不變
 // was: const VERSION = 'v117';   // v117: 進階「試過但沒通過的訊號」補 P-downside-vol（只看下跌的波動／下行半變異數）白話列；首頁、建議不變
 // was: const VERSION = 'v116';   // v116: 進階「預測模型」卡「今天每個方法怎麼說」照今天幾個挑戰者想放回答（data/peervote.json，每週一重算）＋進階總表多一列；首頁、建議不變
 // was: const VERSION = 'v115';   // v115: 進階「試過但沒通過的訊號」補 P-fomc-cycle（聯準會開會週期的偶數週）白話列；首頁、建議不變
@@ -1360,85 +1361,160 @@ async function goJournal() {
 async function render(force = false) {
   const el = $('#content');
   el.innerHTML = '<p class="loading">載入中…</p>';
+  // v119 (system optimization): start every data download at once. Before, ~70 files were fetched one after another, so on a
+  // slow phone the homepage waited ~70 network round trips. Each value is still awaited and assigned in the same order with
+  // the same keep-the-last-good-copy fallback, so what is shown is unchanged; only the waiting overlaps.
+  const PF = {
+    LIVE: fetch('data/live.json', { cache: 'no-cache' }).then(r => { OFFINFO = OFL.savedInfo(r.headers); return r.ok ? r.json() : null; }),   // v41
+    EV: fetch('data/events.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    OUTC: fetch('data/outcomes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    WRISK: fetch('data/weekrisk.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    SPELLS: fetch('data/spells.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    NMOVE: fetch('data/nextmove.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    FDRIFT: fetch('data/flipdrift.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TRIPS: fetch('data/trips.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    MOVEW: fetch('data/moveweeks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    DIPB: fetch('data/dipbuy.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    CYIELD: fetch('data/cashyield.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    STARTA: fetch('data/startany.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    USDTP: fetch('data/usdtpark.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    YEARS: fetch('data/years.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BLEND: fetch('data/blend.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    SPLITX: fetch('data/splitexit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    CSPLIT: fetch('data/coinsplit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    SAVG: fetch('data/sameavg.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    QCOST: fetch('data/quitcost.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    LENTRY: fetch('data/lateentry.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    DSTOP: fetch('data/dipstop.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TPROF: fetch('data/takeprofit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BEVEN: fetch('data/breakeven.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    RLAG: fetch('data/rellag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    HEALTH: fetch('data/health.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PRECU: fetch('data/precursors.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    MWARN: fetch('data/movewarn.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BCLUE: fetch('data/bigclues.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    QEXIT: fetch('data/quickexit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    XLAG: fetch('data/execlag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    EWAIT: fetch('data/eventwait.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    RNIGHT: fetch('data/releasenight.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BRN: fetch('data/briernoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PPOW: fetch('data/promopower.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    STWK: fetch('data/stockweek.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TWDV: fetch('data/twdview.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    REVIEW: fetch('data/review.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PUPC: fetch('data/pupcal.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    FPATH: fetch('data/fullpath.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    UWATER: fetch('data/underwater.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    CSENS: fetch('data/costsens.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TAXD: fetch('data/taxdrag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    ETFR: fetch('data/etfroute.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    DDROP: fetch('data/deepdrop.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    RBND: fetch('data/rebound.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BPRICE: fetch('data/buyprice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BSIZE: fetch('data/buysize.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    LFLAT: fetch('data/longflat.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    WCHK: fetch('data/weeklycheck.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    IPOOL: fetch('data/idlepool.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    SIZEUP: fetch('data/sizeup.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PREPA: fetch('data/prepalert.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    FTIM: fetch('data/fundtiming.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    LORD: fetch('data/limitorder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    LADDER: fetch('data/ladder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TBAND: fetch('data/tradeband.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TRUST: fetch('data/trust.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    FLIPS: fetch('data/flips.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TESTED: fetch('data/tested_signals.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    INTRA: fetch('data/intraday.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    SNOISE: fetch('data/scorenoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    EARLY: fetch('data/earlyentry.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PWAIT: fetch('data/premwait.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PEERS: fetch('data/peers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PVOTE: fetch('data/peervote.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    BNOISE: fetch('data/bandnoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    XSRC: fetch('data/xsrc.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    PLOG: fetch('ledger/paper.jsonl', { cache: 'no-cache' }).then(r => r.ok ? r.text() : null),   // v33
+    LEDGER: Promise.all(['forecasts', 'scores'].map(n => fetch(`ledger/${n}.jsonl`, { cache: 'no-cache' }).then(r => r.ok ? r.text() : null))),   // v42
+  };
+  for (const p of Object.values(PF)) p.catch(() => {});   // failures are handled where each one is awaited
   try {
     if (!BT || !DEC || !DCA) [BT, DEC, DCA] = await Promise.all(['backtest', 'decision', 'dca'].map(n => fetch(`data/${n}.json`).then(r => r.json())));
   } catch (e) {
     el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p></section>`; return;
   }
-  try { LIVE = await fetch('data/live.json', { cache: 'no-cache' }).then(r => { OFFINFO = OFL.savedInfo(r.headers); return r.ok ? r.json() : null; }); } catch { LIVE = LIVE || null; OFFINFO = { saved: true, at: null }; }   // v41
-  try { EV = await fetch('data/events.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || EV; } catch { EV = EV || null; }
-  try { OUTC = await fetch('data/outcomes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || OUTC; } catch { OUTC = OUTC || null; }
-  try { WRISK = await fetch('data/weekrisk.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || WRISK; } catch { WRISK = WRISK || null; }
-  try { SPELLS = await fetch('data/spells.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SPELLS; } catch { SPELLS = SPELLS || null; }
-  try { NMOVE = await fetch('data/nextmove.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || NMOVE; } catch { NMOVE = NMOVE || null; }
-  try { FDRIFT = await fetch('data/flipdrift.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || FDRIFT; } catch { FDRIFT = FDRIFT || null; }   // v35
-  try { TRIPS = await fetch('data/trips.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TRIPS; } catch { TRIPS = TRIPS || null; }   // v36
-  try { MOVEW = await fetch('data/moveweeks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || MOVEW; } catch { MOVEW = MOVEW || null; }   // v45
-  try { DIPB = await fetch('data/dipbuy.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || DIPB; } catch { DIPB = DIPB || null; }   // v46
-  try { CYIELD = await fetch('data/cashyield.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || CYIELD; } catch { CYIELD = CYIELD || null; }   // v48
-  try { STARTA = await fetch('data/startany.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || STARTA; } catch { STARTA = STARTA || null; }   // v49
-  try { USDTP = await fetch('data/usdtpark.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || USDTP; } catch { USDTP = USDTP || null; }   // v52
-  try { YEARS = await fetch('data/years.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || YEARS; } catch { YEARS = YEARS || null; }   // v54
-  try { BLEND = await fetch('data/blend.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BLEND; } catch { BLEND = BLEND || null; }   // v55
-  try { SPLITX = await fetch('data/splitexit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SPLITX; } catch { SPLITX = SPLITX || null; }   // v56
-  try { CSPLIT = await fetch('data/coinsplit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || CSPLIT; } catch { CSPLIT = CSPLIT || null; }   // v58
-  try { SAVG = await fetch('data/sameavg.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SAVG; } catch { SAVG = SAVG || null; }   // v59
-  try { QCOST = await fetch('data/quitcost.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || QCOST; } catch { QCOST = QCOST || null; }   // v60
-  try { LENTRY = await fetch('data/lateentry.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || LENTRY; } catch { LENTRY = LENTRY || null; }   // v61
-  try { DSTOP = await fetch('data/dipstop.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || DSTOP; } catch { DSTOP = DSTOP || null; }   // v62
-  try { TPROF = await fetch('data/takeprofit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TPROF; } catch { TPROF = TPROF || null; }   // v71
-  try { BEVEN = await fetch('data/breakeven.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BEVEN; } catch { BEVEN = BEVEN || null; }   // v94
-  try { RLAG = await fetch('data/rellag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RLAG; } catch { RLAG = RLAG || null; }   // v72
-  try { HEALTH = await fetch('data/health.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || HEALTH; } catch { HEALTH = HEALTH || null; }   // v83
-  try { PRECU = await fetch('data/precursors.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PRECU; } catch { PRECU = PRECU || null; }   // v81
-  try { MWARN = await fetch('data/movewarn.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || MWARN; } catch { MWARN = MWARN || null; }   // v118
-  try { BCLUE = await fetch('data/bigclues.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BCLUE; } catch { BCLUE = BCLUE || null; }   // v65
-  try { QEXIT = await fetch('data/quickexit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || QEXIT; } catch { QEXIT = QEXIT || null; }   // v63
-  try { XLAG = await fetch('data/execlag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || XLAG; } catch { XLAG = XLAG || null; }   // v66
-  try { EWAIT = await fetch('data/eventwait.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || EWAIT; } catch { EWAIT = EWAIT || null; }   // v98
-  try { RNIGHT = await fetch('data/releasenight.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RNIGHT; } catch { RNIGHT = RNIGHT || null; }   // v114
-  try { BRN = await fetch('data/briernoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BRN; } catch { BRN = BRN || null; }   // v79
-  try { PPOW = await fetch('data/promopower.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PPOW; } catch { PPOW = PPOW || null; }   // v78
-  try { STWK = await fetch('data/stockweek.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || STWK; } catch { STWK = STWK || null; }   // v99
-  try { TWDV = await fetch('data/twdview.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TWDV; } catch { TWDV = TWDV || null; }   // v70
-  try { REVIEW = await fetch('data/review.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || REVIEW; } catch { REVIEW = REVIEW || null; }   // v53
-  try { PUPC = await fetch('data/pupcal.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PUPC; } catch { PUPC = PUPC || null; }   // v51
-  try { FPATH = await fetch('data/fullpath.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || FPATH; } catch { FPATH = FPATH || null; }   // v47
-  try { UWATER = await fetch('data/underwater.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || UWATER; } catch { UWATER = UWATER || null; }   // v37
-  try { CSENS = await fetch('data/costsens.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || CSENS; } catch { CSENS = CSENS || null; }   // v38
-  try { TAXD = await fetch('data/taxdrag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TAXD; } catch { TAXD = TAXD || null; }   // v86
-  try { ETFR = await fetch('data/etfroute.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || ETFR; } catch { ETFR = ETFR || null; }   // v89
-  try { DDROP = await fetch('data/deepdrop.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || DDROP; } catch { DDROP = DDROP || null; }   // v91
-  try { RBND = await fetch('data/rebound.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RBND; } catch { RBND = RBND || null; }   // v100
-  try { BPRICE = await fetch('data/buyprice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BPRICE; } catch { BPRICE = BPRICE || null; }   // v101
-  try { BSIZE = await fetch('data/buysize.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BSIZE; } catch { BSIZE = BSIZE || null; }   // v106
-  try { LFLAT = await fetch('data/longflat.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || LFLAT; } catch { LFLAT = LFLAT || null; }   // v108
-  try { WCHK = await fetch('data/weeklycheck.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || WCHK; } catch { WCHK = WCHK || null; }   // v92
-  try { IPOOL = await fetch('data/idlepool.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || IPOOL; } catch { IPOOL = IPOOL || null; }   // v93
-  try { SIZEUP = await fetch('data/sizeup.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SIZEUP; } catch { SIZEUP = SIZEUP || null; }   // v95
-  try { PREPA = await fetch('data/prepalert.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PREPA; } catch { PREPA = PREPA || null; }   // v97
-  try { FTIM = await fetch('data/fundtiming.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || FTIM; } catch { FTIM = FTIM || null; }   // v90
-  try { LORD = await fetch('data/limitorder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || LORD; } catch { LORD = LORD || null; }   // v87
-  try { LADDER = await fetch('data/ladder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || LADDER; } catch { LADDER = LADDER || null; }   // v39
-  try { TBAND = await fetch('data/tradeband.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TBAND; } catch { TBAND = TBAND || null; }
-  try { TRUST = await fetch('data/trust.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TRUST; } catch { TRUST = TRUST || null; }
-  try { FLIPS = await fetch('data/flips.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || FLIPS; } catch { FLIPS = FLIPS || null; }
-  try { TESTED = await fetch('data/tested_signals.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || TESTED; } catch { TESTED = TESTED || null; }
-  try { INTRA = await fetch('data/intraday.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || INTRA; } catch { INTRA = INTRA || null; }
-  try { SNOISE = await fetch('data/scorenoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || SNOISE; } catch { SNOISE = SNOISE || null; }
-  try { PLOG = await fetch('ledger/paper.jsonl', { cache: 'no-cache' }).then(r => r.ok ? r.text() : null).then(t => t === null ? PLOG : PL.parse(t)); } catch { PLOG = PLOG || null; }   // v33
+  try { LIVE = await PF.LIVE; } catch { LIVE = LIVE || null; OFFINFO = { saved: true, at: null }; }   // v41 (v119: started in PF above)
+  try { EV = await PF.EV || EV; } catch { EV = EV || null; }
+  try { OUTC = await PF.OUTC || OUTC; } catch { OUTC = OUTC || null; }
+  try { WRISK = await PF.WRISK || WRISK; } catch { WRISK = WRISK || null; }
+  try { SPELLS = await PF.SPELLS || SPELLS; } catch { SPELLS = SPELLS || null; }
+  try { NMOVE = await PF.NMOVE || NMOVE; } catch { NMOVE = NMOVE || null; }
+  try { FDRIFT = await PF.FDRIFT || FDRIFT; } catch { FDRIFT = FDRIFT || null; }   // v35
+  try { TRIPS = await PF.TRIPS || TRIPS; } catch { TRIPS = TRIPS || null; }   // v36
+  try { MOVEW = await PF.MOVEW || MOVEW; } catch { MOVEW = MOVEW || null; }   // v45
+  try { DIPB = await PF.DIPB || DIPB; } catch { DIPB = DIPB || null; }   // v46
+  try { CYIELD = await PF.CYIELD || CYIELD; } catch { CYIELD = CYIELD || null; }   // v48
+  try { STARTA = await PF.STARTA || STARTA; } catch { STARTA = STARTA || null; }   // v49
+  try { USDTP = await PF.USDTP || USDTP; } catch { USDTP = USDTP || null; }   // v52
+  try { YEARS = await PF.YEARS || YEARS; } catch { YEARS = YEARS || null; }   // v54
+  try { BLEND = await PF.BLEND || BLEND; } catch { BLEND = BLEND || null; }   // v55
+  try { SPLITX = await PF.SPLITX || SPLITX; } catch { SPLITX = SPLITX || null; }   // v56
+  try { CSPLIT = await PF.CSPLIT || CSPLIT; } catch { CSPLIT = CSPLIT || null; }   // v58
+  try { SAVG = await PF.SAVG || SAVG; } catch { SAVG = SAVG || null; }   // v59
+  try { QCOST = await PF.QCOST || QCOST; } catch { QCOST = QCOST || null; }   // v60
+  try { LENTRY = await PF.LENTRY || LENTRY; } catch { LENTRY = LENTRY || null; }   // v61
+  try { DSTOP = await PF.DSTOP || DSTOP; } catch { DSTOP = DSTOP || null; }   // v62
+  try { TPROF = await PF.TPROF || TPROF; } catch { TPROF = TPROF || null; }   // v71
+  try { BEVEN = await PF.BEVEN || BEVEN; } catch { BEVEN = BEVEN || null; }   // v94
+  try { RLAG = await PF.RLAG || RLAG; } catch { RLAG = RLAG || null; }   // v72
+  try { HEALTH = await PF.HEALTH || HEALTH; } catch { HEALTH = HEALTH || null; }   // v83
+  try { PRECU = await PF.PRECU || PRECU; } catch { PRECU = PRECU || null; }   // v81
+  try { MWARN = await PF.MWARN || MWARN; } catch { MWARN = MWARN || null; }   // v118
+  try { BCLUE = await PF.BCLUE || BCLUE; } catch { BCLUE = BCLUE || null; }   // v65
+  try { QEXIT = await PF.QEXIT || QEXIT; } catch { QEXIT = QEXIT || null; }   // v63
+  try { XLAG = await PF.XLAG || XLAG; } catch { XLAG = XLAG || null; }   // v66
+  try { EWAIT = await PF.EWAIT || EWAIT; } catch { EWAIT = EWAIT || null; }   // v98
+  try { RNIGHT = await PF.RNIGHT || RNIGHT; } catch { RNIGHT = RNIGHT || null; }   // v114
+  try { BRN = await PF.BRN || BRN; } catch { BRN = BRN || null; }   // v79
+  try { PPOW = await PF.PPOW || PPOW; } catch { PPOW = PPOW || null; }   // v78
+  try { STWK = await PF.STWK || STWK; } catch { STWK = STWK || null; }   // v99
+  try { TWDV = await PF.TWDV || TWDV; } catch { TWDV = TWDV || null; }   // v70
+  try { REVIEW = await PF.REVIEW || REVIEW; } catch { REVIEW = REVIEW || null; }   // v53
+  try { PUPC = await PF.PUPC || PUPC; } catch { PUPC = PUPC || null; }   // v51
+  try { FPATH = await PF.FPATH || FPATH; } catch { FPATH = FPATH || null; }   // v47
+  try { UWATER = await PF.UWATER || UWATER; } catch { UWATER = UWATER || null; }   // v37
+  try { CSENS = await PF.CSENS || CSENS; } catch { CSENS = CSENS || null; }   // v38
+  try { TAXD = await PF.TAXD || TAXD; } catch { TAXD = TAXD || null; }   // v86
+  try { ETFR = await PF.ETFR || ETFR; } catch { ETFR = ETFR || null; }   // v89
+  try { DDROP = await PF.DDROP || DDROP; } catch { DDROP = DDROP || null; }   // v91
+  try { RBND = await PF.RBND || RBND; } catch { RBND = RBND || null; }   // v100
+  try { BPRICE = await PF.BPRICE || BPRICE; } catch { BPRICE = BPRICE || null; }   // v101
+  try { BSIZE = await PF.BSIZE || BSIZE; } catch { BSIZE = BSIZE || null; }   // v106
+  try { LFLAT = await PF.LFLAT || LFLAT; } catch { LFLAT = LFLAT || null; }   // v108
+  try { WCHK = await PF.WCHK || WCHK; } catch { WCHK = WCHK || null; }   // v92
+  try { IPOOL = await PF.IPOOL || IPOOL; } catch { IPOOL = IPOOL || null; }   // v93
+  try { SIZEUP = await PF.SIZEUP || SIZEUP; } catch { SIZEUP = SIZEUP || null; }   // v95
+  try { PREPA = await PF.PREPA || PREPA; } catch { PREPA = PREPA || null; }   // v97
+  try { FTIM = await PF.FTIM || FTIM; } catch { FTIM = FTIM || null; }   // v90
+  try { LORD = await PF.LORD || LORD; } catch { LORD = LORD || null; }   // v87
+  try { LADDER = await PF.LADDER || LADDER; } catch { LADDER = LADDER || null; }   // v39
+  try { TBAND = await PF.TBAND || TBAND; } catch { TBAND = TBAND || null; }
+  try { TRUST = await PF.TRUST || TRUST; } catch { TRUST = TRUST || null; }
+  try { FLIPS = await PF.FLIPS || FLIPS; } catch { FLIPS = FLIPS || null; }
+  try { TESTED = await PF.TESTED || TESTED; } catch { TESTED = TESTED || null; }
+  try { INTRA = await PF.INTRA || INTRA; } catch { INTRA = INTRA || null; }
+  try { SNOISE = await PF.SNOISE || SNOISE; } catch { SNOISE = SNOISE || null; }
+  try { PLOG = await PF.PLOG.then(t => t === null ? PLOG : PL.parse(t)); } catch { PLOG = PLOG || null; }   // v33
   try {   // v42: 每一筆預測對答案 (public ledger; keep the last good copy when a download fails)
-    const [ft, st] = await Promise.all(['forecasts', 'scores'].map(n => fetch(`ledger/${n}.jsonl`, { cache: 'no-cache' }).then(r => r.ok ? r.text() : null)));
+    const [ft, st] = await PF.LEDGER;
     if (ft !== null) FROWS = AN.parse(ft, 'forecast');   // v75: every model's forecast rows (今天每個方法怎麼說)
     if (st !== null) SROWS = AN.parse(st, 'score');   // v79: every model's scores (5 個方法誰說得比較準)
     if (ft !== null && st !== null) ANS = AN.answerKey(AN.parse(ft, 'forecast'), AN.parse(st, 'score'), LIVE?.champion?.key || 'trend_vt@1');
   } catch { ANS = ANS || null; }
-  try { EARLY = await fetch('data/earlyentry.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || EARLY; } catch { EARLY = EARLY || null; }   // v77
-  try { PWAIT = await fetch('data/premwait.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PWAIT; } catch { PWAIT = PWAIT || null; }   // v76
-  try { PEERS = await fetch('data/peers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PEERS; } catch { PEERS = PEERS || null; }   // v75
-  try { PVOTE = await fetch('data/peervote.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PVOTE; } catch { PVOTE = PVOTE || null; }   // v116
-  try { BNOISE = await fetch('data/bandnoise.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BNOISE; } catch { BNOISE = BNOISE || null; }
-  try { XSRC = await fetch('data/xsrc.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || XSRC; } catch { XSRC = XSRC || null; }
+  try { EARLY = await PF.EARLY || EARLY; } catch { EARLY = EARLY || null; }   // v77
+  try { PWAIT = await PF.PWAIT || PWAIT; } catch { PWAIT = PWAIT || null; }   // v76
+  try { PEERS = await PF.PEERS || PEERS; } catch { PEERS = PEERS || null; }   // v75
+  try { PVOTE = await PF.PVOTE || PVOTE; } catch { PVOTE = PVOTE || null; }   // v116
+  try { BNOISE = await PF.BNOISE || BNOISE; } catch { BNOISE = BNOISE || null; }
+  try { XSRC = await PF.XSRC || XSRC; } catch { XSRC = XSRC || null; }
   TICK = { BTC: { status: 'loading' }, ETH: { status: 'loading' } };
   PENDING = LIVE ? FL.pendingChanges(localStorage, LIVE.coins) : {};
   FL.setBadge(Object.keys(PENDING).length);
