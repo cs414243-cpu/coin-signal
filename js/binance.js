@@ -73,11 +73,12 @@ export function plan({ coin, f, budget, holdQty, tol = TOL_DEFAULT, minUsdt = 30
 
 /** Whole-card headline: 「今天不用做任何事」 only when every coin is 不用動. */
 export function headline(plans, stale) {
-  if (stale) return { kind: 'stale', text: '預測資料還沒更新，先別照下面做；等每天早上 8:20 之後的新建議。' };
+  // v123: `short` = the one big line at the very top (「今天：不用動」); `text` = the longer plain sentence (kept for the sub line)
+  if (stale) return { kind: 'stale', short: '先別動：資料還沒更新', text: '預測資料還沒更新，先別照下面做；等每天早上 8:20 之後的新建議。' };
   const allNothing = plans.every(p => p.kind === 'nothing');
-  if (allNothing) return { kind: 'none', text: '今天不用做任何事。' };
+  if (allNothing) return { kind: 'none', short: '今天：不用動', text: '今天不用做任何事。' };
   const anyChange = plans.some(p => p.changed);
-  return anyChange ? { kind: 'act', text: '今天有要動的：' } : { kind: 'adjust', text: '建議和昨天一樣，但你手上的和建議有差，下面是要調的：' };
+  return anyChange ? { kind: 'act', short: '今天：要動手', text: '今天有要動的：' } : { kind: 'adjust', short: '今天：微調一下', text: '建議和昨天一樣，但你手上的和建議有差，下面是要調的：' };
 }
 
 export function loadInputs(storage) {
@@ -94,12 +95,19 @@ export function saveInputs(storage, o) { try { storage.setItem(KEY, JSON.stringi
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const VERB_CLS = { nothing: 'bn-none', buy: 'bn-buy', buy_pct: 'bn-buy', sell: 'bn-sell', sell_pct: 'bn-sell', sellall: 'bn-all', sellall_if: 'bn-all' };
 
-export function resultHtml(plans, stale) {
+/** recs = { BTC: '空手 0%', ETH: … } (the model's recommendation in two words; optional). */
+export function resultHtml(plans, stale, recs = {}) {
   const h = headline(plans, stale);
   const rows = stale ? '' : plans.map(p => `<div class="bn-row ${VERB_CLS[p.kind] || 'bn-none'}" data-coin="${p.coin}" data-kind="${p.kind}">
-      <div class="bn-top"><span class="coin">${p.coin}</span><span class="bn-verb">${esc(p.verb)}</span></div>
+      <div class="bn-top"><span class="coin">${p.coin}</span><span class="bn-verb">${esc(p.verb)}</span>${recs[p.coin] ? `<span class="bn-rec">建議：${esc(recs[p.coin])}</span>` : ''}</div>
       <p class="bn-line">${esc(p.line)}</p>${p.notes.map(n => `<p class="small muted bn-note">${esc(n)}</p>`).join('')}</div>`).join('');
-  return `<p class="bn-head bn-h-${h.kind}" id="bn-head">${esc(h.text)}</p>${rows}`;
+  const sub = h.kind === 'stale' || h.kind === 'adjust' ? `<p class="small muted bn-sub">${esc(h.text)}</p>` : '';
+  return `<p class="bn-head bn-h-${h.kind}" id="bn-head">${esc(h.short)}</p>${sub}${rows}`;
+}
+
+/** The top of the homepage (v123): one big status line + one coloured tile per coin. `out` is re-drawn when the user types. */
+export function heroHtml({ plans, stale, recs, label }) {
+  return `<div class="hero-sub small muted">${esc(label)}的建議；價格只是參考。</div><div id="bn-out">${resultHtml(plans, stale, recs)}</div>`;
 }
 
 export const STEPS = [
@@ -127,9 +135,8 @@ export function cardHtml({ plans, stale, inputs, label, prices }) {
   const px = ['BTC', 'ETH'].filter(c => Number.isFinite(prices?.[c])).map(c => `${c} $${Math.round(prices[c]).toLocaleString('en-US')}`).join('、');
   const inp = (k, c, ph, lab) => `<label>${lab}<input type="text" inputmode="decimal" data-bn="${k}" data-coin="${c}" value="${esc(inputs[k][c])}" placeholder="${ph}" autocomplete="off"></label>`;
   return `<section class="card bn" id="binance">
-    <h2>在幣安怎麼做</h2>
-    <p class="small muted">用 ${esc(label)}（${esc(px)}）算的；實際成交價會不一樣。</p>
-    <div id="bn-out">${resultHtml(plans, stale)}</div>
+    <h2>在幣安下單</h2>
+    <p class="small muted">金額用 ${esc(label)}（${esc(px)}）算的；實際成交價會不一樣。</p>
     <details id="bn-input"><summary>填我的金額，算出要買賣多少（只存在這支手機）</summary>
       <p class="small muted">「打算投入」是你願意放在這個幣的錢上限（用 USDT 算）。建議的百分比是這筆錢的幾成。持有數量可以不填。</p>
       ${inp('budget', 'BTC', '例如 1000', '打算投入 BTC 的錢（USDT）')}${inp('qty', 'BTC', '例如 0.01', '目前持有 BTC 數量（可不填）')}

@@ -227,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v122';   // v122: 打開更快（先用手機存的資料畫、背景更新）＋首頁「現在價格」（BTC、ETH 即時 USDT 價、和早上 8 點收盤比、每 20 秒更新）
+const VERSION = 'v123';   // v123: 首頁最上面改成一眼版：一行大字（今天：不用動）＋每個幣一塊有顏色的方塊＋現在價格；幣安下單步驟、成績單在下面；原因與細節收進「為什麼這樣建議？」
+// was: const VERSION = 'v122';   // v122: 打開更快（先用手機存的資料畫、背景更新）＋首頁「現在價格」（BTC、ETH 即時 USDT 價、和早上 8 點收盤比、每 20 秒更新）
 // was: const VERSION = 'v121';   // v121: 首頁「未來一週預測建議」正下方加「在幣安怎麼做」（每個幣一個動詞：不用動／買進／賣出／全部賣成 USDT；可填打算投入的 USDT 與持有數量算金額，只存這支手機；幣安 App 現貨點法；建議和計算不變）
 // was: const VERSION = 'v120';   // v120: 進階「試過但沒通過的訊號」補 P-nvt（鏈上本益比 NVT：總市值 ÷ 鏈上轉帳金額）白話列；首頁、建議不變
 // was: const VERSION = 'v119';   // v119: 系統優化：首頁資料約 70 個檔案改成同時下載（原本一個接一個，慢網路要等很久）；首頁、建議、卡片內容都不變
@@ -1222,6 +1223,23 @@ function bnPlans() {
   return ['BTC', 'ETH'].filter(c => LIVE?.coins?.[c]).map(c => BN.plan({ coin: c, f: LIVE.coins[c], budget: BNIN.budget[c], holdQty: BNIN.qty[c], tol, minUsdt }));
 }
 function bnStale() { try { return !!TR.staleness(LIVE?.coins?.BTC?.asof || LIVE?.coins?.ETH?.asof, Date.now()).level; } catch { return false; } }
+function bnRecs() {
+  const o = {}; for (const c of ['BTC', 'ETH']) { const f = LIVE?.coins?.[c]; if (f) o[c] = `${f.action_zh} ${Math.round(f.exposure * 100)}%`; } return o;
+}
+// v123: the top of the page. One big line, one coloured tile per coin (the Binance verbs), then the live price.
+function heroCard() {
+  const any = LIVE?.coins?.BTC || LIVE?.coins?.ETH; if (!any) return '';
+  try {
+    BNIN = BN.loadInputs(localStorage);
+    return `<section class="card hero" id="today">
+      <div id="fc-change">${changeBanner()}</div>
+      <div id="fc-stale-wrap">${staleTop()}</div>
+      <div id="fc-pre-wrap">${preHome()}</div>
+      ${BN.heroHtml({ plans: bnPlans(), stale: bnStale(), recs: bnRecs(), label: closeLabel(any) })}
+      <div id="px-wrap">${pxHtml()}</div>
+    </section>`;
+  } catch (e) { return `<section class="card hero" id="today"><p class="warn">首頁計算失敗：${esc(e.message || e)}</p></section>`; }
+}
 function binanceCard() {
   const any = LIVE?.coins?.BTC || LIVE?.coins?.ETH; if (!any) return '';
   try {
@@ -1234,24 +1252,25 @@ function bnWire() {
   root.addEventListener('input', e => {
     const t = e.target; if (!t?.dataset?.bn) return;
     BNIN[t.dataset.bn][t.dataset.coin] = t.value; BN.saveInputs(localStorage, BNIN);
-    $('#bn-out').innerHTML = BN.resultHtml(bnPlans(), bnStale());
+    $('#bn-out').innerHTML = BN.resultHtml(bnPlans(), bnStale(), bnRecs());
   });
   $('#bn-clear')?.addEventListener('click', () => {
     BNIN = { budget: { BTC: '', ETH: '' }, qty: { BTC: '', ETH: '' } }; BN.saveInputs(localStorage, BNIN);
     root.querySelectorAll('input[data-bn]').forEach(i => { i.value = ''; });
-    $('#bn-out').innerHTML = BN.resultHtml(bnPlans(), bnStale());
+    $('#bn-out').innerHTML = BN.resultHtml(bnPlans(), bnStale(), bnRecs());
   });
+}
+// v123: homepage order = 一行大字＋每幣方塊＋現在價格 → 幣安下單 → 小成績單 → (收起來) 為什麼這樣建議、本週大事
+function homeTop() {
+  return heroCard() + binanceCard() + trackCard()
+    + `<details class="home-more" id="home-more"><summary>為什麼這樣建議？（原因、一週價格範圍、過去紀錄、本週大事）</summary>${forecastCard()}${weekCard(evNow(), pcuWeek() + ewWeek())}</details>`;
 }
 function forecastCard() {
   const any = LIVE.coins.BTC || LIVE.coins.ETH; if (!any) return '';
   return `<section class="card forecast" id="forecast">
-    <div id="fc-change">${changeBanner()}</div>
     <h2>未來一週預測建議</h2>
     <p class="small muted">${closeMD(any.asof)} → ${closeMD(any.target_date)}（依每天早上 8 點的收盤價，每天更新一次）</p>
-    <div id="fc-stale-wrap">${staleTop()}</div>
-    <div id="fc-pre-wrap">${preHome()}</div>
     ${coinBlock('BTC')}${coinBlock('ETH')}
-    <div id="px-wrap">${pxHtml()}</div>
     <div id="jr-hint-wrap">${JR.homeHint(JR.load(localStorage), LIVE)}</div>
     <p class="small muted">「打算投入的錢」是你願意放在這個幣的上限。建議只看趨勢和波動，<strong>還沒有證明能贏過一直抱著</strong>；它的主要作用是大跌時少虧。</p>
     <details class="fc-more" id="fc-more-all"><summary>更多說明（空手多久、這週動手的機率、要不要每天微調、加到行事曆）</summary>
@@ -1421,7 +1440,7 @@ async function goJournal() {
 
 async function render(force = false) {
   const el = $('#content');
-  if (!el.querySelector('#forecast')) el.innerHTML = '<p class="loading">載入中…</p>';   // v122: on a redraw keep the old screen until the new one is ready
+  if (!el.querySelector('#today')) el.innerHTML = '<p class="loading">載入中…</p>';   // v122: on a redraw keep the old screen until the new one is ready
   if (force) swFresh();   // v122: ↻ = network first for a few seconds
   pxStart();   // v122: the live price starts loading at once, not after 進階
   // v119 (system optimization): start every data download at once. Before, ~70 files were fetched one after another, so on a
@@ -1504,14 +1523,14 @@ async function render(force = false) {
   // On a repeat open everything comes from the phone's copy within a few ms, so this early pass is skipped (no double work).
   const btP = (!BT || !DEC || !DCA) ? Promise.all(['backtest', 'decision', 'dca'].map(n => fetch(`data/${n}.json`).then(r => r.json()))) : null;
   btP?.catch(() => {});
-  if (!el.querySelector('#forecast')) {
+  if (!el.querySelector('#today')) {
     const all = Promise.allSettled([...Object.values(PF), btP].filter(Boolean)).then(() => true);
     const quick = await Promise.race([all, new Promise(r => setTimeout(() => r(false), 250))]);
     if (!quick) {
       const [lv, tb] = await Promise.allSettled([PF.LIVE, PF.TBAND]);
       if (lv.status === 'fulfilled' && lv.value) {
         LIVE = lv.value; if (tb.status === 'fulfilled' && tb.value) TBAND = tb.value;
-        try { el.innerHTML = forecastCard() + binanceCard() + '<p class="loading">其他內容載入中…</p>'; bnWire(); } catch {}
+        try { el.innerHTML = heroCard() + binanceCard() + '<p class="loading">其他內容載入中…</p>'; bnWire(); } catch {}
       }
     }
   }
@@ -1599,7 +1618,7 @@ async function render(force = false) {
   PENDING = LIVE ? FL.pendingChanges(localStorage, LIVE.coins) : {};
   FL.setBadge(Object.keys(PENDING).length);
   el.innerHTML = `
-    ${LIVE ? forecastCard() + binanceCard() + weekCard(evNow(), pcuWeek() + ewWeek()) + trackCard() : '<section class="card"><p class="warn">⚠️ 預測資料暫時讀不到，請按右上角 ↻ 重試。</p></section>'}
+    ${LIVE ? homeTop() : '<section class="card"><p class="warn">⚠️ 預測資料暫時讀不到，請按右上角 ↻ 重試。</p></section>'}
     <details id="adv" class="card adv"${advOpen() ? ' open' : ''}><summary>進階（可不看）</summary>
       <p class="small muted">技術指標、回測和各種試算工具，給 cs 做決策時參考。</p>
       <nav class="tabs" role="tablist"><button role="tab" data-coin="BTC" aria-selected="${coin === 'BTC'}">BTC</button><button role="tab" data-coin="ETH" aria-selected="${coin === 'ETH'}">ETH</button></nav>
