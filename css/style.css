@@ -247,3 +247,8 @@ html[data-text] .num{overflow-wrap:anywhere}
 .home-more[open]>summary{margin-bottom:8px}
 .home-more>section.card{margin-left:-2px;margin-right:-2px}
 @media (max-width:340px){.hero .bn-head{font-size:1.7rem}.hero .bn-row .bn-verb{font-size:1.7rem}.hero .bn-row .bn-rec{margin-left:0}}
+/* v124: 首頁「現在價格」下面的「什麼時候會變」 */
+.hero-trig{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#0f1726}
+.hero-trig .ht-h{margin:0 0 4px;font-size:.8667rem;color:var(--mut)}
+.hero-trig .ht-row{margin:4px 0 0;font-size:.9333rem;line-height:1.45;color:#cfd7e6}
+.hero-trig .ht-coin{font-weight:700;margin-right:.5em}

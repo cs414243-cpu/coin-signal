@@ -89,6 +89,21 @@ export function triggerLine(c, s) {
   const sh = shareAfter(s);
   return `什麼時候會變：${c} 早上 8 點收盤${hl} ${usd0(s.near.price)} 美元（比上次收盤${sgn(s.near.dist)}），建議就會轉為${actionAfter(s)}${sh ? `（${sh}）` : ''}；盤中碰到不算。`;
 }
+/** v124: homepage hero, right under 現在價格 — the same flip price as triggerLine (coin name added by heroBlock) plus the
+ *  historical 7-day rate for today's distance (data/nextmove.json, 2023+ out-of-sample buckets; its Brier skill vs the plain
+ *  base rate is N.coins[c].check). No share (v106: far from the line the real share on flip day differs). */
+export function heroLine(N, c, s) {
+  if (!s || !s.near || !Number.isFinite(s.near.price) || !Number.isFinite(s.near.dist)) return '';
+  const up = !s.near.above, d = p1(Math.abs(s.near.dist));   // below the line now → needs a close above it (and vice versa)
+  const r = s.bucket ? rateFor(N, c, s.bucket) : null;
+  const pr = r && Number.isFinite(r.p7) ? pc0(r.p7) : '', rate = pr ? `；過去差這麼多時，7 天內變的${pr.startsWith('不到') ? '' : '約 '}${pr}` : '';
+  return `收盤${up ? '站上' : '跌破'} ${usd0(s.near.price)} 美元（比上次收盤${up ? '要再漲' : '再跌'} ${d}）就轉為${actionAfter(s)}${rate}。`;
+}
+/** lines = { BTC: heroLine(…), ETH: … } → small block (empty string when no line). */
+export function heroBlock(lines) {
+  const rows = ['BTC', 'ETH'].filter(c => lines?.[c]).map(c => `<p class="ht-row" data-trig="${c}"><span class="ht-coin">${c}</span>${esc(lines[c])}</p>`).join('');
+  return rows ? `<div class="hero-trig" id="hero-trig-box"><p class="ht-h">什麼時候會變（只看早上 8 點收盤，盤中碰到不算）</p>${rows}</div>` : '';
+}
 /** v31: how much the suggestion becomes after the flip, in the same words as the top card's 「建議：」 line.
  *  v40: nextExpo = frozen rule with the next close just past the line (flips.ruleAfter) = the v39 ladder's flip row;
  *  backtest/flip_share_exact.py: within 5 points of the real share on 97% of 431 one-step flips (old today's-vol estimate

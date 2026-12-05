@@ -227,7 +227,7 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v123';   // v123: 首頁最上面改成一眼版：一行大字（今天：不用動）＋每個幣一塊有顏色的方塊＋現在價格；幣安下單步驟、成績單在下面；原因與細節收進「為什麼這樣建議？」
+const VERSION = 'v124';   // v124: 首頁每個幣的方塊多一行「什麼時候會變」（翻轉價＋過去 7 天內真的變的比例），原本只在收起來的「為什麼這樣建議？」裡
 // was: const VERSION = 'v122';   // v122: 打開更快（先用手機存的資料畫、背景更新）＋首頁「現在價格」（BTC、ETH 即時 USDT 價、和早上 8 點收盤比、每 20 秒更新）
 // was: const VERSION = 'v121';   // v121: 首頁「未來一週預測建議」正下方加「在幣安怎麼做」（每個幣一個動詞：不用動／買進／賣出／全部賣成 USDT；可填打算投入的 USDT 與持有數量算金額，只存這支手機；幣安 App 現貨點法；建議和計算不變）
 // was: const VERSION = 'v120';   // v120: 進階「試過但沒通過的訊號」補 P-nvt（鏈上本益比 NVT：總市值 ÷ 鏈上轉帳金額）白話列；首頁、建議不變
@@ -777,6 +777,7 @@ function pxHtml() {
 }
 function pxUpdate() {
   const w = document.getElementById('px-wrap'); if (w) w.innerHTML = pxHtml();
+  try { heroTrigUpdate(); } catch { /* v124: tile line is optional */ }
   for (const c of ['BTC', 'ETH']) { const el = document.getElementById(`fc-live-${c}`); if (el) { try { el.innerHTML = liveLine(c); } catch {} } }
   const io = document.getElementById('intra-out'); if (io) { try { io.innerHTML = intraOut(); } catch {} }
 }
@@ -1226,6 +1227,24 @@ function bnStale() { try { return !!TR.staleness(LIVE?.coins?.BTC?.asof || LIVE?
 function bnRecs() {
   const o = {}; for (const c of ['BTC', 'ETH']) { const f = LIVE?.coins?.[c]; if (f) o[c] = `${f.action_zh} ${Math.round(f.exposure * 100)}%`; } return o;
 }
+// v124: 首頁「現在價格」下面的「什麼時候會變」— same state as trigHome (phone's closed daily bars → frozen rule's flip prices; the weekly
+// file only when it is for the forecast's own date). The bars arrive with 進階 (~1.5 s), so the last line per forecast date is
+// kept on this phone ('cs-v124-trig') and shown at once on the next open of the same forecast.
+const TRIG_KEY = 'cs-v124-trig';
+function heroTrigs() {
+  const asof = LIVE?.coins?.BTC?.asof || LIVE?.coins?.ETH?.asof || '';
+  let st = {}; try { st = nmCur(); } catch { st = {}; }
+  const o = {}; for (const c of ['BTC', 'ETH']) { try { o[c] = NM.heroLine(NMOVE, c, st[c]); } catch { o[c] = ''; } }
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(TRIG_KEY) || 'null'); } catch { saved = null; }
+  if (o.BTC || o.ETH) { try { localStorage.setItem(TRIG_KEY, JSON.stringify({ asof, lines: o })); } catch { /* storage blocked */ } }
+  else if (saved?.asof && saved.asof === asof && saved.lines) { for (const c of ['BTC', 'ETH']) o[c] = typeof saved.lines[c] === 'string' ? saved.lines[c] : ''; }
+  return o;
+}
+function heroTrigHtml() { if (bnStale()) return ''; try { return NM.heroBlock(heroTrigs()); } catch { return ''; } }   // stale forecast: no trigger (same as the tiles)
+function heroTrigUpdate() {
+  const w = document.getElementById('hero-trig'); if (!w) return;
+  const h = heroTrigHtml(); if (w.innerHTML !== h) w.innerHTML = h;
+}
 // v123: the top of the page. One big line, one coloured tile per coin (the Binance verbs), then the live price.
 function heroCard() {
   const any = LIVE?.coins?.BTC || LIVE?.coins?.ETH; if (!any) return '';
@@ -1237,6 +1256,7 @@ function heroCard() {
       <div id="fc-pre-wrap">${preHome()}</div>
       ${BN.heroHtml({ plans: bnPlans(), stale: bnStale(), recs: bnRecs(), label: closeLabel(any) })}
       <div id="px-wrap">${pxHtml()}</div>
+      <div id="hero-trig">${heroTrigHtml()}</div>
     </section>`;
   } catch (e) { return `<section class="card hero" id="today"><p class="warn">首頁計算失敗：${esc(e.message || e)}</p></section>`; }
 }
