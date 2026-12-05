@@ -14,6 +14,7 @@ import * as ID from './intraday.js';
 import * as EE from './earlyentry.js';   // v77
 import * as TS from './tested.js';
 import * as TB from './tradeband.js';
+import * as BN from './binance.js';   // v121: 在幣安怎麼做
 import * as RB from './robust.js';
 import * as CH from './closehour.js';
 import * as OF from './overfit.js';
@@ -225,7 +226,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v120';   // v120: 進階「試過但沒通過的訊號」補 P-nvt（鏈上本益比 NVT：總市值 ÷ 鏈上轉帳金額）白話列；首頁、建議不變
+const VERSION = 'v121';   // v121: 首頁「未來一週預測建議」正下方加「在幣安怎麼做」（每個幣一個動詞：不用動／買進／賣出／全部賣成 USDT；可填打算投入的 USDT 與持有數量算金額，只存這支手機；幣安 App 現貨點法；建議和計算不變）
+// was: const VERSION = 'v120';   // v120: 進階「試過但沒通過的訊號」補 P-nvt（鏈上本益比 NVT：總市值 ÷ 鏈上轉帳金額）白話列；首頁、建議不變
 // was: const VERSION = 'v119';   // v119: 系統優化：首頁資料約 70 個檔案改成同時下載（原本一個接一個，慢網路要等很久）；首頁、建議、卡片內容都不變
 // was: const VERSION = 'v118';   // v118: 進階「大動前兆」卡多一段：大漲大跌之前一天，前兆有沒有先亮（2024 年起每一次＋最近 10 次）、照建議那天放多少（data/movewarn.json，每週一重算）；首頁、建議不變
 // was: const VERSION = 'v117';   // v117: 進階「試過但沒通過的訊號」補 P-downside-vol（只看下跌的波動／下行半變異數）白話列；首頁、建議不變
@@ -1183,6 +1185,33 @@ function staleTop() {
 }
 // v67: iPhone 行事曆訂閱（data/signal.ics ← forecast/calendar_export.py，每天 08:20）
 function calHome() { try { return CAL.homeLine(location); } catch { return ''; } }
+// v121: 在幣安怎麼做 (js/binance.js; inputs only in localStorage 'cs-v121-binance'; no Binance API, no account, no orders)
+let BNIN = null;
+function bnPlans() {
+  const tol = TB.tolOf(TBAND).tol; let minUsdt = 30; try { if (DEC) minUsdt = 1000 / usdTwd().v; } catch { /* keep 30 */ }
+  return ['BTC', 'ETH'].filter(c => LIVE?.coins?.[c]).map(c => BN.plan({ coin: c, f: LIVE.coins[c], budget: BNIN.budget[c], holdQty: BNIN.qty[c], tol, minUsdt }));
+}
+function bnStale() { try { return !!TR.staleness(LIVE?.coins?.BTC?.asof || LIVE?.coins?.ETH?.asof, Date.now()).level; } catch { return false; } }
+function binanceCard() {
+  const any = LIVE?.coins?.BTC || LIVE?.coins?.ETH; if (!any) return '';
+  try {
+    BNIN = BN.loadInputs(localStorage);
+    return BN.cardHtml({ plans: bnPlans(), stale: bnStale(), inputs: BNIN, label: closeLabel(any), prices: { BTC: LIVE.coins.BTC?.price_usd, ETH: LIVE.coins.ETH?.price_usd } });
+  } catch (e) { return `<section class="card bn" id="binance"><h2>在幣安怎麼做</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; }
+}
+function bnWire() {
+  const root = $('#binance'); if (!root || !BNIN) return;
+  root.addEventListener('input', e => {
+    const t = e.target; if (!t?.dataset?.bn) return;
+    BNIN[t.dataset.bn][t.dataset.coin] = t.value; BN.saveInputs(localStorage, BNIN);
+    $('#bn-out').innerHTML = BN.resultHtml(bnPlans(), bnStale());
+  });
+  $('#bn-clear')?.addEventListener('click', () => {
+    BNIN = { budget: { BTC: '', ETH: '' }, qty: { BTC: '', ETH: '' } }; BN.saveInputs(localStorage, BNIN);
+    root.querySelectorAll('input[data-bn]').forEach(i => { i.value = ''; });
+    $('#bn-out').innerHTML = BN.resultHtml(bnPlans(), bnStale());
+  });
+}
 function forecastCard() {
   const any = LIVE.coins.BTC || LIVE.coins.ETH; if (!any) return '';
   return `<section class="card forecast" id="forecast">
@@ -1520,13 +1549,14 @@ async function render(force = false) {
   PENDING = LIVE ? FL.pendingChanges(localStorage, LIVE.coins) : {};
   FL.setBadge(Object.keys(PENDING).length);
   el.innerHTML = `
-    ${LIVE ? forecastCard() + weekCard(evNow(), pcuWeek() + ewWeek()) + trackCard() : '<section class="card"><p class="warn">⚠️ 預測資料暫時讀不到，請按右上角 ↻ 重試。</p></section>'}
+    ${LIVE ? forecastCard() + binanceCard() + weekCard(evNow(), pcuWeek() + ewWeek()) + trackCard() : '<section class="card"><p class="warn">⚠️ 預測資料暫時讀不到，請按右上角 ↻ 重試。</p></section>'}
     <details id="adv" class="card adv"${advOpen() ? ' open' : ''}><summary>進階（可不看）</summary>
       <p class="small muted">技術指標、回測和各種試算工具，給 cs 做決策時參考。</p>
       <nav class="tabs" role="tablist"><button role="tab" data-coin="BTC" aria-selected="${coin === 'BTC'}">BTC</button><button role="tab" data-coin="ETH" aria-selected="${coin === 'ETH'}">ETH</button></nav>
       <div id="adv-body"><p class="loading">載入行情中…</p></div>
     </details>`;
   $('#adv').addEventListener('toggle', e => localStorage.setItem('adv-open', e.target.open ? '1' : '0'));
+  bnWire();   // v121
   updateOuts();
   $('#meta').textContent = `版本 ${VERSION}${LIVE ? `｜預測 ${LIVE.coins.BTC?.asof || ''}｜冠軍模型 ${LIVE.champion.key}` : ''}`;
   devCheck();

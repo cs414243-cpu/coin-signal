@@ -194,3 +194,21 @@ html[data-text] .num{overflow-wrap:anywhere}
 /* v96: 想自己改一下做法？一張看完 */
 .dg-list{list-style:none;margin:8px 0;padding:0}.dg-row{padding:7px 0;border-top:1px solid var(--line)}.dg-row>a{color:var(--blue);font-weight:600}.dg-row>div{font-size:0.9rem;margin-top:3px}
 .dg-tag{display:inline-block;font-size:0.8rem;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:4px;white-space:nowrap}.dg-rule{background:#123d2c;color:var(--up)}.dg-same{background:#1d2a44;color:var(--blue)}.dg-unclear{background:#2a3044;color:#b8c2d8}.dg-alt{background:#3b3216;color:var(--warn)}
+
+/* v121 在幣安怎麼做 */
+.bn .bn-head{font-size:1.0667rem;font-weight:700;margin:8px 0}
+.bn .bn-h-none{color:var(--up)}.bn .bn-h-stale{color:var(--warn)}
+.bn-row{background:#13203a;border-radius:10px;padding:8px 10px;margin:8px 0;border-left:4px solid var(--line)}
+.bn-row .bn-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bn-row .coin{font-weight:700}
+.bn-row .bn-verb{font-size:1.3333rem;font-weight:800}
+.bn-row .bn-line{margin:4px 0 0;font-size:0.9333rem}.bn-row .bn-note{margin:2px 0 0}
+.bn-none{border-left-color:#4a5670}.bn-none .bn-verb{color:var(--fg)}
+.bn-buy{border-left-color:var(--up)}.bn-buy .bn-verb{color:var(--up)}
+.bn-sell{border-left-color:var(--warn)}.bn-sell .bn-verb{color:var(--warn)}
+.bn-all{border-left-color:var(--dn)}.bn-all .bn-verb{color:var(--dn)}
+.bn label{display:block;margin:8px 0;font-size:0.8667rem;color:var(--mut)}
+.bn input[type=text]{display:block;width:100%;margin-top:3px;padding:8px 10px;font-size:1rem;color:var(--fg);background:#0f1420;border:1px solid var(--line);border-radius:8px}
+.bn .bn-clear{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 10px;font-size:0.8667rem}
+.bn .bn-steps{padding-left:20px;margin:6px 0;font-size:0.9rem}.bn .bn-steps li{margin:4px 0}
+.bn .bn-safe{padding-left:18px;margin:10px 0 6px;color:var(--mut)}
