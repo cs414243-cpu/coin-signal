@@ -1,0 +1,474 @@
+{
+ "schema": 1,
+ "about": "大漲大跌（當天漲跌幅超過 2023 年以前 95% 的日子）之前一天收盤，各種前兆有沒有亮；照建議那天放多少。描述性檢查，不是新訊號、不改建議。研究用途，不是投資建議。",
+ "source": "forecast/events/panel.py 快取（Binance 日K、OKX/Binance 資金費率、Cboe／FRED 美股與總經、官方行事曆）＋analysis.conditions()；冠軍 trend_vt@1 凍結公式（backtest/flip_stats.frame）；backtest/move_warn.py",
+ "is_end": "2023-12-31",
+ "oos_start": "2024-01-01",
+ "rule": {
+  "recall_min": 0.3,
+  "lift_min": 1.5
+ },
+ "clues": [
+  "finding",
+  "prev_flag",
+  "macro_day",
+  "vol_top",
+  "any"
+ ],
+ "coins": {
+  "BTC": {
+   "threshold": 0.0749,
+   "finding_cond": "spx_dd5",
+   "finding_label": "標普 500 近 5 個交易日跌 ≥ 3%",
+   "is": {
+    "start": "2020-01-01",
+    "end": "2023-12-31",
+    "n_days": 1461,
+    "n_big": 73,
+    "n_up": 46,
+    "n_down": 27,
+    "base": 0.05,
+    "clues": {
+     "finding": {
+      "n_on": 142,
+      "on_share": 0.0972,
+      "recall": 0.1781,
+      "precision": 0.0915,
+      "lift": 1.8322
+     },
+     "prev_flag": {
+      "n_on": 58,
+      "on_share": 0.0397,
+      "recall": 0.0685,
+      "precision": 0.0862,
+      "lift": 1.7253
+     },
+     "macro_day": {
+      "n_on": 128,
+      "on_share": 0.0876,
+      "recall": 0.1507,
+      "precision": 0.0859,
+      "lift": 1.7199
+     },
+     "vol_top": {
+      "n_on": 421,
+      "on_share": 0.2882,
+      "recall": 0.4247,
+      "precision": 0.0736,
+      "lift": 1.4737
+     },
+     "any": {
+      "n_on": 1218,
+      "on_share": 0.8337,
+      "recall": 0.8904,
+      "precision": 0.0534,
+      "lift": 1.0681
+     }
+    },
+    "no_warning_share": 0.3836,
+    "expo": {
+     "down_mean": 0.2242,
+     "up_mean": 0.2501,
+     "all_mean": 0.3199,
+     "down_zero_share": 0.3333
+    }
+   },
+   "oos": {
+    "start": "2024-01-01",
+    "end": "2026-12-04",
+    "n_days": 1069,
+    "n_big": 17,
+    "n_up": 11,
+    "n_down": 6,
+    "base": 0.0159,
+    "clues": {
+     "finding": {
+      "n_on": 42,
+      "on_share": 0.0393,
+      "recall": 0.1176,
+      "precision": 0.0476,
+      "lift": 2.9944
+     },
+     "prev_flag": {
+      "n_on": 51,
+      "on_share": 0.0477,
+      "recall": 0.2353,
+      "precision": 0.0784,
+      "lift": 4.9319
+     },
+     "macro_day": {
+      "n_on": 91,
+      "on_share": 0.0851,
+      "recall": 0.1765,
+      "precision": 0.033,
+      "lift": 2.073
+     },
+     "vol_top": {
+      "n_on": 386,
+      "on_share": 0.3611,
+      "recall": 0.6471,
+      "precision": 0.0285,
+      "lift": 1.792
+     },
+     "any": {
+      "n_on": 959,
+      "on_share": 0.8971,
+      "recall": 1.0,
+      "precision": 0.0177,
+      "lift": 1.1147
+     }
+    },
+    "no_warning_share": 0.1765,
+    "expo": {
+     "down_mean": 0.2338,
+     "up_mean": 0.422,
+     "all_mean": 0.423,
+     "down_zero_share": 0.5
+    }
+   },
+   "reliable": []
+  },
+  "ETH": {
+   "threshold": 0.0902,
+   "finding_cond": "fund_lo",
+   "finding_label": "資金費率偏低（< 過去一年 5 分位）",
+   "is": {
+    "start": "2021-01-01",
+    "end": "2023-12-31",
+    "n_days": 1095,
+    "n_big": 55,
+    "n_up": 30,
+    "n_down": 25,
+    "base": 0.0502,
+    "clues": {
+     "finding": {
+      "n_on": 72,
+      "on_share": 0.0658,
+      "recall": 0.0909,
+      "precision": 0.0694,
+      "lift": 1.3826
+     },
+     "prev_flag": {
+      "n_on": 43,
+      "on_share": 0.0393,
+      "recall": 0.0727,
+      "precision": 0.093,
+      "lift": 1.852
+     },
+     "macro_day": {
+      "n_on": 96,
+      "on_share": 0.0877,
+      "recall": 0.1091,
+      "precision": 0.0625,
+      "lift": 1.2443
+     },
+     "vol_top": {
+      "n_on": 296,
+      "on_share": 0.2703,
+      "recall": 0.5273,
+      "precision": 0.098,
+      "lift": 1.9506
+     },
+     "any": {
+      "n_on": 966,
+      "on_share": 0.8822,
+      "recall": 0.9273,
+      "precision": 0.0528,
+      "lift": 1.0511
+     }
+    },
+    "no_warning_share": 0.3818,
+    "expo": {
+     "down_mean": 0.1532,
+     "up_mean": 0.2057,
+     "all_mean": 0.2604,
+     "down_zero_share": 0.32
+    }
+   },
+   "oos": {
+    "start": "2024-01-01",
+    "end": "2026-12-04",
+    "n_days": 1069,
+    "n_big": 27,
+    "n_up": 17,
+    "n_down": 10,
+    "base": 0.0253,
+    "clues": {
+     "finding": {
+      "n_on": 75,
+      "on_share": 0.0702,
+      "recall": 0.1111,
+      "precision": 0.04,
+      "lift": 1.5837
+     },
+     "prev_flag": {
+      "n_on": 42,
+      "on_share": 0.0393,
+      "recall": 0.1481,
+      "precision": 0.0952,
+      "lift": 3.7707
+     },
+     "macro_day": {
+      "n_on": 91,
+      "on_share": 0.0851,
+      "recall": 0.1111,
+      "precision": 0.033,
+      "lift": 1.3053
+     },
+     "vol_top": {
+      "n_on": 411,
+      "on_share": 0.3845,
+      "recall": 0.5185,
+      "precision": 0.0341,
+      "lift": 1.3487
+     },
+     "any": {
+      "n_on": 923,
+      "on_share": 0.8634,
+      "recall": 0.8889,
+      "precision": 0.026,
+      "lift": 1.0295
+     }
+    },
+    "no_warning_share": 0.3704,
+    "expo": {
+     "down_mean": 0.0795,
+     "up_mean": 0.2122,
+     "all_mean": 0.2443,
+     "down_zero_share": 0.8
+    }
+   },
+   "reliable": []
+  }
+ },
+ "recent": [
+  {
+   "date": "2026-12-04",
+   "coin": "ETH",
+   "ret": -0.1239,
+   "expo": 0.0,
+   "on": [
+    "oi_build",
+    "nfp_day",
+    "macro_day",
+    "y10_up",
+    "fng_fear",
+    "stable_shrink"
+   ],
+   "on_zh": [
+    "OKX 未平倉量 7 日增加 > 10%",
+    "當天公布非農就業（事前已排定）",
+    "當天有 CPI／FOMC／非農任一項",
+    "美債 10 年殖利率 5 日升 ≥ 20bp",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少"
+   ],
+   "core_on": [
+    "macro_day"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "coin": "BTC",
+   "ret": -0.1391,
+   "expo": 0.0,
+   "on": [
+    "nfp_day",
+    "macro_day",
+    "y10_up",
+    "fng_fear",
+    "stable_shrink",
+    "prev_flag",
+    "vol_top"
+   ],
+   "on_zh": [
+    "當天公布非農就業（事前已排定）",
+    "當天有 CPI／FOMC／非農任一項",
+    "美債 10 年殖利率 5 日升 ≥ 20bp",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少",
+    "前一天剛大漲跌（波動聚集，對照組）",
+    "最近 30 天波動在過去一年的前三分之一"
+   ],
+   "core_on": [
+    "prev_flag",
+    "macro_day",
+    "vol_top"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "coin": "BTC",
+   "ret": -0.1032,
+   "expo": 0.0,
+   "on": [
+    "etf_out",
+    "fng_fear",
+    "stable_shrink",
+    "vol_top"
+   ],
+   "on_zh": [
+    "ETF 近 3 個交易日淨流出 < 歷史 10 分位",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少",
+    "最近 30 天波動在過去一年的前三分之一"
+   ],
+   "core_on": [
+    "vol_top"
+   ]
+  },
+  {
+   "date": "2026-08-19",
+   "coin": "ETH",
+   "ret": 0.1746,
+   "expo": 0.4889,
+   "on": [
+    "low_vol"
+   ],
+   "on_zh": [
+    "波動偏低（30 日波動 < 過去一年 20 分位）"
+   ],
+   "core_on": []
+  },
+  {
+   "date": "2026-06-05",
+   "coin": "ETH",
+   "ret": -0.1058,
+   "expo": 0.0,
+   "on": [
+    "nfp_day",
+    "macro_day",
+    "fng_fear",
+    "stable_shrink",
+    "low_vol"
+   ],
+   "on_zh": [
+    "當天公布非農就業（事前已排定）",
+    "當天有 CPI／FOMC／非農任一項",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少",
+    "波動偏低（30 日波動 < 過去一年 20 分位）"
+   ],
+   "core_on": [
+    "macro_day"
+   ]
+  },
+  {
+   "date": "2026-02-25",
+   "coin": "ETH",
+   "ret": 0.111,
+   "expo": 0.0,
+   "on": [
+    "fund_lo",
+    "fund_neg",
+    "fng_fear",
+    "vol_top"
+   ],
+   "on_zh": [
+    "資金費率偏低（< 過去一年 5 分位）",
+    "資金費率為負",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "最近 30 天波動在過去一年的前三分之一"
+   ],
+   "core_on": [
+    "finding",
+    "vol_top"
+   ]
+  },
+  {
+   "date": "2026-02-06",
+   "coin": "ETH",
+   "ret": 0.1295,
+   "expo": 0.0,
+   "on": [
+    "fund_lo",
+    "fund_neg",
+    "dxy_up",
+    "fng_fear",
+    "stable_shrink",
+    "prev_flag",
+    "vol_top"
+   ],
+   "on_zh": [
+    "資金費率偏低（< 過去一年 5 分位）",
+    "資金費率為負",
+    "美元指數 5 日漲 ≥ 1.5%",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少",
+    "前一天剛大漲跌（波動聚集，對照組）",
+    "最近 30 天波動在過去一年的前三分之一"
+   ],
+   "core_on": [
+    "finding",
+    "prev_flag",
+    "vol_top"
+   ]
+  },
+  {
+   "date": "2026-02-06",
+   "coin": "BTC",
+   "ret": 0.1219,
+   "expo": 0.0,
+   "on": [
+    "dxy_up",
+    "fng_fear",
+    "stable_shrink",
+    "prev_flag",
+    "vol_top"
+   ],
+   "on_zh": [
+    "美元指數 5 日漲 ≥ 1.5%",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少",
+    "前一天剛大漲跌（波動聚集，對照組）",
+    "最近 30 天波動在過去一年的前三分之一"
+   ],
+   "core_on": [
+    "prev_flag",
+    "vol_top"
+   ]
+  },
+  {
+   "date": "2026-02-05",
+   "coin": "ETH",
+   "ret": -0.1496,
+   "expo": 0.0,
+   "on": [
+    "fund_lo",
+    "fund_neg",
+    "fng_fear",
+    "stable_shrink"
+   ],
+   "on_zh": [
+    "資金費率偏低（< 過去一年 5 分位）",
+    "資金費率為負",
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少"
+   ],
+   "core_on": [
+    "finding"
+   ]
+  },
+  {
+   "date": "2026-02-05",
+   "coin": "BTC",
+   "ret": -0.1402,
+   "expo": 0.0,
+   "on": [
+    "fng_fear",
+    "stable_shrink",
+    "vol_top"
+   ],
+   "on_zh": [
+    "恐懼貪婪 ≤ 20（極度恐懼）",
+    "穩定幣總量 7 日減少",
+    "最近 30 天波動在過去一年的前三分之一"
+   ],
+   "core_on": [
+    "vol_top"
+   ]
+  }
+ ],
+ "as_of": "2026-12-04",
+ "generated_at": "2026-12-05T08:43:04+08:00"
+}

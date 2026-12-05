@@ -225,7 +225,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v117';   // v117: 進階「試過但沒通過的訊號」補 P-downside-vol（只看下跌的波動／下行半變異數）白話列；首頁、建議不變
+const VERSION = 'v118';   // v118: 進階「大動前兆」卡多一段：大漲大跌之前一天，前兆有沒有先亮（2024 年起每一次＋最近 10 次）、照建議那天放多少（data/movewarn.json，每週一重算）；首頁、建議不變
+// was: const VERSION = 'v117';   // v117: 進階「試過但沒通過的訊號」補 P-downside-vol（只看下跌的波動／下行半變異數）白話列；首頁、建議不變
 // was: const VERSION = 'v116';   // v116: 進階「預測模型」卡「今天每個方法怎麼說」照今天幾個挑戰者想放回答（data/peervote.json，每週一重算）＋進階總表多一列；首頁、建議不變
 // was: const VERSION = 'v115';   // v115: 進階「試過但沒通過的訊號」補 P-fomc-cycle（聯準會開會週期的偶數週）白話列；首頁、建議不變
 // was: const VERSION = 'v114';   // v114: 首頁「本週要注意」跟著手機時間（哪天早上 8 點的建議才會反映、已公布、過了就拿掉）＋進階「我的錢」組「數據公布那一晚：要半夜看盤嗎？」（data/releasenight.json，一次快照）
@@ -737,6 +738,7 @@ function relOut() {
 // ======================= v13: 盤中離翻轉價多遠 =======================
 let BCLUE = null;   // v65
 let PRECU = null;   // v81
+let MWARN = null;   // v118: data/movewarn.json
 let HEALTH = null;   // v83
 let TICK = {}, INTRA = null, TESTED = null, XSRC = null, SNOISE = null, PLOG = null, ANS = null, BNOISE = null;
 function liveInfo(c) {
@@ -1054,7 +1056,7 @@ function savgHtml() { try { return SAV.sameAvgCard(SAVG); } catch (e) { return `
 function hlHtml() { try { return HL.healthCard(HEALTH, LIVE?.track); } catch (e) { return `<section class="card" id="health"><h2>預測方法還正常嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 const hlHome = () => { try { return HL.homeLine(HEALTH, LIVE?.track); } catch { return ''; } };
 // v81: 「大動前兆」現在有沒有出現？2024 年後還準嗎？（data/precursors.json weekly + data/events.json precursors_now daily）
-function pcuHtml() { try { return PRE.precursorsCard(PRECU, EV?.precursors_now); } catch (e) { return `<section class="card" id="precursors"><h2>「大動前兆」現在有沒有出現？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
+function pcuHtml() { try { return PRE.precursorsCard(PRECU, EV?.precursors_now, MWARN); } catch (e) { return `<section class="card" id="precursors"><h2>「大動前兆」現在有沒有出現？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 const pcuWeek = () => { try { return PRE.weekExtra(PRECU, EV?.precursors_now); } catch { return ''; } };
 const pcuNote = c => { try { return PRE.findingNote(PRECU, c); } catch { return ''; } };
 function bcHtml() { try { return BC.bigCluesCard(BCLUE); } catch (e) { return `<section class="card" id="bigclues"><h2>有沒有辦法事先知道下週會大漲或大跌？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
@@ -1389,6 +1391,7 @@ async function render(force = false) {
   try { RLAG = await fetch('data/rellag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || RLAG; } catch { RLAG = RLAG || null; }   // v72
   try { HEALTH = await fetch('data/health.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || HEALTH; } catch { HEALTH = HEALTH || null; }   // v83
   try { PRECU = await fetch('data/precursors.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || PRECU; } catch { PRECU = PRECU || null; }   // v81
+  try { MWARN = await fetch('data/movewarn.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || MWARN; } catch { MWARN = MWARN || null; }   // v118
   try { BCLUE = await fetch('data/bigclues.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || BCLUE; } catch { BCLUE = BCLUE || null; }   // v65
   try { QEXIT = await fetch('data/quickexit.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || QEXIT; } catch { QEXIT = QEXIT || null; }   // v63
   try { XLAG = await fetch('data/execlag.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null) || XLAG; } catch { XLAG = XLAG || null; }   // v66
