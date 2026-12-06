@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-05T08:43:35+00:00",
- "as_of": "2026-12-05",
+ "generated_at": "2026-12-06T00:45:13+00:00",
+ "as_of": "2026-12-06",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 116,
+ "count": 117,
  "topics": [
   {
    "key": "macro",
@@ -2031,6 +2031,40 @@
    "p_sharpe_better": 0.19,
    "brier_dm_p": null,
    "result_text": "2024 年起：夏普 0.742（冠軍 0.832）、年化 13.1%（15.8%）、最大跌幅 −18.7%（−18.4%）。",
+   "judge_text": "比冠軍差。"
+  },
+  {
+   "id": "vvix",
+   "group": "news",
+   "topic": "markets",
+   "name": "美股「恐慌指數的波動」VVIX（買保險防止恐慌指數 VIX 突然暴衝要花多少錢）",
+   "what": "學術研究說「波動的波動」高（大家搶著買保險，防止美股恐慌突然暴衝）時，風險資產之後比較差；也有人反過來說太低才危險（沒人防備），或「VVIX 高但 VIX 還平靜＝暗藏恐懼」。用 Cboe 每天公布的 VVIX（只用前一個美股交易日以前的收盤），和自己過去一年比高低。版本：VVIX 偏高（一年裡前 20%）時投入減半（主要說法）、偏低時減半、偏高而 VIX 平靜時減半、依高低微調投入，以及依 VVIX 高低調整上漲機率。設計和「黑天鵝指數 SKEW」那次完全相同，沒有另外挑參數。",
+   "why": "主要說法「VVIX 偏高就減半」在 2022–23 年選模期間比冠軍差（夏普 0.59 vs 0.72），事前不合格。選模期間勝出的「VVIX 偏低（大家很放心）就減半」2024 年後大輸（0.42 vs 0.83，比冠軍好的把握只有 1%）：2024 年多頭時 VVIX 常偏低，照做就錯過漲勢。「依高低微調」2024 年後看起來較好（0.96），但選模期間明顯較差（0.56）、事前選不到，只能當觀察。上漲機率沒有顯著變準（p＝0.25）。VVIX 高低也不能事先告訴你下週會不會大漲大跌：今年 1 月底大跌那週之前 VVIX 很普通。所以看到「VVIX 飆高」的新聞，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-06",
+   "file": "forecast/proposals/proto_vvix_results.json",
+   "proposal": "forecast/proposals/P-vvix.md",
+   "variant": "vv_low_cut",
+   "is_failed": false,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.417,
+    "cagr": 0.0585,
+    "maxdd": -0.1959,
+    "brier": 0.25232
+   },
+   "champ_oos": {
+    "sharpe": 0.827,
+    "cagr": 0.1558,
+    "maxdd": -0.1842,
+    "brier": 0.25232
+   },
+   "is_sharpe": 0.815,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.0125,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.417（冠軍 0.827）、年化 5.9%（15.6%）、最大跌幅 −19.6%（−18.4%）。",
    "judge_text": "比冠軍差。"
   },
   {
