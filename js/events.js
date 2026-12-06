@@ -25,14 +25,32 @@ function srcLinks(ev) {
   return ev.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc((s.title || s.url).slice(0, 48))}</a><span class="src">${TIMING_ZH[s.timing] || esc(s.timing)}</span>`).join('<br>');
 }
 
-function evItem(ev) {
+// v127: 「事前看得到嗎？」— one plain line per recent move: was any cited source published BEFORE the move (event file timing),
+// how many pre-move precursors were on at the previous close and whether any is proven (data/movewarn.json recent + reliable),
+// and what the frozen champion held that day (movewarn expo). Descriptive only; changes no recommendation.
+export function exAnteLine(ev, MWD) {
+  if (!ev) return '';
+  const parts = [];
+  if (ev.sources?.length) parts.push(ev.any_before ? '有消息在大漲跌<strong>之前</strong>就公開了（下面標「事前」的來源），但這種一次性的消息沒辦法事先寫成規則驗證' : '找到的解釋都是當天或事後才出現，事前看不到');
+  const m = (MWD?.recent || []).find(r => r.date === ev.date && r.coin === ev.coin);
+  if (m) {
+    const on = m.on_zh || [], rel = MWD.coins?.[ev.coin]?.reliable || [];
+    if (on.length) parts.push(`前一天收盤亮著 ${on.length} 個前兆（${esc(on.slice(0, 3).join('、'))}${on.length > 3 ? ' 等' : ''}）${rel.length ? '' : `，但 ${esc(String(MWD.oos_start || '2024').slice(0, 4))} 年起沒有一個前兆被證實能事先預告大漲跌`}`);
+    else parts.push('前一天收盤沒有任何前兆亮');
+    const x = Number(m.expo), up = ev.direction === 'up';
+    if (Number.isFinite(x)) parts.push(x === 0 ? (up ? '照建議那天是空手（這段漲沒賺到）' : '照建議那天是空手（<strong>沒跟著跌</strong>）') : `照建議那天放約 ${pct0(x)}`);
+  }
+  return parts.length ? `<div class="small ev-exante"><strong>事前看得到嗎？</strong>${parts.join('；')}。</div>` : '';
+}
+
+function evItem(ev, MWD = null) {
   const up = ev.direction === 'up';
   return `<li class="ev"><div class="ev-head"><strong>${esc(ev.date)} ${esc(ev.coin)}</strong> <span class="${up ? 'upc' : 'dn'}">${ev.trigger === 'weekly' ? `7 天${up ? '大漲' : '大跌'} ${pct(ev.ret_7d)}` : `${up ? '大漲' : '大跌'} ${pct(ev.ret_1d)}`}</span>${ev.category_zh?.length ? ` <span class="muted small">${esc(ev.category_zh.join('、'))}</span>` : ''}</div>
     <div class="ev-why">${ev.summary_zh ? esc(ev.summary_zh) : '<span class="muted">這次的原因還在整理，下次更新會補上。</span>'}</div>
-    <div class="small ev-src">${srcLinks(ev)}</div></li>`;
+    ${exAnteLine(ev, MWD)}<div class="small ev-src">${srcLinks(ev)}</div></li>`;
 }
 
-export function eventsCard(EV, note = () => '') {   // v81: note(cond) → 2024+ re-check text for a robust finding
+export function eventsCard(EV, note = () => '', MWD = null) {   // v81: note(cond) → 2024+ re-check text for a robust finding; v127: MWD = data/movewarn.json
   if (!EV) return '';
   const vol = EV.event_day_vol || {};
   const row = k => { const b = vol[k]?.BTC, e = vol[k]?.ETH; if (!b) return '';
@@ -43,8 +61,8 @@ export function eventsCard(EV, note = () => '') {   // v81: note(cond) → 2024+
   return `<section class="card" id="events"><h2>最近大漲大跌的原因</h2>
     <p class="small">只要 BTC 或 ETH 單日漲跌超過最近 30 天日波動的 2.5 倍，或 7 天漲跌超過 10%，就記成一次「大漲跌」，再去找當時的新聞和官方公告。每個來源都標了是在大漲跌<strong>事前、當天還是事後</strong>發布的。</p>
     <p class="warn">${esc(EV.warning)}</p>
-    <ul class="evs">${(EV.recent || []).map(evItem).join('')}</ul>
-    <details><summary>2020 年以來最大的 ${EV.largest_explained?.length || 0} 次漲跌與原因</summary><ul class="evs">${(EV.largest_explained || []).map(evItem).join('')}</ul></details>
+    <ul class="evs">${(EV.recent || []).map(e => evItem(e, MWD)).join('')}</ul>
+    <details><summary>2020 年以來最大的 ${EV.largest_explained?.length || 0} 次漲跌與原因</summary><ul class="evs">${(EV.largest_explained || []).map(e => evItem(e)).join('')}</ul></details>
     <h3 class="sub">哪些指標跟大漲跌有關</h3>
     <ul class="facts">${(EV.findings || []).map(f => `<li>${esc(f.text)} <span class="src">${f.artifact ? '假象，不採用' : f.robust ? '校正後仍成立' : '不顯著'}｜q=${f.q.toFixed(2)}</span>${f.robust && note(f.cond) ? `<div class="small pre-note">${esc(note(f.cond))}</div>` : ''}</li>`).join('')}</ul>
     <h4>總經數據公布日的平均漲跌幅（跟其他日子相比）</h4>

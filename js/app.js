@@ -227,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v126';   // v126: 進階「試過但沒通過的訊號」補 P-stock-bond（美國股債同漲同跌程度）白話列；首頁、建議不變
+const VERSION = 'v127';   // v127: 進階「最近大漲大跌的原因」補 12/3、12/4 大跌原因（真實來源、標事前／當天／事後）＋每次一行「事前看得到嗎？」（事前消息、前兆、照建議那天放多少）；首頁、建議不變
+// was: const VERSION = 'v126';   // v126: 進階「試過但沒通過的訊號」補 P-stock-bond（美國股債同漲同跌程度）白話列；首頁、建議不變
 // was: const VERSION = 'v125';   // v125: 進階「試過但沒通過的訊號」補 P-vvix（美股恐慌指數的波動 VVIX）白話列；首頁、建議不變
 // was: const VERSION = 'v124';   // v124: 首頁每個幣的方塊多一行「什麼時候會變」（翻轉價＋過去 7 天內真的變的比例），原本只在收起來的「為什麼這樣建議？」裡
 // was: const VERSION = 'v122';   // v122: 打開更快（先用手機存的資料畫、背景更新）＋首頁「現在價格」（BTC、ETH 即時 USDT 價、和早上 8 點收盤比、每 20 秒更新）
@@ -1712,7 +1713,7 @@ async function renderAdv(force = false) {
       ${FR.withAsof(dipHtml(), DIPB?.as_of ?? null, NOW)}
       ${FR.withAsof(ddHtml(), DDROP?.as_of ?? null, NOW)}
       ${FR.withAsof(rbHtml(), RBND?.as_of ?? null, NOW)}
-      ${eventsCard(EV, pcuNote)}
+      ${eventsCard(EV, pcuNote, MWARN)}
       ${FR.withAsof(pcuHtml(), PRECU?.as_of ?? null, NOW)}`, GO.has('flat'))}
       ${AG.wrap('record', `
       ${FR.withAsof(OC.outcomesCard(OUTC, LIVE), FR.asofOf('outcomes', OUTC), NOW)}
@@ -1770,7 +1771,7 @@ async function renderAdv(force = false) {
       </section>`;
   } catch (e) {
     ADV = 'error';
-    el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p>${LIVE ? journalHtml() : ''}${FR.withAsof(OC.outcomesCard(OUTC, LIVE), FR.asofOf('outcomes', OUTC), Date.now())}${FR.withAsof(WR.weekRiskCard(WRISK), FR.asofOf('weekrisk', WRISK), Date.now())}${FR.withAsof(TB.tradeBandCard(TBAND), FR.asofOf('tradeband', TBAND), Date.now())}${FR.withAsof(nextMoveHtml(), NMOVE?.as_of ?? null, Date.now())}${FR.withAsof(spellsHtml(), SPELLS?.as_of ?? null, Date.now())}${FR.withAsof(tripsHtml(), TRIPS?.as_of ?? null, Date.now())}${FR.withAsof(uwHtml(), UWATER?.as_of ?? null, Date.now())}${FR.withAsof(recentCard(), FR.asofOf('flips', FLIPS), Date.now())}${TR.trustCard(TRUST, LIVE, Date.now(), DEV)}${FR.withAsof(modelsCard(), FR.asofOf('walkforward', LIVE), Date.now())}${eventsCard(EV, pcuNote)}</section>`;
+    el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p>${LIVE ? journalHtml() : ''}${FR.withAsof(OC.outcomesCard(OUTC, LIVE), FR.asofOf('outcomes', OUTC), Date.now())}${FR.withAsof(WR.weekRiskCard(WRISK), FR.asofOf('weekrisk', WRISK), Date.now())}${FR.withAsof(TB.tradeBandCard(TBAND), FR.asofOf('tradeband', TBAND), Date.now())}${FR.withAsof(nextMoveHtml(), NMOVE?.as_of ?? null, Date.now())}${FR.withAsof(spellsHtml(), SPELLS?.as_of ?? null, Date.now())}${FR.withAsof(tripsHtml(), TRIPS?.as_of ?? null, Date.now())}${FR.withAsof(uwHtml(), UWATER?.as_of ?? null, Date.now())}${FR.withAsof(recentCard(), FR.asofOf('flips', FLIPS), Date.now())}${TR.trustCard(TRUST, LIVE, Date.now(), DEV)}${FR.withAsof(modelsCard(), FR.asofOf('walkforward', LIVE), Date.now())}${eventsCard(EV, pcuNote, MWARN)}</section>`;
   }
   updateOuts(); applyTs();   // v104
 }
