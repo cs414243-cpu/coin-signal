@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-06T00:45:13+00:00",
+ "generated_at": "2026-12-06T08:47:54+00:00",
  "as_of": "2026-12-06",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 117,
+ "count": 118,
  "topics": [
   {
    "key": "macro",
@@ -2065,6 +2065,40 @@
    "p_sharpe_better": 0.0125,
    "brier_dm_p": null,
    "result_text": "2024 年起：夏普 0.417（冠軍 0.827）、年化 5.9%（15.6%）、最大跌幅 −19.6%（−18.4%）。",
+   "judge_text": "比冠軍差。"
+  },
+  {
+   "id": "stock_bond",
+   "group": "news",
+   "topic": "markets",
+   "name": "美國「股債同漲同跌」程度（美股和美國公債是一起漲跌，還是一漲一跌互相避險）",
+   "what": "學術研究發現，美股和美國公債的漲跌關係會隨時代改變：2000–2021 年多半是一漲一跌（公債能避險），2022 年通膨升息時變成一起跌。常聽到「股債一起跌＝利率衝擊、沒有避風港，風險資產要小心」，或反過來「資金大逃向公債＝市場害怕」。用 S&P 500 和 7–10 年美國公債 ETF（IEF）最近一季的每日漲跌相關程度（只用前一個美股交易日以前的收盤），和自己過去一年比高低。版本：股債特別同步（一年裡前 20%）時投入減半（主要說法）、特別相反時減半、特別同步而 VIX 平靜時減半、依高低微調投入，以及依它調整上漲機率。門檻和選法和「VVIX」那次完全相同。",
+   "why": "事先選出的「股債特別相反（資金逃向公債）就減半」2024 年後明顯較差（夏普 0.62 vs 冠軍 0.83，比冠軍好的把握只有 3.5%）。主要說法「股債特別同步就減半」2024 年後看起來較好（0.97），但事前規則沒有選它、多重比較後不顯著，換成看兩年排名就輸冠軍，好處幾乎都在 2024 年 → 只當觀察，要用之後的新資料重新驗。上漲機率沒有顯著變準。大漲大跌之前股債關係常在極端，但兩個方向都有（今年 1 月底大跌前是特別同步、12 月 3–4 日大跌前是特別相反），不能事先告訴你會往哪邊動。看到「股債一起跌」的新聞，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-06",
+   "file": "forecast/proposals/proto_stock_bond_results.json",
+   "proposal": "forecast/proposals/P-stock-bond.md",
+   "variant": "sb_low_cut",
+   "is_failed": false,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.621,
+    "cagr": 0.1036,
+    "maxdd": -0.1821,
+    "brier": 0.25232
+   },
+   "champ_oos": {
+    "sharpe": 0.827,
+    "cagr": 0.1558,
+    "maxdd": -0.1842,
+    "brier": 0.25232
+   },
+   "is_sharpe": 0.765,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.035,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.621（冠軍 0.827）、年化 10.4%（15.6%）、最大跌幅 −18.2%（−18.4%）。",
    "judge_text": "比冠軍差。"
   },
   {
