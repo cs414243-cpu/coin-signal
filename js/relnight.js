@@ -60,6 +60,31 @@ export function headLine(D) {
     : `公布那一晚的漲跌幅，跟平常晚上同一段時間比（2024 年起 ${r}），前後兩段沒有都明顯比較大，看不出公布那晚特別會動。`;
 }
 
+/** v129: the most recent release night (rank among all since 2019, the champion's ledger exposure that night) + how much that one
+ *  night moved its kind's 2024+ answer (before_latest = same pre-registered run cut just before it) + the next releases.
+ *  '' when the v129 fields are missing (older snapshot). Descriptive only. */
+export function latestHtml(D) {
+  const lb = D?.coins?.BTC?.latest, le = D?.coins?.ETH?.latest;
+  if (!lb || !Number.isFinite(lb.night) || !Number.isFinite(lb.rank)) return '';
+  const k = lb.kind, ce = lb.champ_expo, same = le && le.date === lb.date;
+  const rk = x => x.rank === 1 ? `是 2019 年以來 ${x.of} 次公布夜裡動最大的一次` : `在 2019 年以來 ${x.of} 次公布夜裡排第 ${x.rank} 大`;
+  let t = `<p class="small"><strong>最近一次（${mdOf(lb.date)} ${KIND[k] || k}）</strong>：公布前到隔天早上 8 點，BTC ${sg1(lb.night)}（${rk(lb)}）${same && Number.isFinite(le.night) ? `、ETH ${sg1(le.night)}（${rk(le)}）` : ''}。這只是那段時間的漲跌，不代表是這個數據造成的（當天的原因見「最近大漲大跌的原因」）。`;
+  if (ce && Number.isFinite(ce.exposure)) t += `那一晚照建議${ce.exposure < 0.005 ? '是空手 0%，沒有跟著跌' : `放約 ${Math.round(ce.exposure * 100)}%`}（公開紀錄 ${mdOf(ce.asof)} 收盤的建議）。`;
+  const B = D.before_latest, A0 = B?.coins?.BTC?.OOS?.[k], A1 = D.coins.BTC.periods?.OOS?.[k];
+  if (B && B.kind === k && A0 && A1 && A0.n + 1 === A1.event.n) {
+    t += `只多這一晚，2024 年起${KIND[k] || k}那晚「比平常晚上大」的比較就從 ${x1(A0.ratio_mean)}（p ${A0.p_ratio.toFixed(2)}，看不出來）變成 ${x1(A1.ratio_mean)}（p ${A1.p_ratio.toFixed(2)}）`;
+    t += bigger(D, 'BTC', k) ? '，兩段時間都成立。' : `；但 2019–2023 年${KIND[k] || k}那晚並沒有比較大（p ${A(D, 'BTC', 'IS', k).p_ratio.toFixed(2)}），所以下表仍標<sup>*</sup>：一次特別大的晚上就能改變這種統計，不能說成「${KIND[k] || k}那晚一定大跌」。`;
+  }
+  t += '</p>';
+  const up = (D.upcoming || []).filter(e => KIND[e.kind] && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(e.time_taipei || ''));
+  if (up.length) {
+    const when = e => { const h = +e.time_taipei.slice(11, 13); return `${mdOf(e.time_taipei)} ${h < 6 ? '凌晨' : h < 12 ? '上午' : h < 18 ? '下午' : '晚上'} ${h > 12 ? h - 12 : h}:${e.time_taipei.slice(14, 16)}`; };
+    const bothBig = up.every(e => bigger(D, 'BTC', e.kind) && bigger(D, 'ETH', e.kind));
+    t += `<p class="small"><strong>下一次</strong>：${up.map(e => `${when(e)} ${KIND[e.kind]}`).join('、')}。${bothBig ? '這幾種公布過去（2019–2023 和 2024 年起都）比平常晚上動得大，' : ''}事前只知道「那晚可能動比較大」，不知道往哪邊；建議照樣看早上 8 點收盤。</p>`;
+  }
+  return t;
+}
+
 export function card(D) {
   const id = 'relnight', h2 = '數據公布那一晚：要半夜看盤嗎？';
   if (!valid(D)) return `<section class="card" id="${id}"><h2>${h2}</h2><p class="muted small">資料讀不到，稍後再試。</p></section>`;
@@ -77,6 +102,7 @@ export function card(D) {
   return `<section class="card" id="${id}"><h2>${h2}</h2>
     <p class="small">建議只用每天<strong>早上 8 點的收盤價</strong>。晚上 8:30／9:30 公布的 CPI、非農就業，要到<strong>隔天早上 8 點</strong>收盤才算進去（約 10～11 小時後）；半夜 2:00／3:00 的聯準會利率決議，<strong>當天早上 8 點</strong>就算進去（約 5～6 小時後）。首頁「本週要注意」公布過了會標「已公布」和哪天早上的建議才會算進去。</p>
     <p><strong>結論</strong>：${headLine(D)}</p>
+    ${latestHtml(D)}
     <div class="tbl-wrap"><table class="small"><thead><tr><th>2024 年起</th><th>次數</th><th>BTC 一般動（平常晚上）</th><th>ETH 一般動（平常晚上）</th><th>BTC 動 3% 以上（平常）</th></tr></thead><tbody>${kinds.map(row).join('')}</tbody></table></div>
     <p class="small">「一般動」＝公布前最後一個整點到隔天早上 8 點收盤，漲或跌的幅度取中間值；括號是沒有公布的晚上、同一個時段。<sup>*</sup>＝這一種公布 2019–2023 和 2024 年起沒有都明顯比較大，可能只是運氣。三種合起來：BTC ${pc1(kb.event.med_abs)} vs 平常 ${pc1(kb.control.med_abs)}、ETH ${pc1(ke.event.med_abs)} vs ${pc1(ke.control.med_abs)}（2024 年起 ${kb.event.n} 次）。</p>
     <p class="small"><strong>第一個反應會不會變？</strong>公布後一兩個小時先往哪邊走（至少動 0.5%），到早上 8 點收盤還是同一邊：BTC ${pc0(kb.event.keep_share)}（平常晚上 ${pc0(kb.control.keep_share)}）、ETH ${pc0(ke.event.keep_share)}（平常 ${pc0(ke.control.keep_share)}）。也就是大約四次有三次方向不變、一次反過來，跟平常晚上差不多；半夜看到的方向不保證早上還在。</p>

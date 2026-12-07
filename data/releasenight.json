@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T16:44:44Z",
+ "generated_at": "2026-12-07T08:46:40Z",
  "end_arg": null,
  "definition": "night = ln(close at next 00:00 UTC (08:00 Taipei) / last full hour before release); first = +2h from that hour",
  "periods": {
@@ -9,7 +9,7 @@
   ],
   "OOS": [
    "2024-01-01",
-   "2026-12-03 16:00 UTC"
+   "2026-12-07 01:00 UTC"
   ]
  },
  "coins": {
@@ -108,35 +108,35 @@
        "keep_share": 0.8182
       },
       "control": {
-       "n": 1488,
+       "n": 1490,
        "med_abs": 0.00875,
-       "mean_abs": 0.01299,
-       "big_share": 0.0977,
-       "n_first": 9404,
-       "keep_share": 0.7329
+       "mean_abs": 0.013,
+       "big_share": 0.0985,
+       "n_first": 9438,
+       "keep_share": 0.7338
       },
-      "ratio_mean": 1.373,
-      "p_ratio": 0.0324
+      "ratio_mean": 1.372,
+      "p_ratio": 0.0284
      },
      "NFP": {
       "event": {
-       "n": 34,
-       "med_abs": 0.01241,
-       "mean_abs": 0.01561,
-       "big_share": 0.1471,
-       "n_first": 25,
-       "keep_share": 0.68
+       "n": 35,
+       "med_abs": 0.01452,
+       "mean_abs": 0.01897,
+       "big_share": 0.1714,
+       "n_first": 26,
+       "keep_share": 0.6923
       },
       "control": {
-       "n": 1488,
+       "n": 1490,
        "med_abs": 0.00875,
        "mean_abs": 0.01295,
-       "big_share": 0.0976,
-       "n_first": 9614,
-       "keep_share": 0.7378
+       "big_share": 0.0983,
+       "n_first": 9975,
+       "keep_share": 0.7396
       },
-      "ratio_mean": 1.205,
-      "p_ratio": 0.1386
+      "ratio_mean": 1.465,
+      "p_ratio": 0.0108
      },
      "FOMC": {
       "event": {
@@ -148,49 +148,40 @@
        "keep_share": 0.8125
       },
       "control": {
-       "n": 1488,
+       "n": 1490,
        "med_abs": 0.00481,
        "mean_abs": 0.00718,
-       "big_share": 0.0198,
-       "n_first": 5116,
-       "keep_share": 0.8325
+       "big_share": 0.0197,
+       "n_first": 5122,
+       "keep_share": 0.8327
       },
       "ratio_mean": 2.226,
       "p_ratio": 0.0002
      },
      "ALL": {
       "event": {
-       "n": 91,
-       "med_abs": 0.01292,
-       "mean_abs": 0.01654,
-       "big_share": 0.1648,
-       "n_first": 63,
-       "keep_share": 0.7619
+       "n": 92,
+       "med_abs": 0.01322,
+       "mean_abs": 0.01781,
+       "big_share": 0.1739,
+       "n_first": 64,
+       "keep_share": 0.7656
       },
       "control": {
-       "n": 2976,
+       "n": 2980,
        "med_abs": 0.00746,
-       "mean_abs": 0.0115,
-       "big_share": 0.078,
-       "n_first": 24134,
-       "keep_share": 0.7559
+       "mean_abs": 0.01152,
+       "big_share": 0.0787,
+       "n_first": 24535,
+       "keep_share": 0.7568
       },
-      "ratio_mean": 1.438,
-      "p_ratio": 0.0006
+      "ratio_mean": 1.546,
+      "p_ratio": 0.0002
      }
     }
    },
    "bigger_both": true,
    "recent": [
-    {
-     "kind": "FOMC",
-     "date": "2026-09-17",
-     "hour": 18,
-     "per": "OOS",
-     "hours_to_close": 6.0,
-     "night": 0.00576,
-     "first": 0.00411
-    },
     {
      "kind": "NFP",
      "date": "2026-10-02",
@@ -235,8 +226,80 @@
      "hours_to_close": 10.5,
      "night": -0.0081,
      "first": 5e-05
+    },
+    {
+     "kind": "NFP",
+     "date": "2026-12-04",
+     "hour": 13,
+     "per": "OOS",
+     "hours_to_close": 10.5,
+     "night": -0.13323,
+     "first": -0.00949
     }
-   ]
+   ],
+   "biggest": [
+    {
+     "kind": "NFP",
+     "date": "2026-12-04",
+     "hour": 13,
+     "per": "OOS",
+     "hours_to_close": 10.5,
+     "night": -0.13323,
+     "first": -0.00949
+    },
+    {
+     "kind": "CPI",
+     "date": "2021-05-12",
+     "hour": 12,
+     "per": "IS",
+     "hours_to_close": 11.5,
+     "night": -0.12823,
+     "first": 0.00598
+    },
+    {
+     "kind": "CPI",
+     "date": "2022-09-13",
+     "hour": 12,
+     "per": "IS",
+     "hours_to_close": 11.5,
+     "night": -0.11015,
+     "first": -0.06083
+    },
+    {
+     "kind": "NFP",
+     "date": "2022-02-04",
+     "hour": 13,
+     "per": "IS",
+     "hours_to_close": 10.5,
+     "night": 0.09104,
+     "first": -9e-05
+    },
+    {
+     "kind": "CPI",
+     "date": "2021-01-13",
+     "hour": 13,
+     "per": "IS",
+     "hours_to_close": 10.5,
+     "night": 0.08674,
+     "first": -0.00017
+    }
+   ],
+   "latest": {
+    "kind": "NFP",
+    "date": "2026-12-04",
+    "hour": 13,
+    "per": "OOS",
+    "hours_to_close": 10.5,
+    "night": -0.13323,
+    "first": -0.00949,
+    "rank": 1,
+    "of": 235,
+    "champ_expo": {
+     "asof": "2026-12-03",
+     "model": "trend_vt@1",
+     "exposure": 0.0
+    }
+   }
   },
   "ETH": {
    "periods": {
@@ -259,7 +322,7 @@
        "keep_share": 0.7072
       },
       "ratio_mean": 1.357,
-      "p_ratio": 0.0128
+      "p_ratio": 0.0172
      },
      "NFP": {
       "event": {
@@ -279,7 +342,7 @@
        "keep_share": 0.7065
       },
       "ratio_mean": 1.07,
-      "p_ratio": 0.2945
+      "p_ratio": 0.2995
      },
      "FOMC": {
       "event": {
@@ -319,7 +382,7 @@
        "keep_share": 0.7184
       },
       "ratio_mean": 1.363,
-      "p_ratio": 0.0006
+      "p_ratio": 0.0002
      }
     },
     "OOS": {
@@ -333,35 +396,35 @@
        "keep_share": 0.7586
       },
       "control": {
-       "n": 1488,
-       "med_abs": 0.01141,
+       "n": 1490,
+       "med_abs": 0.01143,
        "mean_abs": 0.01805,
-       "big_share": 0.1788,
-       "n_first": 12856,
-       "keep_share": 0.7072
+       "big_share": 0.1786,
+       "n_first": 12890,
+       "keep_share": 0.708
       },
       "ratio_mean": 1.393,
-      "p_ratio": 0.0342
+      "p_ratio": 0.0338
      },
      "NFP": {
       "event": {
-       "n": 34,
-       "med_abs": 0.0164,
-       "mean_abs": 0.02209,
-       "big_share": 0.2941,
-       "n_first": 24,
-       "keep_share": 0.625
+       "n": 35,
+       "med_abs": 0.01705,
+       "mean_abs": 0.02463,
+       "big_share": 0.3143,
+       "n_first": 25,
+       "keep_share": 0.64
       },
       "control": {
-       "n": 1488,
-       "med_abs": 0.01141,
-       "mean_abs": 0.01798,
-       "big_share": 0.1777,
-       "n_first": 13000,
-       "keep_share": 0.7107
+       "n": 1490,
+       "med_abs": 0.01143,
+       "mean_abs": 0.01796,
+       "big_share": 0.1772,
+       "n_first": 13447,
+       "keep_share": 0.7121
       },
-      "ratio_mean": 1.229,
-      "p_ratio": 0.1224
+      "ratio_mean": 1.371,
+      "p_ratio": 0.0386
      },
      "FOMC": {
       "event": {
@@ -373,49 +436,40 @@
        "keep_share": 0.9375
       },
       "control": {
-       "n": 1488,
+       "n": 1490,
        "med_abs": 0.0065,
        "mean_abs": 0.01009,
-       "big_share": 0.0611,
-       "n_first": 6702,
-       "keep_share": 0.8026
+       "big_share": 0.061,
+       "n_first": 6725,
+       "keep_share": 0.7999
       },
       "ratio_mean": 1.849,
-      "p_ratio": 0.0056
+      "p_ratio": 0.005
      },
      "ALL": {
       "event": {
-       "n": 91,
-       "med_abs": 0.01575,
-       "mean_abs": 0.02236,
-       "big_share": 0.2747,
-       "n_first": 69,
-       "keep_share": 0.7536
+       "n": 92,
+       "med_abs": 0.01627,
+       "mean_abs": 0.02332,
+       "big_share": 0.2826,
+       "n_first": 70,
+       "keep_share": 0.7571
       },
       "control": {
-       "n": 2976,
-       "med_abs": 0.00973,
-       "mean_abs": 0.01601,
-       "big_share": 0.1486,
-       "n_first": 32558,
-       "keep_share": 0.7282
+       "n": 2980,
+       "med_abs": 0.00976,
+       "mean_abs": 0.01602,
+       "big_share": 0.1487,
+       "n_first": 33062,
+       "keep_share": 0.7284
       },
-      "ratio_mean": 1.397,
-      "p_ratio": 0.0036
+      "ratio_mean": 1.456,
+      "p_ratio": 0.0018
      }
     }
    },
    "bigger_both": true,
    "recent": [
-    {
-     "kind": "FOMC",
-     "date": "2026-09-17",
-     "hour": 18,
-     "per": "OOS",
-     "hours_to_close": 6.0,
-     "night": 0.01143,
-     "first": 0.00743
-    },
     {
      "kind": "NFP",
      "date": "2026-10-02",
@@ -460,10 +514,151 @@
      "hours_to_close": 10.5,
      "night": -0.02209,
      "first": -0.00769
+    },
+    {
+     "kind": "NFP",
+     "date": "2026-12-04",
+     "hour": 13,
+     "per": "OOS",
+     "hours_to_close": 10.5,
+     "night": -0.11097,
+     "first": -0.00863
     }
-   ]
+   ],
+   "biggest": [
+    {
+     "kind": "CPI",
+     "date": "2022-05-11",
+     "hour": 12,
+     "per": "IS",
+     "hours_to_close": 11.5,
+     "night": -0.14495,
+     "first": -0.02911
+    },
+    {
+     "kind": "FOMC",
+     "date": "2022-09-22",
+     "hour": 18,
+     "per": "IS",
+     "hours_to_close": 6.0,
+     "night": -0.11492,
+     "first": -0.05443
+    },
+    {
+     "kind": "CPI",
+     "date": "2021-05-12",
+     "hour": 12,
+     "per": "IS",
+     "hours_to_close": 11.5,
+     "night": -0.11144,
+     "first": 0.00817
+    },
+    {
+     "kind": "NFP",
+     "date": "2026-12-04",
+     "hour": 13,
+     "per": "OOS",
+     "hours_to_close": 10.5,
+     "night": -0.11097,
+     "first": -0.00863
+    },
+    {
+     "kind": "FOMC",
+     "date": "2022-06-16",
+     "hour": 18,
+     "per": "IS",
+     "hours_to_close": 6.0,
+     "night": 0.10493,
+     "first": 0.0497
+    }
+   ],
+   "latest": {
+    "kind": "NFP",
+    "date": "2026-12-04",
+    "hour": 13,
+    "per": "OOS",
+    "hours_to_close": 10.5,
+    "night": -0.11097,
+    "first": -0.00863,
+    "rank": 4,
+    "of": 235,
+    "champ_expo": {
+     "asof": "2026-12-03",
+     "model": "trend_vt@1",
+     "exposure": 0.0
+    }
+   }
   }
  },
- "last_close_taipei": "2026-12-03 08:00",
- "as_of": "2026-12-02"
+ "last_close_taipei": "2026-12-07 08:00",
+ "as_of": "2026-12-06",
+ "before_latest": {
+  "end": "2026-12-04",
+  "kind": "NFP",
+  "last_close_taipei": "2026-12-04 08:00",
+  "coins": {
+   "BTC": {
+    "IS": {
+     "NFP": {
+      "n": 55,
+      "ratio_mean": 1.033,
+      "p_ratio": 0.4033
+     },
+     "ALL": {
+      "n": 143,
+      "ratio_mean": 1.397,
+      "p_ratio": 0.0002
+     }
+    },
+    "OOS": {
+     "NFP": {
+      "n": 34,
+      "ratio_mean": 1.205,
+      "p_ratio": 0.1386
+     },
+     "ALL": {
+      "n": 91,
+      "ratio_mean": 1.438,
+      "p_ratio": 0.0006
+     }
+    }
+   },
+   "ETH": {
+    "IS": {
+     "NFP": {
+      "n": 55,
+      "ratio_mean": 1.07,
+      "p_ratio": 0.2945
+     },
+     "ALL": {
+      "n": 143,
+      "ratio_mean": 1.363,
+      "p_ratio": 0.0006
+     }
+    },
+    "OOS": {
+     "NFP": {
+      "n": 34,
+      "ratio_mean": 1.229,
+      "p_ratio": 0.1224
+     },
+     "ALL": {
+      "n": 91,
+      "ratio_mean": 1.397,
+      "p_ratio": 0.0036
+     }
+    }
+   }
+  }
+ },
+ "upcoming": [
+  {
+   "kind": "FOMC",
+   "time_taipei": "2026-12-10 03:00"
+  },
+  {
+   "kind": "CPI",
+   "time_taipei": "2026-12-10 21:30"
+  }
+ ]
 }
