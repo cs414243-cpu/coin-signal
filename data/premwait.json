@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-30T08:52:05+08:00",
+ "generated_at": "2026-12-07T09:01:01+08:00",
  "source": "backtest/prem_wait.py (pre-registered docstring); premium = refresh_twcost.load_panel().max_prem; champion = flip_stats.frame",
  "model": "trend_vt@1",
- "as_of": "2026-11-27",
- "end_arg": "2026-11-29",
+ "as_of": "2026-12-04",
+ "end_arg": "2026-12-06",
  "is_only": false,
  "oos_start": "2024-01-01",
  "k": 3,
@@ -86,8 +86,8 @@
   },
   "oos": {
    "q95": {
-    "n_high": 28,
-    "n_episodes": 17,
+    "n_high": 29,
+    "n_episodes": 18,
     "k1": {
      "n": 28,
      "mean": 0.00325,
@@ -108,45 +108,45 @@
     }
    },
    "q80": {
-    "n_high": 109,
+    "n_high": 111,
     "n_episodes": 26,
     "k1": {
-     "n": 108,
-     "mean": 0.00131,
+     "n": 110,
+     "mean": 0.00127,
      "median": 0.00132,
-     "share_pos": 0.75
+     "share_pos": 0.74545
     },
     "k3": {
-     "n": 107,
-     "mean": 0.00235,
-     "median": 0.00192,
-     "share_pos": 0.84112
+     "n": 109,
+     "mean": 0.00234,
+     "median": 0.00191,
+     "share_pos": 0.84404
     },
     "k5": {
-     "n": 107,
-     "mean": 0.00234,
-     "median": 0.00218,
-     "share_pos": 0.85047
+     "n": 109,
+     "mean": 0.00227,
+     "median": 0.00195,
+     "share_pos": 0.83486
     }
    },
    "all": {
     "k1": {
-     "n": 710,
+     "n": 715,
      "mean": -0.0,
      "median": -1e-05,
-     "share_pos": 0.49577
+     "share_pos": 0.4965
     },
     "k3": {
-     "n": 708,
-     "mean": 1e-05,
+     "n": 713,
+     "mean": 0.0,
      "median": 4e-05,
-     "share_pos": 0.50706
+     "share_pos": 0.50631
     },
     "k5": {
-     "n": 706,
+     "n": 711,
      "mean": 1e-05,
      "median": -1e-05,
-     "share_pos": 0.49858
+     "share_pos": 0.49789
     }
    }
   }
@@ -255,10 +255,10 @@
   "overall": "unclear"
  },
  "latest": {
-  "date": "2026-11-27",
-  "prem": 0.00394,
-  "q95": 0.00496,
-  "high": false
+  "date": "2026-12-04",
+  "prem": 0.00695,
+  "q95": 0.00481,
+  "high": true
  },
  "entries": [
   {

@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T08:47:13+08:00",
+ "generated_at": "2026-12-07T08:55:35+08:00",
  "review": {
-  "date": "2026-11-30",
-  "file": "review-2026-11-30.md",
+  "date": "2026-12-07",
+  "file": "review-2026-12-07.md",
   "dry_run": false,
   "champion": "trend_vt@1",
   "k": 4,
@@ -19,27 +19,27 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 13, 'ETH': 13}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2676 vs 冠軍 0.2579，P(較好)=nan（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2680 vs 冠軍 0.2582，P(較好)=0.000（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -7.41 vs 冠軍 -4.00，P(較好)=0.014（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -7.07 vs 冠軍 -3.43，P(較好)=0.004（門檻 0.975）"
      },
      {
       "name": "live_dd",
       "passed": false,
-      "detail": "虛擬投資最大跌幅 -0.207 vs -0.008（最多差 5%）"
+      "detail": "虛擬投資最大跌幅 -0.386 vs -0.008（最多差 5%）"
      },
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2515 vs 0.2522；夏普 0.21 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2516 vs 0.2522；夏普 0.13 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
@@ -55,32 +55,32 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 13, 'ETH': 13}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.3139 vs 冠軍 0.2579，P(較好)=nan（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2951 vs 冠軍 0.2582，P(較好)=0.003（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -7.33 vs 冠軍 -4.00，P(較好)=0.036（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -6.83 vs 冠軍 -3.43，P(較好)=0.007（門檻 0.975）"
      },
      {
       "name": "live_dd",
       "passed": false,
-      "detail": "虛擬投資最大跌幅 -0.207 vs -0.008（最多差 5%）"
+      "detail": "虛擬投資最大跌幅 -0.265 vs -0.008（最多差 5%）"
      },
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2574 vs 0.2522；夏普 -0.23 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2573 vs 0.2522；夏普 -0.27 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
       "passed": false,
-      "detail": "回測最大跌幅 -0.653 vs -0.184（最多差 10%）"
+      "detail": "回測最大跌幅 -0.693 vs -0.184（最多差 10%）"
      }
     ]
    },
@@ -91,32 +91,32 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 13, 'ETH': 13}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2515 vs 冠軍 0.2579，P(較好)=nan（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2562 vs 冠軍 0.2582，P(較好)=0.663（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -6.99 vs 冠軍 -4.00，P(較好)=0.098（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -7.48 vs 冠軍 -3.43，P(較好)=0.045（門檻 0.975）"
      },
      {
       "name": "live_dd",
       "passed": true,
-      "detail": "虛擬投資最大跌幅 -0.033 vs -0.008（最多差 5%）"
+      "detail": "虛擬投資最大跌幅 -0.043 vs -0.008（最多差 5%）"
      },
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2526 vs 0.2522；夏普 0.39 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2527 vs 0.2522；夏普 0.38 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
       "passed": true,
-      "detail": "回測最大跌幅 -0.245 vs -0.184（最多差 10%）"
+      "detail": "回測最大跌幅 -0.251 vs -0.184（最多差 10%）"
      }
     ]
    },
@@ -127,37 +127,37 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 13, 'ETH': 13}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2453 vs 冠軍 0.2579，P(較好)=nan（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2428 vs 冠軍 0.2582，P(較好)=1.000（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -8.01 vs 冠軍 -4.00，P(較好)=0.007（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -8.37 vs 冠軍 -3.43，P(較好)=0.002（門檻 0.975）"
      },
      {
       "name": "live_dd",
-      "passed": true,
-      "detail": "虛擬投資最大跌幅 -0.042 vs -0.008（最多差 5%）"
+      "passed": false,
+      "detail": "虛擬投資最大跌幅 -0.063 vs -0.008（最多差 5%）"
      },
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2518 vs 0.2522；夏普 0.07 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2517 vs 0.2522；夏普 0.04 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
       "passed": true,
-      "detail": "回測最大跌幅 -0.268 vs -0.184（最多差 10%）"
+      "detail": "回測最大跌幅 -0.273 vs -0.184（最多差 10%）"
      }
     ]
    }
   ],
-  "written_at": "2026-11-30T08:47+08:00"
+  "written_at": "2026-12-07T08:55+08:00"
  },
  "champion_now": "trend_vt@1",
  "champion_name": "趨勢＋波動調整（v2/v3 的規則）",
@@ -185,33 +185,33 @@
  },
  "live": {
   "first_asof": "2026-11-10",
-  "days_logged": 18,
+  "days_logged": 25,
   "scored": {
    "baseline@1": {
-    "BTC": 13,
-    "ETH": 13
+    "BTC": 18,
+    "ETH": 18
    },
    "trend_vt@1": {
-    "BTC": 13,
-    "ETH": 13
+    "BTC": 18,
+    "ETH": 18
    },
    "knn@1": {
-    "BTC": 13,
-    "ETH": 13
+    "BTC": 18,
+    "ETH": 18
    },
    "tsmom@1": {
-    "BTC": 13,
-    "ETH": 13
+    "BTC": 18,
+    "ETH": 18
    },
    "logit@1": {
-    "BTC": 13,
-    "ETH": 13
+    "BTC": 18,
+    "ETH": 18
    }
   },
-  "scored_total": 130,
+  "scored_total": 180,
   "last_needed_asof": "2027-01-04",
   "scored_by": "2027-01-11",
   "earliest_change_review": "2027-01-18"
  },
- "next_review": "2026-12-07"
+ "next_review": "2026-12-14"
 }
