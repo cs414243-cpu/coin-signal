@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-06T08:47:54+00:00",
- "as_of": "2026-12-06",
+ "generated_at": "2026-12-07T00:42:59+00:00",
+ "as_of": "2026-12-07",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 118,
+ "count": 119,
  "topics": [
   {
    "key": "macro",
@@ -2099,6 +2099,40 @@
    "p_sharpe_better": 0.035,
    "brier_dm_p": null,
    "result_text": "2024 年起：夏普 0.621（冠軍 0.827）、年化 10.4%（15.6%）、最大跌幅 −18.2%（−18.4%）。",
+   "judge_text": "比冠軍差。"
+  },
+  {
+   "id": "jgb",
+   "group": "news",
+   "topic": "markets",
+   "name": "日本公債殖利率急升（「日債殖利率飆→日圓套利平倉→比特幣先跌」的說法）",
+   "what": "2024 年 8 月日圓套利平倉大跌之後，常聽到「日本 10 年公債（JGB）殖利率一急升，借便宜日圓去買風險資產的錢就要撤，比特幣會先跌」。用日本財務省每天公布的 10 年公債殖利率（只用前一個交易日以前的數字），看它最近 20 天升了多少、在過去一年裡排第幾。版本：升得特別急（一年裡前 20%）時投入減半（主要說法）、降得特別急時減半、升得急而美股 VIX 還平靜時減半、依高低微調投入，以及依它調整上漲機率。門檻和選法和「VVIX」那次完全相同。",
+   "why": "事先選出的就是主要說法「日債殖利率急升就減半」：2022–23 年比冠軍好，但 2024 年後比冠軍差（夏普 0.81 vs 0.83，比冠軍好的把握只有 44%），也比「直接少放 15%」差，還多付手續費；換成看 30 年債、晚兩天用、看兩年排名，都輸冠軍。「降得特別急就減半」2024 年後看起來較好，但選模期間明顯較差、事前選不到。上漲機率沒有顯著變準。急升之後下週大漲大跌的次數也沒有比較多；12 月 3–4 日大跌前日債殖利率有升，但以過去一年來說不算急。看到「日債殖利率飆新高」的新聞，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-07",
+   "file": "forecast/proposals/proto_jgb_results.json",
+   "proposal": "forecast/proposals/P-jgb.md",
+   "variant": "jg_cut",
+   "is_failed": false,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.81,
+    "cagr": 0.143,
+    "maxdd": -0.1746,
+    "brier": 0.25233
+   },
+   "champ_oos": {
+    "sharpe": 0.827,
+    "cagr": 0.1556,
+    "maxdd": -0.1842,
+    "brier": 0.25233
+   },
+   "is_sharpe": 0.767,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.442,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.810（冠軍 0.827）、年化 14.3%（15.6%）、最大跌幅 −17.5%（−18.4%）。",
    "judge_text": "比冠軍差。"
   },
   {
