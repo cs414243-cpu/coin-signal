@@ -227,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v132';   // v132: 進階「試過但沒通過的訊號」補 P-auction（美國長天期公債標售冷清）一列；首頁、建議不變
+const VERSION = 'v133';   // v133: 進階最上面多一個「找問題」框（打 稅、停損、USDT、FOMC… 只留相關的卡，按 Enter 直接跳過去）；首頁、建議不變
+// was: const VERSION = 'v132';   // v132: 進階「試過但沒通過的訊號」補 P-auction（美國長天期公債標售冷清）一列；首頁、建議不變
 // was: const VERSION = 'v131';   // v131: 進階「回測是不是運氣」重算第三次（把 12/3 之後又試的 8 個提案算進去：795 種、把握約 76%、仍沒證實、沒有錯殺）；首頁、建議不變
 // was: const VERSION = 'v130';   // v130: 進階「試過但沒通過的訊號」補 P-impcorr（美股隱含相關 COR3M）一列；首頁、建議不變
 // was: const VERSION = 'v129';   // v129: 進階「數據公布那一晚」快照更新到 12/7 收盤（含 12/4 非農那晚）＋最近一次、一晚改變多少、下一次公布；首頁、建議不變
@@ -1688,6 +1689,7 @@ async function renderAdv(force = false) {
     const GO = AG.loadOpen(localStorage);   // v50: remembered open groups
     el.innerHTML = `
       <nav class="jump ix" aria-label="問題索引"><p class="ix-head small muted">想知道什麼，點那一張（會自動打開那一組）：<button type="button" class="ix-all link-btn">${AG.GROUPS.every(g => GO.has(g.id)) ? '全部收起' : '全部打開'}</button></p>
+        <div class="ix-find"><input type="search" id="ix-q" class="ts-q" enterkeyhint="search" autocomplete="off" placeholder="找問題：例 稅、停損、USDT、FOMC" aria-label="在進階裡找問題"><p id="ix-res" class="small muted" aria-live="polite"></p></div>
         <div class="ix-row" data-grp="act"><b class="ix-q">這週要不要動手？</b><a href="#today">今天</a><a href="#nextmove">這週要動手嗎</a><a href="#fullpath">放回最多要多遠</a><a href="#buyprice">真正轉買的價格</a><a href="#intraday">盤中離翻轉價</a><a href="#xsrc">台幣翻轉價</a><a href="#recent">建議變化</a><a href="#splitexit">一次賣完還是分天</a><a href="#dipstop">跌破買進價要先賣嗎</a><a href="#takeprofit">賺了要先落袋嗎</a><a href="#breakeven">賠著要等回本嗎</a><a href="#quickexit">會不會很快又賣掉</a></div>
         <div class="ix-row" data-grp="flat"><b class="ix-q">現在空手怎麼辦？</b><a href="#spells">空手要等多久</a><a href="#lateentry">轉加碼時已漲很多</a><a href="#cashyield">空手的錢放哪</a><a href="#usdtpark">留 USDT 還是換台幣</a><a href="#startany">今天才開始照做</a><a href="#moveweeks">大跌週照建議</a><a href="#dipbuy">大跌後要不要買</a><a href="#deepdrop">跌一半了算便宜嗎</a><a href="#rebound">反彈了要先買嗎</a><a href="#events">大漲跌原因</a><a href="#precursors">大動前兆現在有沒有</a></div>
         <div class="ix-row" data-grp="record"><b class="ix-q">過去賺多少、虧多少？</b><a href="#outcomes">建議之後一週</a><a href="#weekrisk">運氣差的一週</a><a href="#tradeband">差一點要不要動</a><a href="#trips">每一次進場</a><a href="#underwater">跌下來多久回來</a><a href="#years">每一年 vs 抱著</a><a href="#blend">留一部分抱著</a><a href="#sameavg">時機還是放得少</a><a href="#quitcost">連賠想放棄</a><a href="#rellag">落後抱著想換</a></div>
@@ -1777,7 +1779,7 @@ async function renderAdv(force = false) {
     ADV = 'error';
     el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p>${LIVE ? journalHtml() : ''}${FR.withAsof(OC.outcomesCard(OUTC, LIVE), FR.asofOf('outcomes', OUTC), Date.now())}${FR.withAsof(WR.weekRiskCard(WRISK), FR.asofOf('weekrisk', WRISK), Date.now())}${FR.withAsof(TB.tradeBandCard(TBAND), FR.asofOf('tradeband', TBAND), Date.now())}${FR.withAsof(nextMoveHtml(), NMOVE?.as_of ?? null, Date.now())}${FR.withAsof(spellsHtml(), SPELLS?.as_of ?? null, Date.now())}${FR.withAsof(tripsHtml(), TRIPS?.as_of ?? null, Date.now())}${FR.withAsof(uwHtml(), UWATER?.as_of ?? null, Date.now())}${FR.withAsof(recentCard(), FR.asofOf('flips', FLIPS), Date.now())}${TR.trustCard(TRUST, LIVE, Date.now(), DEV)}${FR.withAsof(modelsCard(), FR.asofOf('walkforward', LIVE), Date.now())}${eventsCard(EV, pcuNote, MWARN)}</section>`;
   }
-  updateOuts(); applyTs();   // v104
+  updateOuts(); applyTs(); applyIx();   // v104, v133
 }
 
 // v104: 「看到新聞說 X，要理嗎？」— filter the 試過但沒通過的訊號 rows by keyword / topic (display only; TS.matchIds is pure)
@@ -1791,6 +1793,25 @@ function applyTs() {
   box.querySelectorAll('.ts-chip').forEach(b => b.setAttribute('aria-pressed', String(!!TST && b.dataset.topic === TST)));
   const r = box.querySelector('#ts-res'); if (r) r.innerHTML = TS.resultLine(TESTED, TSQ, TST);
 }
+// v133: 「找問題」— keep only the 問題索引 links whose card matches the typed words (display only; AG.findCards is pure)
+let IXQ = '';
+function applyIx() {
+  const nav = document.querySelector('#adv nav.ix'); if (!nav) return;
+  const q = nav.querySelector('#ix-q'); if (q && q.value !== IXQ) q.value = IXQ;
+  const links = [...nav.querySelectorAll('.ix-row a[href^="#"]')], extra = {};
+  for (const a of links) { const id = a.getAttribute('href').slice(1), t = document.getElementById(id)?.querySelector('h2,h3,summary'); extra[id] = a.textContent + ' ' + (t?.textContent || ''); }
+  const ids = new Set(AG.findCards(IXQ, extra));
+  links.forEach(a => { a.hidden = !ids.has(a.getAttribute('href').slice(1)); });
+  nav.querySelectorAll('.ix-row').forEach(r => { r.hidden = !r.querySelector('a:not([hidden])'); });
+  const res = nav.querySelector('#ix-res'); if (res) res.textContent = AG.findLine(IXQ, links.filter(a => !a.hidden).length);
+  return links.filter(a => !a.hidden);
+}
+$('#content').addEventListener('input', e => { if (e.target.id === 'ix-q') { IXQ = e.target.value; applyIx(); } });
+$('#content').addEventListener('keydown', e => {
+  if (e.target.id !== 'ix-q' || e.key !== 'Enter') return;
+  e.preventDefault(); const hit = (applyIx() || [])[0]; e.target.blur(); if (!IXQ.trim() || !hit) return;
+  const t = document.getElementById(hit.getAttribute('href').slice(1)); if (t) { openGroupsAround(t); t.scrollIntoView({ block: 'start' }); }
+});
 $('#content').addEventListener('input', e => { if (e.target.id === 'ts-q') { TSQ = e.target.value; applyTs(); } });
 $('#content').addEventListener('keydown', e => { if (e.target.id === 'ts-q' && e.key === 'Enter') e.target.blur(); });
 const onInput = e => {

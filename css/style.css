@@ -172,6 +172,7 @@ details.fc-more>summary{font-size:0.8667rem;font-weight:500}
 .jump.ix{display:block;overflow:visible;padding:2px 0 6px}
 .ix-head{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ix-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ix-find{margin:0 0 10px}.ix-find .ts-q{font-size:1rem}#ix-res{margin:6px 2px 0}#ix-res:empty{display:none}.ix-row[hidden],.ix-row a[hidden]{display:none!important}
 .ix-q{flex-basis:100%;font-size:0.8667rem;font-weight:600;color:var(--mut)}
 .link-btn{background:none;border:0;color:var(--blue);font-size:0.8667rem;padding:4px 0;cursor:pointer;flex:none}
 details.adv-grp{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0 10px;background:rgba(255,255,255,.015)}
