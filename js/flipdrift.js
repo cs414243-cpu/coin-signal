@@ -40,11 +40,17 @@ export function drift(s, closes) {
   return { ma: L, now, wk: w.v, wkMa: w.ma, switched: w.ma !== L, switchK, close: c, move: (w.v - now) / c, distWk: w.v / c - 1,
     from: closeMDk(s.date, 0), to: closeMDk(s.date, K), switchMD: switchK ? closeMDk(s.date, switchK) : null };
 }
-/** Short clause appended to the home 「什麼時候會變」 line, only when the projected move is material. */
+/** Short clause appended to the home 「什麼時候會變」 line, only when the projected move is material (|move| ≥ 2% of price).
+ * v134: the % is now the change of the FLIP PRICE itself (wk / now − 1) — the same number 「看 X 的細節」 shows — plus where
+ * that price sits vs the last close (distWk). Before v134 it printed move = (wk − now) / close (% of price), so BTC 12/9 read
+ * 「往下移 10.2%」 here but 「−7.2%」 one paragraph below for the same 67,530 → 62,683 move. */
+export const relNow = d => d && d.now ? d.wk / d.now - 1 : NaN;
 export function homeClause(d) {
   if (!d || Math.abs(d.move) < HOME_MIN) return '';
+  const r = relNow(d); if (!Number.isFinite(r)) return '';
   const sw = d.switched && LNAME[d.wkMa] ? `，改由${LNAME[d.wkMa]}的平均價決定` : '';
-  return `這個價格每天會重算：收盤都不動的話，一週後約 ${usd0(d.wk)} 美元（${d.move < 0 ? '往下' : '往上'}移 ${p1(Math.abs(d.move))}${sw}）。`;
+  const dist = Number.isFinite(d.distWk) ? `，離上次收盤 ${sgn(d.distWk)}` : '';
+  return `這個價格每天會重算：收盤都不動的話，一週後約 ${usd0(d.wk)} 美元（比今天的翻轉價${r < 0 ? '低' : '高'} ${p1(Math.abs(r))}${dist}${sw}）。`;
 }
 /** One plain line inside 「看 X 的細節」. D = data/flipdrift.json (or null). */
 export function detailLine(c, d, D) {
@@ -53,7 +59,7 @@ export function detailLine(c, d, D) {
   const hist = F?.n ? `2023 年起兩個幣 ${F.n} 次趨勢翻轉，有 ${pc0(F.not_reached)} 是翻轉價移過來、收盤其實沒到一週前看到的價格；` : '';
   const sw = d.switched && LNAME[d.ma] && LNAME[d.wkMa]
     ? `今天最近的是${LNAME[d.ma]}的平均價，但${LNAME[d.wkMa]}的平均價移得比較快，大約從 ${d.switchMD} 收盤起換成它比較近（只要收盤過其中一條，建議就會變）。` : '';
-  return `翻轉價每天早上重算，不是固定的：${c} 收盤如果每天都停在 ${usd0(d.close)} 美元，翻轉價會從 ${usd0(d.now)}（${d.from} 收盤用）慢慢變成約 ${usd0(d.wk)}（${d.to} 收盤用，${sgn(d.now ? d.wk / d.now - 1 : NaN)}）。${sw}${hist}設價格提醒的話，每天早上看一下新的翻轉價。`;
+  return `翻轉價每天早上重算，不是固定的：${c} 收盤如果每天都停在 ${usd0(d.close)} 美元，翻轉價會從 ${usd0(d.now)}（${d.from} 收盤用）慢慢變成約 ${usd0(d.wk)}（${d.to} 收盤用，${sgn(relNow(d))}）。${sw}${hist}設價格提醒的話，每天早上看一下新的翻轉價。`;
 }
 /** v112: 「會換一條線」 paragraph (D.pooled.switch, OOS). '' when the data file has no switch block. */
 export function swPara(D) {
