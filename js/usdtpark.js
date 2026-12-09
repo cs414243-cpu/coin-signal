@@ -22,12 +22,17 @@ export function isFlat(UP, c, LIVE) {
   const C = UP?.coins?.[c]?.current; return C ? !!C.flat : null;
 }
 
+/** v135: this coin's own share (2019+, file's per-coin groups.all.any) so the pooled count is not read as the coin's own. */
+export function ownPark(UP, c) {
+  const G = UP?.coins?.[c]?.groups?.all?.any;
+  return G && Number.isInteger(G.n) && G.n > 0 && Number.isFinite(G.b_better) ? `只看 ${c} 自己 ${G.n} 次是 ${pc0(G.b_better)}；` : '';
+}
 /** One plain line inside 「看 X 的細節」. '' unless the coin is 空手 and the file is there. */
 export function detailLine(c, UP, LIVE) {
   const A = UP?.pooled?.all?.any, S = UP?.pooled?.all?.short;
   if (!A?.n || !S?.n || !UP.round_trip || isFlat(UP, c, LIVE) !== true) return '';
   return `空手的錢（USDT）要不要換回台幣：換回去、之後再換回 USDT 要付約 ${pa2(UP.round_trip.rt)}，活儲利息要放約 ${Math.round(UP.break_even_days)} 天才賺得回來。`
-    + `2019 年起 ${A.n} 次空手，換回台幣比較划算的只有 ${pc0(A.b_better)}（7 天內結束的 ${S.n} 次只有 ${pc0(S.b_better)}）；留 USDT 的台幣價值這段期間在 ${pc1(A.a_min)}～${pc1(A.a_max)} 之間變動。主要差別是交易所風險，見進階。`;
+    + `2019 年起兩個幣合計 ${A.n} 次空手，換回台幣比較划算的只有 ${pc0(A.b_better)}（${ownPark(UP, c)}7 天內結束的 ${S.n} 次只有 ${pc0(S.b_better)}）；留 USDT 的台幣價值這段期間在 ${pc1(A.a_min)}～${pc1(A.a_max)} 之間變動。主要差別是交易所風險，見進階。`;
 }
 
 const LAB = { short: '7 天內結束', mid: '8～30 天', long: '超過 30 天', any: '全部' };

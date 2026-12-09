@@ -38,7 +38,7 @@ export function homeClause(E) {
   if (!E || !['larger', 'smaller'].includes(E.verdict)) return '';
   const a = Math.round(E.shown * 100), b = Math.round(E.est * 100);
   if (a === b) return '';
-  return `「放約 ${a}%」是明天一口氣漲到的情況；過去差這麼多、真的轉成要放那天，一般放約 ${b}%。`;
+  return `「放約 ${a}%」是明天一口氣漲到的情況；過去兩個幣差這麼多、真的轉成要放那天，一般放約 ${b}%。`;
 }
 /** Paragraph inside the v101 advanced card 「翻轉價還差很多」. nowE = { BTC: estimate|null, ETH: … } */
 export function advPara(D, nowE = {}) {

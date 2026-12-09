@@ -96,7 +96,7 @@ export function heroLine(N, c, s) {
   if (!s || !s.near || !Number.isFinite(s.near.price) || !Number.isFinite(s.near.dist)) return '';
   const up = !s.near.above, d = p1(Math.abs(s.near.dist));   // below the line now → needs a close above it (and vice versa)
   const r = s.bucket ? rateFor(N, c, s.bucket) : null;
-  const pr = r && Number.isFinite(r.p7) ? pc0(r.p7) : '', rate = pr ? `；過去差這麼多時，7 天內變的${pr.startsWith('不到') ? '' : '約 '}${pr}` : '';
+  const pr = r && Number.isFinite(r.p7) ? pc0(r.p7) : '', rate = pr ? `；過去${r.who === 'pooled' ? '兩個幣' : ''}差這麼多時，7 天內變的${pr.startsWith('不到') ? '' : '約 '}${pr}` : '';
   return `收盤${up ? '站上' : '跌破'} ${usd0(s.near.price)} 美元（比上次收盤${up ? '要再漲' : '再跌'} ${d}）就轉為${actionAfter(s)}${rate}。`;
 }
 /** lines = { BTC: heroLine(…), ETH: … } → small block (empty string when no line). */

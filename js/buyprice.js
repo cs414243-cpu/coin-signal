@@ -46,7 +46,15 @@ const P = (D, b, p) => D.pooled[b][p];
 export function detailLine(coin, D, now) {
   if (!valid(D) || !now?.flat || !(now.g >= 0.10)) return '';
   const b = bucketOf(now.g), i = P(D, b, 'is_'), o = P(D, b, 'oos');
-  return `首頁寫還要 ${pc1(now.g)}，但翻轉價每天會跟著平均價往下移：過去空手時差 ${BUCKET_ZH[b]}（2018–23 年 ${i.n} 次／2024 年起 ${o.n} 次），真正轉成要放那天的價格，一般比當天看到的翻轉價低 ${ab1(i.vs_flip_med)}／${ab1(o.vs_flip_med)}、比當天收盤 ${pc1(i.rise_med)}／${pc1(o.rise_med)}，一般要等 ${dd(i.wait_med)}／${dd(o.wait_med)} 天。`;
+  return `首頁寫還要 ${pc1(now.g)}，但翻轉價每天會跟著平均價往下移：過去空手時差 ${BUCKET_ZH[b]}（BTC、ETH 合計，2018–23 年 ${i.n} 次／2024 年起 ${o.n} 次），真正轉成要放那天的價格，一般比當天看到的翻轉價低 ${ab1(i.vs_flip_med)}／${ab1(o.vs_flip_med)}、比當天收盤 ${pc1(i.rise_med)}／${pc1(o.rise_med)}，一般要等 ${dd(i.wait_med)}／${dd(o.wait_med)} 天。${ownLine(coin, D, b)}`;
+}
+/** v135: the same bucket for this coin alone (2018+, file's per-coin stats; same events as the pooled numbers). '' when fewer
+ * than n_min events. The pooled sentence above used to read as if it were this coin's own record (Flyvbjerg 2006: state the
+ * reference class). */
+export function ownLine(coin, D, b) {
+  const s = D?.coins?.[coin]?.stats?.[b]?.all;
+  if (!s || !Number.isInteger(s.n) || s.n < D.n_min || ![s.vs_flip_med, s.rise_med, s.wait_med].every(Number.isFinite)) return '';
+  return `只看 ${coin} 自己（2018 年起 ${s.n} 次）：比翻轉價低 ${ab1(s.vs_flip_med)}、比當天收盤 ${pc1(s.rise_med)}、等 ${dd(s.wait_med)} 天。`;
 }
 
 export function answerLine(D, b, withHead = true) {
