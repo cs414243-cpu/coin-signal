@@ -8,6 +8,8 @@ import { ruleAfter, pastLine } from './flips.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ntd = x => Number.isFinite(x) ? `NT$${Math.round(x).toLocaleString('en-US')}` : '—';
 const usd = x => Number.isFinite(x) ? `${x.toLocaleString('en-US', { maximumFractionDigits: x > 1000 ? 0 : 2 })} 美元` : '—';
+// v137: 「約 不到 1%」 → 「不到 1%」
+const approx = x => { const t = pc0(x); return t.startsWith('不到') ? t : `約 ${t}`; };
 const pc0 = x => x === null || x === undefined || !Number.isFinite(x) ? '—' : x > 0 && x < 0.005 ? '不到 1%' : `${Math.round(x * 100)}%`;
 const p1 = x => Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : '—';
 export const closeMD = s => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
@@ -75,8 +77,8 @@ export function homeSentence(N, st, plan = {}) {
     const r = rateFor(N, c, s.bucket); if (!r || r.p7 === null) continue;
     const first = !parts.length, hl = s.near.above ? '低於' : '高於';   // v40: side that flips the line (not the sign of dist)
     parts.push(first
-      ? `${c} 收盤${hl} ${usd0(s.near.price)} 美元（比上次收盤${sgn(s.near.dist)}）就會轉為${actionAfter(s)}，過去類似距離 7 天內發生約 ${pc0(r.p7)}${plan[c] ? `（${plan[c]}）` : ''}`
-      : `${c} ${hl} ${usd0(s.near.price)} 美元（${sgn(s.near.dist)}）轉為${actionAfter(s)}，約 ${pc0(r.p7)}${plan[c] ? `（${plan[c]}）` : ''}`);
+      ? `${c} 收盤${hl} ${usd0(s.near.price)} 美元（比上次收盤${sgn(s.near.dist)}）就會轉為${actionAfter(s)}，過去類似距離 7 天內發生${approx(r.p7)}${plan[c] ? `（${plan[c]}）` : ''}`
+      : `${c} ${hl} ${usd0(s.near.price)} 美元（${sgn(s.near.dist)}）轉為${actionAfter(s)}，${approx(r.p7)}${plan[c] ? `（${plan[c]}）` : ''}`);
   }
   if (!parts.length) return '';
   return `這週會不會要動手：${parts.join('；')}。這是過去紀錄、不是預測，細節在進階「這週可能要動手嗎」。`;

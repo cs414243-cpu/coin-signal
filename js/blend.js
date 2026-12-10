@@ -4,7 +4,7 @@
 // Amenc, Malaise & Martellini 2004 JPM 31(1); trend following as a diversifier: Hurst, Ooi & Pedersen 2017 JPM 44(1)).
 // backtest/core_blend.py → data/blend.json: a fixed grid (hold 0/25/50/75/100%) chosen before the first run, money split
 // once and never moved. Not a signal; the recommendation is unchanged and applies to the 照建議 part only.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeMDText } from './fresh.js';   // v137 closeMDText
 const pc0s = x => Number.isFinite(x) ? `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(Math.round(x * 100))}%` : '—';
 const pc1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
 const dd1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
@@ -55,7 +55,7 @@ export function blendCard(D) {
     <p class="small">上一張卡看到：遇到大漲年，照建議幾乎一定落後一直抱著。如果你怕錯過大漲，另一種做法是<strong>一開始就把要放加密幣的錢分兩份</strong>：一份買了就一直抱著、其餘照建議做。這裡把「抱著 0%、25%、50%、75%、100%」五種分法都算出來（五種在第一次計算前就固定，沒有事後挑），兩幣各一半、含手續費。</p>
     <p><strong>結論</strong>：抱著的比例越高，大漲年賺越多，但最慘的時候跌越深。兩幣各半、${st.slice(0, 4)} 年起：全部照建議 ${pc0s(m0.total)}、最慘 ${dd1(m0.maxdd)}；一半抱著 ${pc0s(m5.total)}、最慘 <strong>${dd1(m5.maxdd)}</strong>；全部抱著 ${pc0s(m1.total)}、最慘 ${dd1(m1.maxdd)}。${trTxt}。</p>
     <p class="small"><strong>規則選定之後（2024 年起）</strong>：全部照建議 ${pc0s(a0.total)}、最慘 ${dd1(a0.maxdd)}；一半抱著 ${pc0s(a5.total)}、最慘 ${dd1(a5.maxdd)}；全部抱著 ${pc0s(a1.total)}、最慘 ${dd1(a1.maxdd)}。</p>
-    ${y && y0 && y1 ? `<p class="small"><strong>今年到 ${md(D.mix.full.last)}</strong>（2018 年就這樣分好的話）：全部照建議 ${pc1(y0.ret)}、一半抱著 ${pc1(y.ret)}、全部抱著 ${pc1(y1.ret)}。${flat ? '回測最後一天建議是空手，所以只有「抱著」那一份還在幣裡：' : ''}一半抱著的話，現在約 <strong>${sh(m5.coin_share_now)}</strong> 的錢在幣裡（抱著的那份漲跌後比例會變）。</p>` : ''}
+    ${y && y0 && y1 ? `<p class="small"><strong>今年到 ${closeMDText(D.mix.full.last)}</strong>（2018 年就這樣分好的話）：全部照建議 ${pc1(y0.ret)}、一半抱著 ${pc1(y.ret)}、全部抱著 ${pc1(y1.ret)}。${flat ? '回測最後一天建議是空手，所以只有「抱著」那一份還在幣裡：' : ''}一半抱著的話，現在約 <strong>${sh(m5.coin_share_now)}</strong> 的錢在幣裡（抱著的那份漲跌後比例會變）。</p>` : ''}
     <p class="small"><strong>對你來說</strong>：要抱多少，取決於你能忍多深的跌、多怕錯過大漲，沒有哪個比例一定「對」。如果選了一個比例，就<strong>一開始分好、之後固定</strong>，App 的建議只用在「照建議」那一份；不要看最近哪一種贏就改比例——那就是事後挑，等於在追漲殺跌。</p>
     ${table(`兩幣各一半，${st.slice(0, 4)} 年起`, M)}
     ${table('兩幣各一半，2024 年起（選定之後）', A, `<p class="muted small">大漲年 ${yrs(A, 'bull')}、下跌年 ${yrs(A, 'down')}，年數很少。</p>`)}

@@ -4,6 +4,7 @@
 // IS-only stage (1a5c0c4) before any 2024+ number. A one-off snapshot (not in the Monday refresh): the card says so.
 // Turning points / rebounds after long declines: Daniel & Moskowitz 2016 JFE 122(2):221–247 (doi 10.1016/j.jfineco.2015.12.002);
 // Goulding, Harvey & Mazzoleni 2023 JFE 149(3):378–406 (doi 10.1016/j.jfineco.2023.05.007). Research only, not investment advice.
+import { closeYMD } from './fresh.js';   // v137: 「資料到 2026/12/7 早上 8 點收盤」
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const p1 = x => !Number.isFinite(x) ? '—' : Math.abs(x) < 0.0005 ? '0.0%' : `${x > 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)}%`;
 const pc0 = x => !Number.isFinite(x) ? '—' : `${Math.round(x * 100)}%`;
@@ -80,6 +81,6 @@ export function section(D, cur = {}) {
     <p class="small">${g30}（2023 年以前是選規則時看過的時期，2024 年起才算之後的考驗。）</p>
     <p class="small" id="lf-now">${nowLine(D, cur)}</p>
     <p class="small"><strong>對你來說</strong>：空很久之後第一次叫你買，過去常常很快又叫你賣，但每次賠得都很少；自己跳過也省不了多少，下一次常常隔天就又出現。照規則跟就好；如果怕被來回洗，把「打算投入的錢」調少，比自己跳過簡單。樣本只有 ${F.n} 次，這是過去紀錄、不是預測。</p>
-    <p class="small muted">算法：<code>backtest/long_flat.py</code> → <code>data/longflat.json</code>（資料到 ${ymd(D.as_of)}；${esc(D.source)}）。每一趟和成本與「每一次進場的結果」卡相同（${esc(D.costs.note)}）；「之前空手幾天」＝上一趟出場到這次轉加碼的天數，每個幣第一趟不算。定義和判斷標準在第一次執行前先寫好、單獨存檔（4649bd9），2023 年以前的結果先算（1a5c0c4）、才看 2024 年起。<strong>這張是 ${md(tpeDate(D.generated_at))}（台北）算的一次快照，不會每週自動重算</strong>；上面「現在空手幾天」是手機用最新日K算的。不是投資建議。</p>
+    <p class="small muted">算法：<code>backtest/long_flat.py</code> → <code>data/longflat.json</code>（資料到 ${closeYMD(D.as_of)}；${esc(D.source)}）。每一趟和成本與「每一次進場的結果」卡相同（${esc(D.costs.note)}）；「之前空手幾天」＝上一趟出場到這次轉加碼的天數，每個幣第一趟不算。定義和判斷標準在第一次執行前先寫好、單獨存檔（4649bd9），2023 年以前的結果先算（1a5c0c4）、才看 2024 年起。<strong>這張是 ${md(tpeDate(D.generated_at))}（台北）算的一次快照，不會每週自動重算</strong>；上面「現在空手幾天」是手機用最新日K算的。不是投資建議。</p>
   </details>`;
 }

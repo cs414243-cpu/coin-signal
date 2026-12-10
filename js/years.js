@@ -3,7 +3,7 @@
 // Thaler 1995 QJE 110(1), myopic loss aversion). Trend following lags in strong bull years and helps in bear years (Hurst,
 // Ooi & Pedersen 2017 JPM 44(1)). This card shows each calendar year of the SAME frozen rule (trend_vt@1) next to buying
 // and holding — backtest/year_by_year.py → data/years.json (definitions fixed before the first run). Not a signal.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeMDText } from './fresh.js';   // v137 closeMDText
 const pc1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
 const pc0 = x => Number.isFinite(x) ? `${Math.round(x * 100)}%` : '—';
 const dd1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
@@ -22,7 +22,7 @@ export function detailLine(c, Y) {
   const S = Y?.coins?.[c]?.summary?.full; if (!S?.n) return '';
   const t = ytd(Y, c);
   return `每一年來看：${span(S)} ${S.n} 個完整年，照建議賺得比一直抱著多的只有 ${S.beat} 年，但一年中間最慘的跌幅比較淺的有 ${S.shallower} 年`
-    + (t ? `；今年到 ${md(t.last)}：照建議 ${pc1(t.follow.ret)}、一直抱著 ${pc1(t.hold.ret)}` : '') + '。';
+    + (t ? `；今年到 ${closeMDText(t.last)}：照建議 ${pc1(t.follow.ret)}、一直抱著 ${pc1(t.hold.ret)}` : '') + '。';
 }
 
 function rows(list, withExp) {
@@ -49,7 +49,7 @@ export function yearsCard(Y) {
   return `<section class="card" id="${id}"><h2>${h2}</h2>
     <p class="small">其他卡片大多是「好幾年加起來」的成績，但實際上大家是一年一年在看。這裡把同一套建議每個日曆年分開算（含手續費），旁邊是一直抱著。</p>
     <p><strong>結論</strong>：照建議<strong>不是每年都賺比較多</strong>——${span(B.full)} ${B.full.n} 個完整年，賺得比一直抱著多的 BTC 只有 <strong>${B.full.beat} 年</strong>、ETH ${E.full.beat} 年、兩幣各一半 ${M.full.beat} 年；但<strong>每一年中間最慘的跌幅都比較淺</strong>（BTC ${B.full.shallower}／${B.full.n} 年、ETH ${E.full.shallower}／${E.full.n} 年）。</p>
-    ${tB && tE ? `<p><strong>今年到 ${md(tB.last)}</strong>：照建議 BTC ${pc1(tB.follow.ret)}、ETH ${pc1(tE.follow.ret)}${tM ? `（各一半 ${pc1(tM.follow.ret)}）` : ''}；一直抱著 ${pc1(tB.hold.ret)}／${pc1(tE.hold.ret)}${tM ? `（${pc1(tM.hold.ret)}）` : ''}。今年中間最慘跌幅：照建議 ${dd1(tB.follow.dd)}／${dd1(tE.follow.dd)}，一直抱著 ${dd1(tB.hold.dd)}／${dd1(tE.hold.dd)}。</p>` : ''}
+    ${tB && tE ? `<p><strong>今年到 ${closeMDText(tB.last)}</strong>：照建議 BTC ${pc1(tB.follow.ret)}、ETH ${pc1(tE.follow.ret)}${tM ? `（各一半 ${pc1(tM.follow.ret)}）` : ''}；一直抱著 ${pc1(tB.hold.ret)}／${pc1(tE.hold.ret)}${tM ? `（${pc1(tM.hold.ret)}）` : ''}。今年中間最慘跌幅：照建議 ${dd1(tB.follow.dd)}／${dd1(tE.follow.dd)}，一直抱著 ${dd1(tB.hold.dd)}／${dd1(tE.hold.dd)}。</p>` : ''}
     <p class="small"><strong>哪種年會輸、哪種年會贏</strong>（兩幣各一半）：一直抱著漲 50% 以上的大漲年（${bull.n ? bull.years.join('、') : '—'}）照建議 <strong>${bull.beat}／${bull.n} 年贏</strong>，每年少賺中間值 ${pp(bull.diff_median)}；一直抱著下跌的年（${down.n ? down.years.join('、') : '—'}）照建議 ${down.beat}／${down.n} 年贏，每年多出中間值 ${pp(down.diff_median)}。</p>
     <p class="small"><strong>對你來說</strong>：遇到大漲年，照建議幾乎一定落後一直抱著很多——這是這套方法本來的樣子（用少賺換少虧），不是壞掉。它的好處要在下跌年和「最慘跌幅」才看得到，所以要看好幾年，不要因為某一年輸給抱著就換方法；反過來，今年贏也只是因為今年在跌。</p>
     ${table('兩幣各一半（每年年初各放一半）', Y.mix.years, false)}${table('BTC', Y.coins.BTC.years, true)}${table('ETH', Y.coins.ETH.years, true)}

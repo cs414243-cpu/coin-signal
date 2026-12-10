@@ -23,17 +23,32 @@ export function asofOf(kind, d) {
 export function lagDays(asof, now) { return asof ? Math.round(dnum(expectedAsof(now)) - dnum(asof)) : null; }
 export const isStale = (asof, now) => !asof || lagDays(asof, now) > STALE_DAYS;
 export const ymdSlash = s => s ? s.replace(/-/g, '/') : '—';
+// v137: one date language. Binance daily candle 2026-12-06 (UTC) closes 2026/12/7 08:00 Taipei — the home page already
+// says 「12/10 早上 8 點收盤」 for candle 12-09, so every 「資料到」 line now names the same close moment instead of the raw candle
+// date (before v137 the same data end read 2026/12/06, 2026/12/6, 12/6 and 2026/12/7 收盤 in different cards).
+// opts.plain = the date is NOT a Binance candle (US/Taiwan trading day, e.g. the 定期定額 card's MAX premium end): raw date kept.
+export function closeYMD(s) {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return '—';
+  const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1);
+  return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()} 早上 8 點收盤`;
+}
+export function closeMDText(s) {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return '—';
+  const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1);
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()} 早上 8 點收盤`;
+}
+const dateText = (asof, opts) => opts?.plain ? ymdSlash(asof) : (asof ? closeYMD(asof) : '—');
 
 /** Small plain line(s) for a backtest card. */
-export function asofLine(asof, now) {
+export function asofLine(asof, now, opts) {
   const stale = isStale(asof, now);
-  return `<p class="small muted bt-asof" data-asof="${asof || ''}" data-stale="${stale ? 1 : 0}">回測資料到 ${ymdSlash(asof)}</p>` +
+  return `<p class="small muted bt-asof" data-asof="${asof || ''}" data-stale="${stale ? 1 : 0}">回測資料到 ${dateText(asof, opts)}</p>` +
     (stale ? `<p class="small bt-stale">回測數字超過 ${STALE_DAYS} 天沒更新，先當參考就好。</p>` : '');
 }
 /** Insert the line right after the card's first </h2>, else right after its opening tag. '' stays ''. */
-export function withAsof(html, asof, now) {
+export function withAsof(html, asof, now, opts) {
   if (!html) return html;
-  const line = asofLine(asof, now);
+  const line = asofLine(asof, now, opts);
   const i = html.indexOf('</h2>');
   if (i >= 0) return html.slice(0, i + 5) + line + html.slice(i + 5);
   const j = html.indexOf('>');
@@ -44,8 +59,8 @@ export function withAsof(html, asof, now) {
 // Monday by backtest/refresh_all.py (forecast/weekly.sh). Their in-text 「資料到」 uses the same date format and the same
 // > 10-day note as the card-top line, so a card whose Monday refresh failed says so in plain words.
 export const WEEKLY_NOTE = '每週一自動重算';
-export function asofInline(asof, now = Date.now()) {
+export function asofInline(asof, now = Date.now(), opts) {
   const stale = isStale(asof, now);
-  return `<span class="bt-asof-inline" data-asof="${asof || ''}" data-stale="${stale ? 1 : 0}">資料到 ${ymdSlash(asof)}</span>` +
+  return `<span class="bt-asof-inline" data-asof="${asof || ''}" data-stale="${stale ? 1 : 0}">資料到 ${dateText(asof, opts)}</span>` +
     (stale ? `<span class="bt-stale">（超過 ${STALE_DAYS} 天沒更新，先當參考就好）</span>` : '');
 }

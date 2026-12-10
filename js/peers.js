@@ -8,7 +8,7 @@
 // data/peervote.json (backtest/peer_vote.py, pre-registered 2a3154b, re-run every Monday by refresh_all): what the next
 // week looked like on such days (2024+ and 2022-23) and what "先跟著放一點" did (rule f2 for k >= 2, f3 for k = 3).
 // Falls back to the old vote_floor line (peers.json) when peervote.json is missing / malformed.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeYMD } from './fresh.js';   // v137 closeYMD
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const p0 = x => `${Math.round(x * 100)}%`;
 const p1 = x => `${(x * 100).toFixed(1)}%`;
@@ -111,6 +111,6 @@ export function block(rows, live, P, V = null) {
     ${lines ? `<ul class="small">${lines}</ul>` : ''}
     ${vb}${tl ? `<p class="small">${tl}</p>` : ''}
     ${vb ? '<p class="small">挑戰者要實際記錄滿 8 週、而且明顯比冠軍好，才會換上來；在那之前首頁只用冠軍。</p>' : ''}
-    <p class="small muted">各方法 ${esc(d)} 早上 8 點收盤後的建議，取自公開帳本 <code>ledger/forecasts.jsonl</code>。${validVote(V) ? `「過去同樣情況」用 4 個方法凍結的程式逐日重做（每天只用當天以前的資料、已扣成本、事先定好怎麼判定；<code>backtest/peer_vote.py</code> → <code>data/peervote.json</code>，${asofInline(V.as_of)}，${WEEKLY_NOTE}）。「3 個都想放」最早的比較來自提案` : '比較來自提案'} P-model-disagreement（${esc(String(P?.tested_at || '—').replace(' Taipei', ' 台北'))} 測試、資料到 ${esc(P?.as_of || '—')}；每天只用當天以前的資料、已扣成本；<code>data/peers.json</code>）。「意見不一致」本身也測過，不能拿來事先判斷漲跌。研究用途，不是投資建議。</p>
+    <p class="small muted">各方法 ${esc(d)} 早上 8 點收盤後的建議，取自公開帳本 <code>ledger/forecasts.jsonl</code>。${validVote(V) ? `「過去同樣情況」用 4 個方法凍結的程式逐日重做（每天只用當天以前的資料、已扣成本、事先定好怎麼判定；<code>backtest/peer_vote.py</code> → <code>data/peervote.json</code>，${asofInline(V.as_of)}，${WEEKLY_NOTE}）。「3 個都想放」最早的比較來自提案` : '比較來自提案'} P-model-disagreement（${esc(String(P?.tested_at || '—').replace(' Taipei', ' 台北'))} 測試、資料到 ${esc(closeYMD(P?.as_of))}；每天只用當天以前的資料、已扣成本；<code>data/peers.json</code>）。「意見不一致」本身也測過，不能拿來事先判斷漲跌。研究用途，不是投資建議。</p>
   </div>`;
 }

@@ -227,7 +227,7 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v136';   // v136: 「明天收盤如果是…」表最右欄改成「幾 % 的日子」＋小字「一天漲 2% 以上」（原本「+2%」列寫「漲 16%」像價格漲 16%）；22% 那句補「今天是不是這種日子」；建議、規則不變
+const VERSION = 'v137';   // v137: 每張卡「資料到」改成跟首頁同一種說法「2026/12/7 早上 8 點收盤」（原本同一天寫成 2026/12/06、12/6、12/7 收盤）；「約 不到 1%」→「不到 1%」；建議、規則、數字不變
 // was: const VERSION = 'v135';   // v135: 每個幣「看細節」裡用兩個幣合起來算的三句（真正轉買的價格、真的會放多少、USDT 換回台幣）標明「BTC、ETH 合計」並附這個幣自己的數字；建議、規則不變
 // was: const VERSION = 'v134';   // v134: 「一週後約」那句的 % 改成翻轉價本身移多少（跟「看細節」同一個數字）＋到時離上次收盤多少；首頁、建議不變
 // was: const VERSION = 'v133';   // v133: 進階最上面多一個「找問題」框（打 稅、停損、USDT、FOMC… 只留相關的卡，按 Enter 直接跳過去）；首頁、建議不變
@@ -1737,7 +1737,7 @@ async function renderAdv(force = false) {
       <div id="rl-wrap">${FR.withAsof(rlHtml(), RLAG?.as_of ?? null, NOW)}</div>`, GO.has('record'))}
       ${AG.wrap('money', `
       ${LIVE ? journalHtml() : ''}
-      ${FR.withAsof(riskCard(), FR.asofOf('weekly', DEC), NOW)}
+      ${FR.withAsof(riskCard(), FR.asofOf('weekly', DEC), NOW, { plain: true })}
       <div id="xl-wrap">${FR.withAsof(xlHtml(), XLAG?.as_of ?? null, NOW)}</div>
       <div id="ew-wrap">${FR.withAsof(ewHtml(), EWAIT?.as_of ?? null, NOW)}</div>
       ${rnHtml()}
@@ -1747,7 +1747,7 @@ async function renderAdv(force = false) {
       <div id="cs-wrap">${FR.withAsof(csplitHtml(), CSPLIT?.as_of ?? null, NOW)}</div>
       ${FR.withAsof(idlePoolHtml(), IPOOL?.as_of ?? null, NOW)}
       ${FR.withAsof(sizeUpHtml(), SIZEUP?.as_of ?? null, NOW)}
-      ${FR.withAsof(planCard(), FR.asofOf('dca', DCA), NOW)}
+      ${FR.withAsof(planCard(), FR.asofOf('dca', DCA), NOW, { plain: true })}
       ${costCard(coin)}
       ${FR.withAsof(csHtml(), CSENS?.as_of ?? null, NOW)}
       ${FR.withAsof(txHtml(), TAXD?.as_of ?? null, NOW)}

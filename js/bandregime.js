@@ -1,6 +1,7 @@
 // v68: 「剛大漲／大跌一週之後，一週價格範圍還準嗎」— reads data/bandnoise.json `regime` (backtest/band_noise.py, pre-registered
 // 2026-11-17, frozen champion walk-forward, closed bars only). The condition (this close vs the close 7 days earlier) is known
 // on the forecast day, so it never uses the future. Descriptive only: it does not change the range or the recommendation.
+import { asofInline } from './fresh.js';   // v137: same close-moment wording as every other card
 const DAY = 86400000;
 const pc0 = x => `${Math.round(x * 100)}%`;
 const pcS = x => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%`;
@@ -43,5 +44,5 @@ export function line(BN, coin, r) {
     + (G.oos ? `（2024 年起 ${pc0(G.oos.in_band)}）` : '')
     + `，平常 ${pc0(K.all.in_band)}，${verdict}；${side}。`
     + yearNote(G, K, g === 'big_down')
-    + `這些日子來自 ${G.all.episodes} 段時間、不是 ${G.all.n} 次獨立的結果；資料到 ${md(BN.as_of)}，每週一自動重算。這是過去紀錄，不是預測。`;
+    + `這些日子來自 ${G.all.episodes} 段時間、不是 ${G.all.n} 次獨立的結果；${asofInline(BN.as_of)}，每週一自動重算。這是過去紀錄，不是預測。`;
 }

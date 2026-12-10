@@ -8,6 +8,7 @@
 // 金管會 2024-09-30 新聞稿（複委託外國虛擬資產 ETF 限專業投資人）、中央社 2026-04-23（仍在評估）、財政部稅務入口網
 // 「最低稅負制」(海外所得 100 萬、750 萬)、南區國稅局（海外財產交易損失只扣當年度）、IRS Form 706-NA ($60,000).
 // Not a signal, not tax advice, no broker is rated; the recommendation is unchanged. Research only, not investment advice.
+import { closeYMD } from './fresh.js';   // v137: 「資料到 2026/12/7 早上 8 點收盤」
 const pc1 = x => !Number.isFinite(x) ? '—' : `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%`;
 const ntd = x => Number.isFinite(x) ? `NT$${Math.round(x).toLocaleString('en-US')}` : '—';
 export const ROUTES = ['max', 'etf_mid', 'etf_low', 'timing_only', 'cost_only'];
@@ -87,6 +88,6 @@ export function etfRouteCard(D, LIVE) {
     ${ck ? `<p class="small muted">${ck}</p>` : ''}
     <h3 class="sub">能不能買、稅和其他不一樣的地方</h3>
     ${rules()}
-    <p class="small muted">算法：<code>backtest/etf_route.py</code>，冠軍 trend_vt@1 自己每天的建議（凍結程式碼、每天只用當天以前的資料）。ETF 做法只在美股交易日、紐約 9:30 開盤後約 30 分鐘買賣，用那時已經公布的最新建議（不偷看），價格用 Binance 每小時幣價代替 ETF 價格；成本每次：券商 0.25%（或 0.10%）＋換匯 0.05%＋價差 0.02%，另扣 ETF 管理費每年 0.25%。MAX 做法＝虛擬投資（每次 0.15%，買進另加台幣溢價 0.27%）。判定規則事先固定：兩段時間（2022–23、2024 起）都比 MAX 的穩定度低 0.05 以上或最慘跌幅多 2 個百分點以上，才算「明顯比較差」。2024 起重抽 2000 次，用 ETF（0.25%）比較差的比例 ${pc1(D.results.etf_mid.oos_p_worse).replace('.0', '')}。${D.as_of ? `資料到 ${D.as_of.replace(/-/g, '/')}，每週一自動重算。` : ''}法規和稅：金管會 2024-09-30 新聞稿、中央社 2026-04-23、財政部稅務入口網「最低稅負制」、南區國稅局、美國 IRS Form 706-NA 說明。</p>
+    <p class="small muted">算法：<code>backtest/etf_route.py</code>，冠軍 trend_vt@1 自己每天的建議（凍結程式碼、每天只用當天以前的資料）。ETF 做法只在美股交易日、紐約 9:30 開盤後約 30 分鐘買賣，用那時已經公布的最新建議（不偷看），價格用 Binance 每小時幣價代替 ETF 價格；成本每次：券商 0.25%（或 0.10%）＋換匯 0.05%＋價差 0.02%，另扣 ETF 管理費每年 0.25%。MAX 做法＝虛擬投資（每次 0.15%，買進另加台幣溢價 0.27%）。判定規則事先固定：兩段時間（2022–23、2024 起）都比 MAX 的穩定度低 0.05 以上或最慘跌幅多 2 個百分點以上，才算「明顯比較差」。2024 起重抽 2000 次，用 ETF（0.25%）比較差的比例 ${pc1(D.results.etf_mid.oos_p_worse).replace('.0', '')}。${D.as_of ? `資料到 ${closeYMD(D.as_of)}，每週一自動重算。` : ''}法規和稅：金管會 2024-09-30 新聞稿、中央社 2026-04-23、財政部稅務入口網「最低稅負制」、南區國稅局、美國 IRS Form 706-NA 說明。</p>
   </section>`;
 }
