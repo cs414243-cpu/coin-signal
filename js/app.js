@@ -227,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v137';   // v137: 每張卡「資料到」改成跟首頁同一種說法「2026/12/7 早上 8 點收盤」（原本同一天寫成 2026/12/06、12/6、12/7 收盤）；「約 不到 1%」→「不到 1%」；建議、規則、數字不變
+const VERSION = 'v138';   // v138: 進階「數據公布那一晚」快照更新到 12/10 早上 8 點收盤（含 12/10 凌晨聯準會那晚）；「下一次／剛公布／已過但還沒算進來」跟著手機時間；FOMC 的 before_latest 截斷日修正
+// was: const VERSION = 'v137';   // v137: 每張卡「資料到」改成跟首頁同一種說法「2026/12/7 早上 8 點收盤」（原本同一天寫成 2026/12/06、12/6、12/7 收盤）；「約 不到 1%」→「不到 1%」；建議、規則、數字不變
 // was: const VERSION = 'v135';   // v135: 每個幣「看細節」裡用兩個幣合起來算的三句（真正轉買的價格、真的會放多少、USDT 換回台幣）標明「BTC、ETH 合計」並附這個幣自己的數字；建議、規則不變
 // was: const VERSION = 'v134';   // v134: 「一週後約」那句的 % 改成翻轉價本身移多少（跟「看細節」同一個數字）＋到時離上次收盤多少；首頁、建議不變
 // was: const VERSION = 'v133';   // v133: 進階最上面多一個「找問題」框（打 稅、停損、USDT、FOMC… 只留相關的卡，按 Enter 直接跳過去）；首頁、建議不變
@@ -1139,7 +1140,7 @@ function ewHtml() { try { return EW.eventWaitCard(EWAIT, EV, weekLine); } catch 
 function stockWeekHtml() { try { return SWK.stockWeekCard(STWK); } catch (e) { return `<section class="card" id="stockweek"><h2>我也有台股（0050）：台股大跌那週，幣也一起跌嗎？照建議能少賠嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 const ewWeek = () => { try { return EW.weekExtra(EWAIT, RN.timedEV(EV, Date.now())); } catch { return ''; } };   // v114: timed
 const evNow = () => { try { return RN.timedEV(EV, Date.now()); } catch { return EV; } };   // v114
-function rnHtml() { try { return RN.card(RNIGHT); } catch (e) { return `<section class="card" id="relnight"><h2>數據公布那一晚：要半夜看盤嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }   // v114
+function rnHtml() { try { return RN.card(RNIGHT, { now: Date.now(), ev: EV }); }   /* v138: 下一次／剛公布 follow the phone clock */ catch (e) { return `<section class="card" id="relnight"><h2>數據公布那一晚：要半夜看盤嗎？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }   // v114
 function xlHtml() { try { return XL.execLagCard(XLAG); } catch (e) { return `<section class="card" id="execlag"><h2>建議變了，我晚幾天才照做，會差多少？</h2><p class="warn">計算失敗：${esc(e.message || e)}</p></section>`; } }
 // v62: 加碼之後價格跌破買進價，要不要自己先全賣？（data/dipstop.json ← backtest/dip_stop.py）
 // v72: 照建議比一直抱著少賺很多，要不要改成一直抱著？（data/rellag.json ← backtest/rel_lag.py）
