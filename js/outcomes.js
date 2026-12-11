@@ -8,13 +8,18 @@ const r100 = x => Math.floor(x * 100 + 0.5);            // same half-up rounding
 const pct = x => `${r100(x)}%`;
 const spct = x => { const v = r100(x); return v === 0 ? '0%' : v > 0 ? `+${v}%` : `−${-v}%`; };
 
-/** Plain one-liner for the top card (identical to outcomes.json coins[c].home[action]). */
+/** Plain one-liner for the top card (identical to outcomes.json coins[c].home[action]).
+ *  v140: 「一週後比較高的占 X%（所有日子 Y%）」 instead of 「上漲 X%」 (read like a +X% move) + the 1-in-20 worst week vs all days;
+ *  for 空手 with a deeper (rounded) worst-week tail than all days: 「『空手』不是在猜會跌，是少碰這種大跌的週」. */
 export function homeLine(O, coin, action) {
   const st = O?.coins?.[coin]?.stats?.full; if (!st || !ACTION_ZH[action]) return '';
   const o = st.actions[action]?.overlap;
   if (!o || !o.n) return `過去 ${coin} 很少出現『${ACTION_ZH[action]}』，沒有足夠紀錄。`;
-  return `過去 ${coin} 出現『${ACTION_ZH[action]}』後的一週：上漲 ${pct(o.up)}，一般落在 ${spct(o.p10)}～${spct(o.p90)}`
-    + `（${st.start.slice(0, 4)} 年起共 ${o.n.toLocaleString('en-US')} 天出現過）。這是過去紀錄，不是預測。`;
+  const a = st.all.overlap;
+  const tail = action === 'out' && r100(o.p05) < r100(a.p05) ? `——『${ACTION_ZH[action]}』不是在猜會跌，是少碰這種大跌的週` : '';
+  return `過去 ${coin} 出現『${ACTION_ZH[action]}』之後的一週（${st.start.slice(0, 4)} 年起 ${o.n.toLocaleString('en-US')} 天）：一週後比較高的占 ${pct(o.up)}`
+    + `（所有日子 ${pct(a.up)}），10 次有 8 次落在 ${spct(o.p10)}～${spct(o.p90)}；`
+    + `最糟的 20 次有 1 次在 ${spct(o.p05)} 以下（所有日子 ${spct(a.p05)}）${tail}。這是過去紀錄，不是預測。`;
 }
 
 /** Daily rows {date, action, exposure, r} from CLOSED bars [{t,c}] ascending; r = close[t+7]/close[t] − 1 (rows without t+7 dropped). */
