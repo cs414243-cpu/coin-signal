@@ -5,7 +5,7 @@
 // committed before the first run (dfb4de8). Background: Moreira & Muir 2017 JF 72(4); Cederburg, O'Doherty, Wang & Yan 2020
 // JFE 138(1) (benchmark must be known in real time); Moskowitz, Ooi & Pedersen 2012 JFE 104(2).
 // Not a signal; the recommendation is unchanged. Research only, not investment advice.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeMDText } from './fresh.js';
 const pc1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
 const dd1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
 const sh2 = x => Number.isFinite(x) ? x.toFixed(2) : '—';
@@ -51,7 +51,7 @@ export function nowLine(D) {
   const b = D.exposure_now?.BTC, e = D.exposure_now?.ETH;
   if (!Number.isFinite(b) || !Number.isFinite(e)) return '';
   const p = x => `${Math.round(x * 100)}%`;
-  return `現在（${D.as_of} 收盤）照建議是 BTC ${p(b)}、ETH ${p(e)}；「固定放」的做法則是不管漲跌一直放著 BTC ${pct0(D.e_is.BTC)}、ETH ${pct0(D.e_is.ETH)}。`;
+  return `現在（${closeMDText(D.as_of)}）照建議是 BTC ${p(b)}、ETH ${p(e)}；「固定放」的做法則是不管漲跌一直放著 BTC ${pct0(D.e_is.BTC)}、ETH ${pct0(D.e_is.ETH)}。`;
 }
 
 /** Advanced card. */

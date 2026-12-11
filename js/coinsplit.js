@@ -5,7 +5,7 @@
 // checked separately. Background: DeMiguel, Garlappi & Uppal 2009 RFS 22(5) (1/N hard to beat out of sample);
 // Liu, Tsyvinski & Wu 2022 JF 77(2) (coins move largely together). Not a signal; the recommendation is unchanged.
 // Research only, not investment advice.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeMDText } from './fresh.js';
 export const KEYS = ['0', '25', '50', '75', '100'];
 const pc1 = x => Number.isFinite(x) ? `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(x * 100).toFixed(1)}%` : '—';
 const pc0 = x => Number.isFinite(x) ? `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(Math.round(x * 100))}%` : '—';
@@ -41,8 +41,8 @@ export function nowLine(D) {
   const b = D.exposure_now?.BTC, e = D.exposure_now?.ETH;
   if (!Number.isFinite(b) || !Number.isFinite(e)) return '';
   const p = x => `${Math.round(x * 100)}%`;
-  if (b < 0.005 && e < 0.005) return `現在（${D.as_of} 收盤）兩個幣的建議都是 0，所以不管怎麼分，現在都不放；等哪個幣的建議變成要放，就把分給那個幣的錢照它的比例放進去。`;
-  return `現在（${D.as_of} 收盤）建議 BTC 放 ${p(b)}、ETH 放 ${p(e)}：例如分給 BTC 的錢是 NT$10 萬，就放 NT$${Math.round(b * 100000).toLocaleString('en-US')} 進 BTC，其餘先不放；ETH 同理。`;
+  if (b < 0.005 && e < 0.005) return `現在（${closeMDText(D.as_of)}）兩個幣的建議都是 0，所以不管怎麼分，現在都不放；等哪個幣的建議變成要放，就把分給那個幣的錢照它的比例放進去。`;
+  return `現在（${closeMDText(D.as_of)}）建議 BTC 放 ${p(b)}、ETH 放 ${p(e)}：例如分給 BTC 的錢是 NT$10 萬，就放 NT$${Math.round(b * 100000).toLocaleString('en-US')} 進 BTC，其餘先不放；ETH 同理。`;
 }
 
 function table(D) {

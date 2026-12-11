@@ -5,7 +5,7 @@
 // 「什麼時候會變」 distance (next-close flip up) is D or less. Definitions committed before the first run (9efe3fb), IS-only
 // results (2022–23) committed before any 2024+ number; D (3%) was picked on 2022–23 only. Not a signal; the recommendation
 // is unchanged. Research only, not investment advice.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeMDText } from './fresh.js';
 const pc1 = x => !Number.isFinite(x) ? '—' : Math.abs(x) < 0.0005 ? '0.0%' : `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%`;
 const pc0 = x => Number.isFinite(x) ? `${Math.round(x * 100)}%` : '—';
 const f2 = x => Number.isFinite(x) ? (x < 0 ? '−' : '') + Math.abs(x).toFixed(2) : '—';
@@ -73,7 +73,7 @@ export function nowLine(D, states) {
   const parts = ['BTC', 'ETH'].map(c => {
     const s = states?.[c];
     if (s?.near && Number.isFinite(s.near.dist)) return s.near.above ? `${c} 下一個變化是往下（不用先轉）` : `${c} 還要 ${sgn(s.near.dist)}${isNear(s, D) ? '（<strong>已經差不到 ' + d + '</strong>）' : ''}`;
-    const n = D.now[c]; return n.upward ? `${c} 還要 ${sgn(n.dist)}（${D.as_of} 收盤算）` : `${c} 下一個變化是往下`;
+    const n = D.now[c]; return n.upward ? `${c} 還要 ${sgn(n.dist)}（${closeMDText(D.as_of)}算）` : `${c} 下一個變化是往下`;
   });
   const any = ['BTC', 'ETH'].some(c => states?.[c] ? isNear(states[c], D) : D.now[c].alert);
   return `現在：${parts.join('；')}。${any ? '台幣放在銀行的話，<strong>今天就先把那個幣打算放的錢轉進 MAX</strong>。' : `都還沒到 ${d}，不用先轉；等首頁那句「差不到 ${d}」出現再轉。`}`;

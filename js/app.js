@@ -227,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v141';   // v141: 進階「試過但沒通過的訊號」補 P-tail-risk（山寨幣大跌尾巴有多肥，Kelly–Jiang 尾端風險）一列；首頁、建議不變
+const VERSION = 'v142';   // v142: 進階最後幾處日期（翻轉價來源、現在…收盤、四張一次檢查的卡）改成「M/D 早上 8 點收盤」，一次檢查的卡標明之後沒有重算；首頁、建議不變
+// was: const VERSION = 'v141';   // v141: 進階「試過但沒通過的訊號」補 P-tail-risk（山寨幣大跌尾巴有多肥，Kelly–Jiang 尾端風險）一列；首頁、建議不變
 // was: const VERSION = 'v140';   // v140: 每個幣「為什麼這樣建議？」那句「過去出現『空手』後的一週：上漲 51%」改成「一週後比較高的占 51%（所有日子 52%）」＋最糟的 20 次有 1 次 vs 所有日子；空手不是在猜會跌（outcomes.js homeLine）；首頁最上面、建議不變
 // was: const VERSION = 'v138';   // v138: 進階「數據公布那一晚」快照更新到 12/10 早上 8 點收盤（含 12/10 凌晨聯準會那晚）；「下一次／剛公布／已過但還沒算進來」跟著手機時間；FOMC 的 before_latest 截斷日修正
 // was: const VERSION = 'v137';   // v137: 每張卡「資料到」改成跟首頁同一種說法「2026/12/7 早上 8 點收盤」（原本同一天寫成 2026/12/06、12/6、12/7 收盤）；「約 不到 1%」→「不到 1%」；建議、規則、數字不變
@@ -954,11 +955,11 @@ function coinEvents(c) {
   const ctx = CTX[c];
   if (ctx) {
     const bars = RL.closedBars(ctx.live.candles);
-    return { ev: FL.recoEvents(FL.recoRows(bars)), src: `手機抓到的已收完日K（${esc(ctx.live.candleSrc || '—')}，最新 ${ymd(bars[bars.length - 1].t)}）` };
+    return { ev: FL.recoEvents(FL.recoRows(bars)), src: `手機抓到的已收完日K（${esc(ctx.live.candleSrc || '—')}，最新 ${FR.closeMDText(ymd(bars[bars.length - 1].t))}）` };
   }
   const F = FLIPS?.coins?.[c]; if (!F) return { ev: [], src: '—' };
   const ev = F.events.map(e => ({ date: e[0], kind: e[1], from: e[2], to: e[3], e0: e[4], e1: e[5], close: e[8], rev: e[9], revDays: e[10] }));
-  return { ev, src: `預先算好的歷史（最新 ${F.last_bar}）` };
+  return { ev, src: `預先算好的歷史（最新 ${FR.closeMDText(F.last_bar)}）` };
 }
 function recentCard() {
   if (!FLIPS) return '';
@@ -1429,7 +1430,7 @@ function backupClick(e) {
 // ======================= v12: 我的決策紀錄（只存在這支手機） =======================
 function journalHtml() {
   const barsByCoin = {}, srcs = [];
-  for (const c of ['BTC', 'ETH']) if (CTX[c]) { barsByCoin[c] = RL.closedBars(CTX[c].live.candles); srcs.push(`${c} ${CTX[c].live.candleSrc || '—'}，最新 ${ymd(barsByCoin[c][barsByCoin[c].length - 1].t)}`); }
+  for (const c of ['BTC', 'ETH']) if (CTX[c]) { barsByCoin[c] = RL.closedBars(CTX[c].live.candles); srcs.push(`${c} ${CTX[c].live.candleSrc || '—'}，最新 ${FR.closeMDText(ymd(barsByCoin[c][barsByCoin[c].length - 1].t))}`); }
   const budgets = {}, holdPct = {};
   for (const c of ['BTC', 'ETH']) {
     const B = coinBudget(c); budgets[c] = B && B > 0 ? B : null;

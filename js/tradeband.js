@@ -1,6 +1,7 @@
 // v19: 差一點要不要動手 — pure functions (no DOM, no network).
 // Numbers come from backtest/trade_band.py → data/tradeband.json (champion trend_vt@1's own walk-forward exposures,
 // engine.paper_sim costs, rule picked on 2022–23 and checked from 2024). Today's suggestion comes from live.json.
+import { closeYMD } from './fresh.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ntd = x => `NT$${Math.round(x).toLocaleString('en-US')}`;
 const pc0 = x => x === null || x === undefined ? '—' : x > 0 && x < 0.005 ? '不到 1%' : `${Math.round(x * 100)}%`;
@@ -76,7 +77,7 @@ export const EXEC_TIMING = {"as_of":"2026-11-10","oos_start":"2024-01-01","h0":{
 export function timingLine(X = EXEC_TIMING) {
   if (!X?.h1 || !X?.h24) return '';
   const y = X.oos_start.slice(0, 4), sameOk = X.same_day_min_holm_worse_p >= 0.05, lateBad = X.h24_holm_worse_p < 0.05;
-  return `<p id="exectiming"><strong>幾點動手</strong>：同一份建議，${y} 年起回測（到 ${X.as_of}）早上 9 點做年化 ${pc1(X.h1.cagr)}、中午 12 點 ${pc1(X.h4.cagr)}、晚上 8 點 ${pc1(X.h12.cagr)}、半夜 12 點 ${pc1(X.h16.cagr)}${sameOk ? '（同一天內的差別沒有證明，可能只是運氣）' : ''}；${lateBad ? `<strong>拖到隔天早上才做，年化只剩 ${pc1(X.h24.cagr)}、最慘時虧 ${pc1(X.h24.maxdd)}（9 點做 ${pc1(X.h1.maxdd)}），這個差別在統計上站得住</strong>，主要虧在趨勢轉向的那幾天。` : `拖到隔天早上年化 ${pc1(X.h24.cagr)}。`}${X.tod_reliable ? '' : '沒有哪個時段固定比較好：看到建議就做，最晚當天做完。'}</p>`;
+  return `<p id="exectiming"><strong>幾點動手</strong>：同一份建議，${y} 年起回測（一次檢查、之後沒有重算，資料到 ${closeYMD(X.as_of)}）早上 9 點做年化 ${pc1(X.h1.cagr)}、中午 12 點 ${pc1(X.h4.cagr)}、晚上 8 點 ${pc1(X.h12.cagr)}、半夜 12 點 ${pc1(X.h16.cagr)}${sameOk ? '（同一天內的差別沒有證明，可能只是運氣）' : ''}；${lateBad ? `<strong>拖到隔天早上才做，年化只剩 ${pc1(X.h24.cagr)}、最慘時虧 ${pc1(X.h24.maxdd)}（9 點做 ${pc1(X.h1.maxdd)}），這個差別在統計上站得住</strong>，主要虧在趨勢轉向的那幾天。` : `拖到隔天早上年化 ${pc1(X.h24.cagr)}。`}${X.tod_reliable ? '' : '沒有哪個時段固定比較好：看到建議就做，最晚當天做完。'}</p>`;
 }
 export function tradeBandCard(T) {
   if (!T?.results?.daily) return '';

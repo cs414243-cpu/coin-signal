@@ -2,7 +2,7 @@
 // replication across ALL tested indicators (2022–23 vs 2024+) and against plain 30-day volatility.
 // Pure functions (no DOM, no fetch). Data: data/bigclues.json ← backtest/bigmove_clues.py (pre-registered, commit e51c3c4;
 // reads forecast/proposals/proto_*_results.json signal_study + closed Binance daily bars). Descriptive only: 尚未證實、不影響建議.
-import { asofInline, WEEKLY_NOTE } from './fresh.js';
+import { asofInline, WEEKLY_NOTE, closeMDText } from './fresh.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const pc0 = x => x === null || x === undefined || !Number.isFinite(x) ? '—' : `${Math.round(x * 100)}%`;
@@ -42,7 +42,7 @@ export function volLine(D) {
 export function baseLine(D) {
   const v = D.coins.ETH.vol, b = D.coins.BTC.vol;
   const nE = Math.round(1 / v.OOS.all), nB = Math.round(1 / b.OOS.all);
-  return `不管指標怎麼說，大漲大跌本來就常見：2024 年起，ETH 每週漲跌超過 ${Math.round(D.big * 100)}% 的比例是 ${pc0(v.OOS.all)}（大約每 ${nE} 週 1 次），BTC 是 ${pc0(b.OOS.all)}（大約每 ${nB} 週 1 次）。現在（${esc(v.now.date.slice(5).replace('-', '/'))} 收盤）ETH 30 天波動 ${pc0(v.now.vol30)}（2022–23 年的${TERC[v.now.tercile] || '—'}那一段）、BTC ${pc0(b.now.vol30)}（${TERC[b.now.tercile] || '—'}那一段）。`;
+  return `不管指標怎麼說，大漲大跌本來就常見：2024 年起，ETH 每週漲跌超過 ${Math.round(D.big * 100)}% 的比例是 ${pc0(v.OOS.all)}（大約每 ${nE} 週 1 次），BTC 是 ${pc0(b.OOS.all)}（大約每 ${nB} 週 1 次）。現在（${closeMDText(v.now.date)}）ETH 30 天波動 ${pc0(v.now.vol30)}（2022–23 年的${TERC[v.now.tercile] || '—'}那一段）、BTC ${pc0(b.now.vol30)}（${TERC[b.now.tercile] || '—'}那一段）。`;
 }
 
 export function you() {

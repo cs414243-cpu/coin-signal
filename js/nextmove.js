@@ -3,6 +3,7 @@
 // within the next 1 / 7 daily closes, by today's distance to the nearest flip price measured in weeks of typical move.
 // Today's state is recomputed from the phone's CLOSED daily bars with the same formulas (reliability.flipLevels, vol30 as
 // signals.series). Not a signal, not a forecast of direction; the 08:20 daily forecast stays authoritative.
+import { closeMDText } from './fresh.js';
 import { flipLevels, flipAction } from './reliability.js';
 import { ruleAfter, pastLine } from './flips.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -140,7 +141,7 @@ function coinBlock(N, c, s, P, twd) {
     now = `<p class="nm-now">依 ${closeMD(s.date)} 早上 8 點收盤 ${usd(s.close)}：最近的翻轉價是 <strong>${s.near.ma} 日線 ${usd(s.near.price)}</strong>${twd ? `（在 MAX 約 ${ntd(twd(s.near.price))}）` : ''}，收盤${s.near.above ? '低於' : '高於'}它，建議會從${s.trend === 0 ? '空手' : s.trend === 1 ? '持有' : '減碼'}轉為<strong>${act}</strong>（建議比例約 ${pc0(s.near.nextExpo)}）。距離 ${p1(Math.abs(s.near.dist))}＝${s.z.toFixed(2)} 週的典型波動（${BUCKET_ZH[s.bucket]}）。</p>
       <p class="small">過去${r?.who === 'pooled' ? '（兩個幣合計）' : ''}距離差不多時（2023 年起 ${r?.n ?? '—'} 天）：<strong>隔天早上就變 ${pc0(r?.p1)}</strong>、<strong>7 天內變 ${pc0(r?.p7)}</strong>。兩條線：${lv}。</p>
       ${P ? `<p class="nm-plan">${P}</p>` : '<p class="small muted">想看到時要買賣多少錢：在「我的部位」填總資產和持有數量。</p>'}
-      ${s.src === 'file' ? `<p class="small muted">（用每週預先算好的資料，最新 ${esc(C.last_bar)}）</p>` : ''}`;
+      ${s.src === 'file' ? `<p class="small muted">（用每週預先算好的資料，最新 ${closeMDText(C.last_bar)}）</p>` : ''}`;
   }
   const S = C.stats, row = (lab, k) => `<tr><th>${lab}</th>${rateCells(S.is.buckets[k])}${rateCells(S.oos.buckets[k])}</tr>`;
   return `<h3 class="sub">${c}</h3>${now}

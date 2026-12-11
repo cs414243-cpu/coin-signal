@@ -1,6 +1,7 @@
 // v26: 現在空手，通常要等多久？空手期間錯過／避開了多少？ — pure functions (no DOM, no network).
 // History: backtest/flat_spells.py → data/spells.json (champion trend_vt@1, closed Binance daily bars, 2018→, costs included).
 // Current spell: recomputed on the phone from the closed daily bars (flips.js recoRows = same rule), else taken from the file.
+import { closeMDText } from './fresh.js';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const p1 = x => x === null || x === undefined || !Number.isFinite(x) ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%`;
 const pc0 = x => x === null || x === undefined ? '—' : `${Math.round(x * 100)}%`;
@@ -89,7 +90,7 @@ function nowBlock(S, c, sp, f) {
   const head = `<p class="spell-now">從 <strong>${closeMD(sp.start)}</strong> 早上 8 點收盤起空手，${sp.days <= 0 ? '今天剛開始' : `<strong>已 ${sp.days} 天</strong>`}。${sp.days <= 0 ? `開始時收盤 ${usd(sp.closeStart)}` : `開始時 ${usd(sp.closeStart)}，${closeMD(sp.last)} 收盤 ${usd(sp.closeLast)}，這段期間 <strong>${p1(sp.r)}</strong>（最低 ${p1(sp.low)}）${sp.r < 0 ? '＝目前為止避開了這段下跌' : sp.r > 0 ? '＝目前為止錯過了這段上漲' : ''}`}。</p>`;
   const rest = R.n ? `<p class="small">${sp.days <= 0 ? `過去 ${R.n} 次空手：中位 <strong>${dd(R.median)} 天</strong>` : `過去空手超過 ${sp.days} 天的 ${R.n} 次：再等中位 <strong>${dd(R.median)} 天</strong>`}才回到有投入（一半落在 ${dd(R.p25)}–${dd(R.p75)} 天）；7 天內結束 ${pc0(R.within7)}、30 天內 ${pc0(R.within30)}。</p>`
     : `<p class="small warn">已經比過去每一次空手都久，歷史沒有可比的例子。</p>`;
-  return head + rest + (sp.src === 'file' ? `<p class="small muted">（用每週預先算好的資料，最新 ${esc(S.coins[c].last_bar)}）</p>` : '');
+  return head + rest + (sp.src === 'file' ? `<p class="small muted">（用每週預先算好的資料，最新 ${closeMDText(S.coins[c].last_bar)}）</p>` : '');
 }
 export function spellsCard(S, cur, live) {
   if (!S?.coins) return '';
