@@ -227,7 +227,8 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v145';   // v145: 進階「盤中急跌要不要先賣」用同一套事先登記的做法重算到 12/12 早上 8 點收盤（含 12/3、12/4 大跌），結論沒變；首頁、建議不變
+const VERSION = 'v146';   // v146: 首次開啟最上面（今天：不用動）先畫、不用等 90 個程式檔；SW 不再每次重驗程式檔；首頁、建議不變
+// was: const VERSION = 'v145';   // v145: 進階「盤中急跌要不要先賣」用同一套事先登記的做法重算到 12/12 早上 8 點收盤（含 12/3、12/4 大跌），結論沒變；首頁、建議不變
 // was: const VERSION = 'v144';   // v144: 進階「數據公布那一晚」改成每週一自動重算（之前是一次快照，12/10 CPI 那晚一直「還沒算進來」）；首頁、建議不變
 // was: const VERSION = 'v142';   // v142: 進階最後幾處日期（翻轉價來源、現在…收盤、四張一次檢查的卡）改成「M/D 早上 8 點收盤」，一次檢查的卡標明之後沒有重算；首頁、建議不變
 // was: const VERSION = 'v141';   // v141: 進階「試過但沒通過的訊號」補 P-tail-risk（山寨幣大跌尾巴有多肥，Kelly–Jiang 尾端風險）一列；首頁、建議不變
@@ -1475,6 +1476,13 @@ async function goJournal() {
   document.getElementById('journal')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// v146: first.js (loaded before this file) already started data/live.json and data/tradeband.json and drew the top of the page;
+// the first full render takes those two downloads over instead of asking again. Later redraws (↻, background update) fetch fresh.
+function early(k) {
+  const E = globalThis.__csEarly, p = E?.[k]; if (E) delete E[k];
+  const url = k === 'live' ? 'data/live.json' : 'data/tradeband.json';
+  return p ? p.catch(() => fetch(url, { cache: 'no-cache' })) : fetch(url, { cache: 'no-cache' });
+}
 async function render(force = false) {
   const el = $('#content');
   if (!el.querySelector('#today')) el.innerHTML = '<p class="loading">載入中…</p>';   // v122: on a redraw keep the old screen until the new one is ready
@@ -1484,7 +1492,7 @@ async function render(force = false) {
   // slow phone the homepage waited ~70 network round trips. Each value is still awaited and assigned in the same order with
   // the same keep-the-last-good-copy fallback, so what is shown is unchanged; only the waiting overlaps.
   const PF = {
-    LIVE: fetch('data/live.json', { cache: 'no-cache' }).then(r => { OFFINFO = OFL.savedInfo(r.headers); return r.ok ? r.json() : null; }),   // v41
+    LIVE: early('live').then(r => { OFFINFO = OFL.savedInfo(r.headers); return r.ok ? r.json() : null; }),   // v41
     EV: fetch('data/events.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
     OUTC: fetch('data/outcomes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
     WRISK: fetch('data/weekrisk.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
@@ -1539,7 +1547,7 @@ async function render(force = false) {
     FTIM: fetch('data/fundtiming.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
     LORD: fetch('data/limitorder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
     LADDER: fetch('data/ladder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
-    TBAND: fetch('data/tradeband.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
+    TBAND: early('tband').then(r => r.ok ? r.json() : null),
     TRUST: fetch('data/trust.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
     FLIPS: fetch('data/flips.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),
     TESTED: fetch('data/tested_signals.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null),

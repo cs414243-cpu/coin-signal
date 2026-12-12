@@ -16,14 +16,22 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
-<!-- v122: fetch every module at once (no import waterfall); tests/v122.test.mjs checks this list matches the imports -->
+<!-- v146: the top of the page comes from first.js + these 5 small modules (about 55 KB), drawn before the other ~85 modules arrive -->
+<script type="module" src="js/first.js"></script>
+<link rel="modulepreload" href="js/first.js">
+<link rel="modulepreload" href="js/binance.js">
+<link rel="modulepreload" href="js/tradeband.js">
+<link rel="modulepreload" href="js/fresh.js">
+<link rel="modulepreload" href="js/trust.js">
+<link rel="modulepreload" href="js/price.js">
+<!-- v122/v146: the rest of the modules are preloaded from <template id="later"> by first.js right after it has asked for live.json and tradeband.json (tests/v122.test.mjs + v146.test.mjs check the lists) -->
+<template id="later">
 <link rel="modulepreload" href="js/app.js">
 <link rel="modulepreload" href="js/advgroups.js">
 <link rel="modulepreload" href="js/answers.js">
 <link rel="modulepreload" href="js/backup.js">
 <link rel="modulepreload" href="js/bandregime.js">
 <link rel="modulepreload" href="js/bigclues.js">
-<link rel="modulepreload" href="js/binance.js">
 <link rel="modulepreload" href="js/blend.js">
 <link rel="modulepreload" href="js/breakeven.js">
 <link rel="modulepreload" href="js/buyprice.js">
@@ -48,7 +56,6 @@
 <link rel="modulepreload" href="js/firstweek.js">
 <link rel="modulepreload" href="js/flipdrift.js">
 <link rel="modulepreload" href="js/flips.js">
-<link rel="modulepreload" href="js/fresh.js">
 <link rel="modulepreload" href="js/fullpath.js">
 <link rel="modulepreload" href="js/fundtiming.js">
 <link rel="modulepreload" href="js/guard.js">
@@ -70,7 +77,6 @@
 <link rel="modulepreload" href="js/preclose.js">
 <link rel="modulepreload" href="js/precursors.js">
 <link rel="modulepreload" href="js/prepalert.js">
-<link rel="modulepreload" href="js/price.js">
 <link rel="modulepreload" href="js/promopower.js">
 <link rel="modulepreload" href="js/pup.js">
 <link rel="modulepreload" href="js/pupcal.js">
@@ -96,9 +102,7 @@
 <link rel="modulepreload" href="js/tested.js">
 <link rel="modulepreload" href="js/textsize.js">
 <link rel="modulepreload" href="js/trackbrief.js">
-<link rel="modulepreload" href="js/tradeband.js">
 <link rel="modulepreload" href="js/trips.js">
-<link rel="modulepreload" href="js/trust.js">
 <link rel="modulepreload" href="js/twcost.js">
 <link rel="modulepreload" href="js/twdview.js">
 <link rel="modulepreload" href="js/underwater.js">
@@ -107,6 +111,7 @@
 <link rel="modulepreload" href="js/weekrisk.js">
 <link rel="modulepreload" href="js/xsrc.js">
 <link rel="modulepreload" href="js/years.js">
+</template>
 </head>
 <body>
 <header class="top">
@@ -121,6 +126,6 @@
   <p><strong>僅供個人研究參考，不構成投資建議。</strong>目前還沒有證明這些建議能贏過一直抱著；過去的表現不代表未來。本工具不連接任何交易所帳戶、不下單，只讀公開行情。</p>
   <p id="meta" class="muted"></p>
 </footer>
-<script type="module" src="js/app.js"></script>
+<!-- v146: js/app.js is added by first.js (right after the two small data requests, so its 90 modules queue behind them, not in front) -->
 </body>
 </html>
