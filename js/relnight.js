@@ -145,6 +145,6 @@ export function card(D, opts = {}) {
     <p class="small"><strong>第一個反應會不會變？</strong>公布後一兩個小時先往哪邊走（至少動 0.5%），到早上 8 點收盤還是同一邊：BTC ${pc0(kb.event.keep_share)}（平常晚上 ${pc0(kb.control.keep_share)}）、ETH ${pc0(ke.event.keep_share)}（平常 ${pc0(ke.control.keep_share)}）。也就是大約四次有三次方向不變、一次反過來，跟平常晚上差不多；半夜看到的方向不保證早上還在。</p>
     ${rec ? `<details><summary class="small">最近 ${D.coins.BTC.recent.length} 次公布那一晚</summary><ul class="small">${rec}</ul></details>` : ''}
     <p class="small"><strong>對你來說</strong>：建議不會在半夜變，公布那一晚不用守著看。過去「盤中碰到翻轉價就先買」沒有比等早上 8 點收盤好（「盤中已經漲過翻轉價」那張卡），「公布前先不動」也沒有比較好（上面那張）。如果擔心公布那晚跳得大，比較好的做法是一開始把打算放的錢調少一點。這張卡只是描述過去，不是訊號，不改建議。</p>
-    <p class="small muted">算法：Binance 每小時收盤價；公布時間＝美國勞工統計局、聯準會的排程（同「本週要注意」）；2019–2023 ${A(D, 'BTC', 'IS').event.n} 次、2024 年起 ${kb.event.n} 次。「不像是運氣」＝隨機抽同時段的平常晚上 5,000 次比較，兩段時間都 p &lt; 0.05（2024 年起 BTC p ${kb.p_ratio.toFixed(4)}、ETH p ${ke.p_ratio.toFixed(4)}）。定義在算任何數字前先寫好並記錄（412cb04）。一次快照，資料到 ${mdOf(D.last_close_taipei)} 早上 8 點收盤，不會每週自動重算。過去的結果不保證未來。</p>
+    <p class="small muted">算法：Binance 每小時收盤價；公布時間＝美國勞工統計局、聯準會的排程（同「本週要注意」）；2019–2023 ${A(D, 'BTC', 'IS').event.n} 次、2024 年起 ${kb.event.n} 次。「不像是運氣」＝隨機抽同時段的平常晚上 5,000 次比較，兩段時間都 p &lt; 0.05（2024 年起 BTC p ${kb.p_ratio.toFixed(4)}、ETH p ${ke.p_ratio.toFixed(4)}）。定義在算任何數字前先寫好並記錄（412cb04）。每週一自動重算，資料到 ${mdOf(D.last_close_taipei)} 早上 8 點收盤；公布後到下次重算之間的那一晚，上面會先寫「還沒算進來」。過去的結果不保證未來。</p>
   </section>`;
 }
