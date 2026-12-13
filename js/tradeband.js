@@ -70,14 +70,25 @@ export function coinMix(T, k) {
   const [B, E] = [b('BTC'), b('ETH')];
   return B === E ? `兩個幣都${B ? '略好' : '略差'}。` : `BTC ${B ? '變好' : '變差'}、ETH ${E ? '變好' : '變差'}，方向不一致。`;
 }
-// v20: 幾點動手 — numbers copied from forecast/proposals/proto_execution_timing_results.json (tests check they match).
+// v20: 幾點動手. v149: numbers from forecast/reports/exectiming_refresh/proto_execution_timing_results.json = the frozen prototype
+// forecast/proposals/proto_execution_timing.py re-run unchanged (byte-identical copy, only run()'s default end fixed) on data to the
+// 2026-12-13 08:00 close (backtest/refresh_execution_timing.py; tests check they match). first_* = the original 11/13 result
+// (forecast/proposals/proto_execution_timing_results.json, untouched).
 // Same champion exposures, executed at different Taipei hours after the 08:00 daily close; 2024→ backtest, costs as paper_sim.
-export const EXEC_TIMING = {"as_of":"2026-11-10","oos_start":"2024-01-01","h0":{"cagr":0.1629,"maxdd":-0.1842},"h1":{"cagr":0.1646,"maxdd":-0.1819},"h4":{"cagr":0.1584,"maxdd":-0.1908},"h12":{"cagr":0.1535,"maxdd":-0.1913},"h16":{"cagr":0.138,"maxdd":-0.2056},"h24":{"cagr":0.1063,"maxdd":-0.2261},"same_day_min_holm_worse_p":0.279,"h24_holm_worse_p":0.0035,"tod_reliable":false};
+export const EXEC_TIMING = {"as_of":"2026-12-12","oos_start":"2024-01-01","h0":{"cagr":0.1547,"maxdd":-0.1842},"h1":{"cagr":0.1559,"maxdd":-0.1819},"h4":{"cagr":0.1471,"maxdd":-0.1908},"h12":{"cagr":0.1426,"maxdd":-0.1913},"h16":{"cagr":0.1273,"maxdd":-0.2056},"h24":{"cagr":0.0963,"maxdd":-0.2261},"same_day_min_holm_worse_p":0.18,"h24_holm_worse_p":0.007,"tod_reliable":false,"first_as_of":"2026-11-10","first_h1_cagr":0.1646,"first_h24_cagr":0.1063,"first_same_day_min_holm_worse_p":0.279,"first_h24_holm_worse_p":0.0035,"first_tod_reliable":false};
 /** One plain line for the advanced 「差一點要不要動手」 card. */
 export function timingLine(X = EXEC_TIMING) {
   if (!X?.h1 || !X?.h24) return '';
   const y = X.oos_start.slice(0, 4), sameOk = X.same_day_min_holm_worse_p >= 0.05, lateBad = X.h24_holm_worse_p < 0.05;
-  return `<p id="exectiming"><strong>幾點動手</strong>：同一份建議，${y} 年起回測（一次檢查、之後沒有重算，資料到 ${closeYMD(X.as_of)}）早上 9 點做年化 ${pc1(X.h1.cagr)}、中午 12 點 ${pc1(X.h4.cagr)}、晚上 8 點 ${pc1(X.h12.cagr)}、半夜 12 點 ${pc1(X.h16.cagr)}${sameOk ? '（同一天內的差別沒有證明，可能只是運氣）' : ''}；${lateBad ? `<strong>拖到隔天早上才做，年化只剩 ${pc1(X.h24.cagr)}、最慘時虧 ${pc1(X.h24.maxdd)}（9 點做 ${pc1(X.h1.maxdd)}），這個差別在統計上站得住</strong>，主要虧在趨勢轉向的那幾天。` : `拖到隔天早上年化 ${pc1(X.h24.cagr)}。`}${X.tod_reliable ? '' : '沒有哪個時段固定比較好：看到建議就做，最晚當天做完。'}</p>`;
+  const redone = X.first_as_of && X.first_as_of < X.as_of;
+  const when = redone
+    ? `第一次檢查用到 ${closeYMD(X.first_as_of)}，之後用同一套做法、加上後來的資料${X.as_of >= '2026-12-04' && X.first_as_of < '2026-12-03' ? '（含 12/3、12/4 大跌）' : ''}重算一次，不會自動重算，資料到 ${closeYMD(X.as_of)}`
+    : `一次檢查、之後沒有重算，資料到 ${closeYMD(X.as_of)}`;
+  // v149: same conclusion = same three pre-registered calls (same-day not proven / one-day delay proven worse / no better time of day)
+  const same = (X.first_same_day_min_holm_worse_p >= 0.05) === sameOk && (X.first_h24_holm_worse_p < 0.05) === lateBad && X.first_tod_reliable === X.tod_reliable;
+  const diff = !redone || X.first_h1_cagr == null ? ''
+    : `重算後早上 9 點做的年化從 ${pc1(X.first_h1_cagr)} 變 ${pc1(X.h1.cagr)}、拖到隔天早上從 ${pc1(X.first_h24_cagr)} 變 ${pc1(X.h24.cagr)}${same ? '，結論沒變。' : '，結論跟第一次不一樣，以這次為準。'}`;
+  return `<p id="exectiming"><strong>幾點動手</strong>：同一份建議，${y} 年起回測（${when}）早上 9 點做年化 ${pc1(X.h1.cagr)}、中午 12 點 ${pc1(X.h4.cagr)}、晚上 8 點 ${pc1(X.h12.cagr)}、半夜 12 點 ${pc1(X.h16.cagr)}${sameOk ? '（同一天內的差別沒有證明，可能只是運氣）' : ''}；${lateBad ? `<strong>拖到隔天早上才做，年化只剩 ${pc1(X.h24.cagr)}、最慘時虧 ${pc1(X.h24.maxdd)}（9 點做 ${pc1(X.h1.maxdd)}），這個差別在統計上站得住</strong>，主要虧在趨勢轉向的那幾天。` : `拖到隔天早上年化 ${pc1(X.h24.cagr)}。`}${X.tod_reliable ? '' : '沒有哪個時段固定比較好：看到建議就做，最晚當天做完。'}${diff}</p>`;
 }
 export function tradeBandCard(T) {
   if (!T?.results?.daily) return '';
