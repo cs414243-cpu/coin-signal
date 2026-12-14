@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-14T00:58:36+00:00",
- "as_of": "2026-12-12",
+ "generated_at": "2026-12-14T01:06:50+00:00",
+ "as_of": "2026-12-14",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 123,
+ "count": 124,
  "topics": [
   {
    "key": "macro",
@@ -4006,6 +4006,72 @@
    "judge_text": "只比冠軍多一點點，比冠軍好的把握 70.8%（規則要約 97.5%），很可能只是運氣。"
   },
   {
+   "id": "up_volume",
+   "group": "news",
+   "topic": "mood",
+   "name": "山寨幣「成交量多半出現在上漲日」（上漲日成交額占比：成交額加權的市場廣度）",
+   "what": "常聽說「山寨幣大部分的成交量都在上漲日＝資金在進場、會續漲」，或「成交量都在下跌日＝賣壓重、還要跌」（價量關係的老說法，Karpoff 1987 有整理）。用幣安所有流動性夠的幣（含後來下架的）每天的成交額，算有多少比例是在當天上漲的幣上成交，取 10 天平均，和自己過去一年比高低（只用前一天以前的資料）。版本：占比特別高（過熱）時投入減半（主要說法）、占比特別高而冠軍空手時先放一小部分（動能說法）、占比特別低（下跌放量）時減半，以及依占比調整上漲機率。",
+   "why": "2022–23 年選模期間三個版本夏普都比冠軍差（0.36／0.59／0.69 vs 冠軍 0.72），沒有一個合格。2024 年後也沒有任何一個贏過冠軍（0.80／0.79／0.63 vs 0.83），而且成本都較高；上漲機率在選模期間反而變差。占比和之後一週報酬的相關很弱而且是負的，也不能事先預告大漲大跌（以太幣選模期間後半不成立）。所以看到「山寨幣量都在漲的日子」或「量都在跌的日子」這類說法，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-12",
+   "file": "forecast/proposals/proto_up_volume_results.json",
+   "proposal": "forecast/proposals/P-up-volume.md",
+   "variant": "uv_hi_cut",
+   "is_failed": true,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.801,
+    "cagr": 0.1371,
+    "maxdd": -0.169,
+    "brier": 0.25234
+   },
+   "champ_oos": {
+    "sharpe": 0.825,
+    "cagr": 0.1548,
+    "maxdd": -0.1842,
+    "brier": 0.25234
+   },
+   "is_sharpe": 0.362,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.434,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.801（冠軍 0.825）、年化 13.7%（15.5%）、最大跌幅 −16.9%（−18.4%）。",
+   "judge_text": "比冠軍差。"
+  },
+  {
+   "id": "leverage_effect",
+   "group": "news",
+   "topic": "chart",
+   "name": "「跌了之後波動變大」（槓桿效應：當天漲跌和隔天漲跌幅大小的相關）",
+   "what": "股票研究早就發現「價格跌了之後，波動會變大」（槓桿效應，Christie 1982），比特幣也有人量過報酬和波動的關係會變（Bouri、Azzi、Dyhrberg 2017）。用比特幣、以太幣各自最近 180 天「當天漲跌」和「隔天漲跌幅大小」的相關（只用前一天以前的資料），切點用 2022–23 年的最低 20%、最高 20% 固定下來。版本：相關特別低（跌了更晃）時投入減半、相關特別高（漲了才更晃，偏亢奮）時減半。",
+   "why": "2022–23 年選模期間「相關特別低就減半」就比冠軍差（夏普 0.52 vs 0.72）；「相關特別高就減半」選模期間小贏（0.76 vs 0.72），但 2024 年後反而輸（0.69 vs 0.79，比冠軍好的把握只有 7%，門檻 97.5%），也沒贏過單純少放 15%。換成 120 天、250 天或晚一天做，結論一直翻來翻去，沒有穩定訊號。所以看到「跌了之後波動變大、要先減碼」這類說法，不需要因此改變買賣。",
+   "verdict": "沒通過",
+   "registered": false,
+   "tested_on": "2026-12-14",
+   "file": "forecast/proposals/proto_leverage_effect_results.json",
+   "proposal": "forecast/proposals/P-leverage-effect.md",
+   "variant": "lev_hi_cut",
+   "is_failed": false,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.69268,
+    "cagr": 0.12006,
+    "maxdd": -0.18386
+   },
+   "champ_oos": {
+    "sharpe": 0.79399,
+    "cagr": 0.14642,
+    "maxdd": -0.18241
+   },
+   "is_sharpe": 0.75749,
+   "champ_is_sharpe": 0.72265,
+   "p_sharpe_better": 0.069,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.693（冠軍 0.794）、年化 12.0%（14.6%）、最大跌幅 −18.4%（−18.2%）。",
+   "judge_text": "比冠軍差。"
+  },
+  {
    "id": "hl_spread",
    "group": "tweak",
    "topic": "mood",
@@ -4165,41 +4231,6 @@
    "holm_p": 0.66186,
    "result_text": "2024 年起：範圍誤差 0.01973（冠軍 0.01997，越小越好），差 1.2%。只影響範圍的顯示，不影響買賣建議。",
    "judge_text": "小幅改善但不顯著（多重檢定後 p＝0.66），不值得換。"
-  },
-  {
-   "id": "up_volume",
-   "group": "new",
-   "topic": "new",
-   "name": "新測完的候選訊號（白話說明整理中）",
-   "what": "這個候選剛測完，白話說明還沒寫好；下面的數字直接讀自它的結果檔。",
-   "why": "沒有被登記成模型，詳細原因見提案檔",
-   "verdict": "未採用（說明整理中）",
-   "registered": false,
-   "generic": true,
-   "tested_on": "2026-12-12",
-   "file": "forecast/proposals/proto_up_volume_results.json",
-   "proposal": "forecast/proposals/P-up-volume.md",
-   "variant": "uv_hi_cut",
-   "is_failed": true,
-   "kind": "portfolio",
-   "oos": {
-    "sharpe": 0.801,
-    "cagr": 0.1371,
-    "maxdd": -0.169,
-    "brier": 0.25234
-   },
-   "champ_oos": {
-    "sharpe": 0.825,
-    "cagr": 0.1548,
-    "maxdd": -0.1842,
-    "brier": 0.25234
-   },
-   "is_sharpe": 0.362,
-   "champ_is_sharpe": 0.723,
-   "p_sharpe_better": 0.434,
-   "brier_dm_p": null,
-   "result_text": "2024 年起：夏普 0.801（冠軍 0.825）、年化 13.7%（15.5%）、最大跌幅 −16.9%（−18.4%）。",
-   "judge_text": "比冠軍差。"
   }
  ],
  "hold_less": [
@@ -4274,14 +4305,6 @@
  ],
  "earlier_source": "forecast/proposals/P-events-C-rejected.md",
  "missing": [],
- "unlisted": [
-  "leverage_effect",
-  "up_volume"
- ],
- "errors": [
-  {
-   "id": "leverage_effect",
-   "error": "ValueError: max() iterable argument is empty"
-  }
- ]
+ "unlisted": [],
+ "errors": []
 }
