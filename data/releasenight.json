@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T01:10:20Z",
+ "generated_at": "2026-12-14T00:58:25Z",
  "end_arg": null,
  "definition": "night = ln(close at next 00:00 UTC (08:00 Taipei) / last full hour before release); first = +2h from that hour",
  "periods": {
@@ -9,7 +9,7 @@
   ],
   "OOS": [
    "2024-01-01",
-   "2026-12-12 01:00 UTC"
+   "2026-12-14 00:00 UTC"
   ]
  },
  "coins": {
@@ -108,14 +108,14 @@
        "keep_share": 0.8261
       },
       "control": {
-       "n": 1492,
-       "med_abs": 0.00875,
-       "mean_abs": 0.01298,
-       "big_share": 0.0984,
-       "n_first": 9800,
-       "keep_share": 0.7348
+       "n": 1496,
+       "med_abs": 0.00873,
+       "mean_abs": 0.01295,
+       "big_share": 0.0981,
+       "n_first": 9811,
+       "keep_share": 0.734
       },
-      "ratio_mean": 1.397,
+      "ratio_mean": 1.4,
       "p_ratio": 0.024
      },
      "NFP": {
@@ -128,15 +128,15 @@
        "keep_share": 0.6923
       },
       "control": {
-       "n": 1492,
-       "med_abs": 0.00874,
-       "mean_abs": 0.01294,
-       "big_share": 0.0981,
-       "n_first": 10010,
-       "keep_share": 0.7392
+       "n": 1496,
+       "med_abs": 0.00873,
+       "mean_abs": 0.01291,
+       "big_share": 0.0979,
+       "n_first": 10024,
+       "keep_share": 0.7381
       },
-      "ratio_mean": 1.466,
-      "p_ratio": 0.0112
+      "ratio_mean": 1.469,
+      "p_ratio": 0.0104
      },
      "FOMC": {
       "event": {
@@ -148,14 +148,14 @@
        "keep_share": 0.8235
       },
       "control": {
-       "n": 1492,
-       "med_abs": 0.00478,
-       "mean_abs": 0.00716,
-       "big_share": 0.0195,
+       "n": 1496,
+       "med_abs": 0.00481,
+       "mean_abs": 0.00715,
+       "big_share": 0.0194,
        "n_first": 5341,
        "keep_share": 0.8356
       },
-      "ratio_mean": 2.194,
+      "ratio_mean": 2.197,
       "p_ratio": 0.0002
      },
      "ALL": {
@@ -168,14 +168,14 @@
        "keep_share": 0.7727
       },
       "control": {
-       "n": 2984,
+       "n": 2992,
        "med_abs": 0.00741,
-       "mean_abs": 0.01148,
-       "big_share": 0.0781,
-       "n_first": 25151,
-       "keep_share": 0.7579
+       "mean_abs": 0.01146,
+       "big_share": 0.0779,
+       "n_first": 25176,
+       "keep_share": 0.7572
       },
-      "ratio_mean": 1.553,
+      "ratio_mean": 1.556,
       "p_ratio": 0.0002
      }
     }
@@ -322,7 +322,7 @@
        "keep_share": 0.7072
       },
       "ratio_mean": 1.357,
-      "p_ratio": 0.0142
+      "p_ratio": 0.0152
      },
      "NFP": {
       "event": {
@@ -342,7 +342,7 @@
        "keep_share": 0.7065
       },
       "ratio_mean": 1.07,
-      "p_ratio": 0.2973
+      "p_ratio": 0.2999
      },
      "FOMC": {
       "event": {
@@ -382,7 +382,7 @@
        "keep_share": 0.7184
       },
       "ratio_mean": 1.363,
-      "p_ratio": 0.0002
+      "p_ratio": 0.0004
      }
     },
     "OOS": {
@@ -396,15 +396,15 @@
        "keep_share": 0.7667
       },
       "control": {
-       "n": 1492,
-       "med_abs": 0.01145,
-       "mean_abs": 0.01804,
-       "big_share": 0.1781,
-       "n_first": 13338,
-       "keep_share": 0.7096
+       "n": 1496,
+       "med_abs": 0.0114,
+       "mean_abs": 0.018,
+       "big_share": 0.1776,
+       "n_first": 13349,
+       "keep_share": 0.709
       },
-      "ratio_mean": 1.381,
-      "p_ratio": 0.0334
+      "ratio_mean": 1.384,
+      "p_ratio": 0.0342
      },
      "NFP": {
       "event": {
@@ -416,15 +416,15 @@
        "keep_share": 0.64
       },
       "control": {
-       "n": 1492,
-       "med_abs": 0.01145,
-       "mean_abs": 0.01796,
-       "big_share": 0.1769,
-       "n_first": 13482,
-       "keep_share": 0.7129
+       "n": 1496,
+       "med_abs": 0.0114,
+       "mean_abs": 0.01793,
+       "big_share": 0.1765,
+       "n_first": 13496,
+       "keep_share": 0.7121
       },
-      "ratio_mean": 1.371,
-      "p_ratio": 0.0358
+      "ratio_mean": 1.374,
+      "p_ratio": 0.0326
      },
      "FOMC": {
       "event": {
@@ -436,15 +436,15 @@
        "keep_share": 0.9412
       },
       "control": {
-       "n": 1492,
+       "n": 1496,
        "med_abs": 0.0065,
-       "mean_abs": 0.01007,
-       "big_share": 0.0607,
+       "mean_abs": 0.01005,
+       "big_share": 0.0605,
        "n_first": 7010,
        "keep_share": 0.8019
       },
-      "ratio_mean": 1.785,
-      "p_ratio": 0.0072
+      "ratio_mean": 1.788,
+      "p_ratio": 0.0058
      },
      "ALL": {
       "event": {
@@ -456,15 +456,15 @@
        "keep_share": 0.7639
       },
       "control": {
-       "n": 2984,
-       "med_abs": 0.00973,
-       "mean_abs": 0.01598,
-       "big_share": 0.1477,
-       "n_first": 33830,
-       "keep_share": 0.73
+       "n": 2992,
+       "med_abs": 0.00972,
+       "mean_abs": 0.01594,
+       "big_share": 0.1473,
+       "n_first": 33855,
+       "keep_share": 0.7295
       },
-      "ratio_mean": 1.441,
-      "p_ratio": 0.001
+      "ratio_mean": 1.445,
+      "p_ratio": 0.0016
      }
     }
    },
@@ -590,8 +590,8 @@
    }
   }
  },
- "last_close_taipei": "2026-12-12 08:00",
- "as_of": "2026-12-11",
+ "last_close_taipei": "2026-12-14 08:00",
+ "as_of": "2026-12-13",
  "before_latest": {
   "end": "2026-12-10",
   "kind": "CPI",

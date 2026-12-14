@@ -1,10 +1,10 @@
 {
- "as_of": "2026-12-06",
- "generated_at": "2026-12-07T09:01:29+08:00",
+ "as_of": "2026-12-13",
+ "generated_at": "2026-12-14T08:58:46+08:00",
  "fetched_at_utc": {
-  "coinbase": "2026-12-07T01:01:20Z",
-  "bitstamp": "2026-12-07T01:01:25Z",
-  "max": "2026-12-07T01:01:27Z"
+  "coinbase": "2026-12-14T00:58:38Z",
+  "bitstamp": "2026-12-14T00:58:42Z",
+  "max": "2026-12-14T00:58:44Z"
  },
  "sources": {
   "binance": "Binance 現貨 USDT（App 規則使用）",
@@ -17,7 +17,7 @@
   "action": "forecast/run_daily.action_for（加碼／減碼＝與前一天差 ≥ 10 個百分點；否則 ≥ 67% 持有）",
   "periods": [
    "2018-03-05..2023-12-31",
-   "2024-01-01..2026-12-06"
+   "2024-01-01..2026-12-13"
   ],
   "cost": "paper_sim：每次進出 0.15%＋買進 0.27% 台幣溢價，NT$100 萬 BTC/ETH 各半",
   "script": "backtest/fetch_xsrc.py → backtest/xsrc.py"
@@ -26,21 +26,21 @@
   "BTC": {
    "coinbase": {
     "all": {
-     "days": 3199,
+     "days": 3206,
      "first": "2018-03-05",
-     "last": "2026-12-06",
+     "last": "2026-12-13",
      "close_bps_median": 5.2,
-     "close_bps_p95": 60.3,
+     "close_bps_p95": 60.1,
      "close_bps_max": 535.2,
      "state_diff_days": 24,
-     "state_diff_pct": 0.0075,
+     "state_diff_pct": 0.00749,
      "action_diff_days": 47,
-     "action_diff_pct": 0.01469,
-     "level_diff_pct": 0.00594,
+     "action_diff_pct": 0.01466,
+     "level_diff_pct": 0.00593,
      "action_diff_same_state_days": 23,
      "expo_absdiff_mean": 0.0058,
-     "expo_diff_gt5pp_pct": 0.01282,
-     "expo_diff_gt10pp_pct": 0.00813
+     "expo_diff_gt5pp_pct": 0.01279,
+     "expo_diff_gt10pp_pct": 0.00811
     },
     "is": {
      "days": 2128,
@@ -60,17 +60,17 @@
      "expo_diff_gt10pp_pct": 0.01175
     },
     "oos": {
-     "days": 1071,
+     "days": 1078,
      "first": "2024-01-01",
-     "last": "2026-12-06",
-     "close_bps_median": 3.9,
-     "close_bps_p95": 14.9,
+     "last": "2026-12-13",
+     "close_bps_median": 4.0,
+     "close_bps_p95": 15.0,
      "close_bps_max": 27.1,
      "state_diff_days": 1,
      "state_diff_pct": 0.00093,
      "action_diff_days": 13,
-     "action_diff_pct": 0.01214,
-     "level_diff_pct": 0.01027,
+     "action_diff_pct": 0.01206,
+     "level_diff_pct": 0.0102,
      "action_diff_same_state_days": 12,
      "expo_absdiff_mean": 0.0028,
      "expo_diff_gt5pp_pct": 0.00093,
@@ -79,21 +79,21 @@
    },
    "bitstamp": {
     "all": {
-     "days": 3199,
+     "days": 3206,
      "first": "2018-03-05",
-     "last": "2026-12-06",
+     "last": "2026-12-13",
      "close_bps_median": 5.7,
-     "close_bps_p95": 59.7,
+     "close_bps_p95": 59.6,
      "close_bps_max": 551.3,
      "state_diff_days": 22,
-     "state_diff_pct": 0.00688,
+     "state_diff_pct": 0.00686,
      "action_diff_days": 46,
-     "action_diff_pct": 0.01438,
-     "level_diff_pct": 0.00625,
+     "action_diff_pct": 0.01435,
+     "level_diff_pct": 0.00624,
      "action_diff_same_state_days": 24,
      "expo_absdiff_mean": 0.0057,
-     "expo_diff_gt5pp_pct": 0.01219,
-     "expo_diff_gt10pp_pct": 0.0075
+     "expo_diff_gt5pp_pct": 0.01216,
+     "expo_diff_gt10pp_pct": 0.00749
     },
     "is": {
      "days": 2128,
@@ -113,17 +113,17 @@
      "expo_diff_gt10pp_pct": 0.01081
     },
     "oos": {
-     "days": 1071,
+     "days": 1078,
      "first": "2024-01-01",
-     "last": "2026-12-06",
+     "last": "2026-12-13",
      "close_bps_median": 4.1,
      "close_bps_p95": 14.5,
      "close_bps_max": 25.5,
      "state_diff_days": 1,
      "state_diff_pct": 0.00093,
      "action_diff_days": 14,
-     "action_diff_pct": 0.01307,
-     "level_diff_pct": 0.0112,
+     "action_diff_pct": 0.01299,
+     "level_diff_pct": 0.01113,
      "action_diff_same_state_days": 13,
      "expo_absdiff_mean": 0.0028,
      "expo_diff_gt5pp_pct": 0.00093,
@@ -134,21 +134,21 @@
   "ETH": {
    "coinbase": {
     "all": {
-     "days": 3199,
+     "days": 3206,
      "first": "2018-03-05",
-     "last": "2026-12-06",
+     "last": "2026-12-13",
      "close_bps_median": 5.3,
-     "close_bps_p95": 62.9,
+     "close_bps_p95": 62.8,
      "close_bps_max": 514.3,
      "state_diff_days": 7,
-     "state_diff_pct": 0.00219,
+     "state_diff_pct": 0.00218,
      "action_diff_days": 15,
-     "action_diff_pct": 0.00469,
+     "action_diff_pct": 0.00468,
      "level_diff_pct": 0.0025,
      "action_diff_same_state_days": 11,
      "expo_absdiff_mean": 0.0022,
-     "expo_diff_gt5pp_pct": 0.00313,
-     "expo_diff_gt10pp_pct": 0.00188
+     "expo_diff_gt5pp_pct": 0.00312,
+     "expo_diff_gt10pp_pct": 0.00187
     },
     "is": {
      "days": 2128,
@@ -168,17 +168,17 @@
      "expo_diff_gt10pp_pct": 0.00235
     },
     "oos": {
-     "days": 1071,
+     "days": 1078,
      "first": "2024-01-01",
-     "last": "2026-12-06",
+     "last": "2026-12-13",
      "close_bps_median": 3.9,
      "close_bps_p95": 14.6,
      "close_bps_max": 23.8,
      "state_diff_days": 1,
      "state_diff_pct": 0.00093,
      "action_diff_days": 8,
-     "action_diff_pct": 0.00747,
-     "level_diff_pct": 0.0056,
+     "action_diff_pct": 0.00742,
+     "level_diff_pct": 0.00557,
      "action_diff_same_state_days": 7,
      "expo_absdiff_mean": 0.0014,
      "expo_diff_gt5pp_pct": 0.00093,
@@ -187,21 +187,21 @@
    },
    "bitstamp": {
     "all": {
-     "days": 3199,
+     "days": 3206,
      "first": "2018-03-05",
-     "last": "2026-12-06",
+     "last": "2026-12-13",
      "close_bps_median": 6.1,
-     "close_bps_p95": 59.9,
+     "close_bps_p95": 59.6,
      "close_bps_max": 501.0,
      "state_diff_days": 7,
-     "state_diff_pct": 0.00219,
+     "state_diff_pct": 0.00218,
      "action_diff_days": 12,
-     "action_diff_pct": 0.00375,
-     "level_diff_pct": 0.00188,
+     "action_diff_pct": 0.00374,
+     "level_diff_pct": 0.00187,
      "action_diff_same_state_days": 8,
      "expo_absdiff_mean": 0.002,
-     "expo_diff_gt5pp_pct": 0.00313,
-     "expo_diff_gt10pp_pct": 0.00188
+     "expo_diff_gt5pp_pct": 0.00312,
+     "expo_diff_gt10pp_pct": 0.00187
     },
     "is": {
      "days": 2128,
@@ -221,17 +221,17 @@
      "expo_diff_gt10pp_pct": 0.00235
     },
     "oos": {
-     "days": 1071,
+     "days": 1078,
      "first": "2024-01-01",
-     "last": "2026-12-06",
-     "close_bps_median": 4.2,
-     "close_bps_p95": 15.1,
+     "last": "2026-12-13",
+     "close_bps_median": 4.3,
+     "close_bps_p95": 15.0,
      "close_bps_max": 26.9,
      "state_diff_days": 1,
      "state_diff_pct": 0.00093,
      "action_diff_days": 6,
-     "action_diff_pct": 0.0056,
-     "level_diff_pct": 0.00373,
+     "action_diff_pct": 0.00557,
+     "level_diff_pct": 0.00371,
      "action_diff_same_state_days": 5,
      "expo_absdiff_mean": 0.0013,
      "expo_diff_gt5pp_pct": 0.00093,
@@ -301,78 +301,78 @@
   "oos": {
    "binance": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "cagr": 0.1473,
-    "sharpe": 0.796,
+    "end": "2026-12-13",
+    "cagr": 0.1463,
+    "sharpe": 0.794,
     "maxdd": -0.1824,
     "cost_twd": 125363.0,
     "final_twd": 1492144.0
    },
    "coinbase_signal": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "cagr": 0.1409,
-    "sharpe": 0.772,
+    "end": "2026-12-13",
+    "cagr": 0.1399,
+    "sharpe": 0.769,
     "maxdd": -0.1824,
     "cost_twd": 125567.0,
     "final_twd": 1467872.0,
     "daily_ret_corr": 0.9994,
-    "sharpe_diff": -0.0245,
-    "p_better_than_binance": 0.022
+    "sharpe_diff": -0.0244,
+    "p_better_than_binance": 0.019
    },
    "coinbase_both": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "cagr": 0.1393,
-    "sharpe": 0.761,
+    "end": "2026-12-13",
+    "cagr": 0.1383,
+    "sharpe": 0.759,
     "maxdd": -0.1834,
     "cost_twd": 125255.0,
     "final_twd": 1461738.0,
-    "sharpe_diff": -0.0348,
+    "sharpe_diff": -0.0347,
     "p_better_than_binance": 0.0
    },
    "bitstamp_signal": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "cagr": 0.1412,
-    "sharpe": 0.773,
+    "end": "2026-12-13",
+    "cagr": 0.1402,
+    "sharpe": 0.77,
     "maxdd": -0.1824,
     "cost_twd": 125679.0,
     "final_twd": 1469077.0,
     "daily_ret_corr": 0.9994,
     "sharpe_diff": -0.0232,
-    "p_better_than_binance": 0.038
+    "p_better_than_binance": 0.042
    },
    "bitstamp_both": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "cagr": 0.1401,
-    "sharpe": 0.765,
+    "end": "2026-12-13",
+    "cagr": 0.1391,
+    "sharpe": 0.762,
     "maxdd": -0.1832,
     "cost_twd": 125518.0,
     "final_twd": 1464812.0,
-    "sharpe_diff": -0.0313,
-    "p_better_than_binance": 0.002
+    "sharpe_diff": -0.0311,
+    "p_better_than_binance": 0.0
    }
   }
  },
  "headline": {
   "all": {
    "action": {
-    "days": 12796,
+    "days": 12824,
     "diff": 120,
-    "pct": 0.00938,
+    "pct": 0.00936,
     "same_state": 66
    },
    "state": {
-    "days": 12796,
+    "days": 12824,
     "diff": 60,
-    "pct": 0.00469
+    "pct": 0.00468
    },
    "action_any": {
-    "days": 6398,
+    "days": 6412,
     "diff": 66,
-    "pct": 0.01032
+    "pct": 0.01029
    }
   },
   "is": {
@@ -395,20 +395,20 @@
   },
   "oos": {
    "action": {
-    "days": 4284,
+    "days": 4312,
     "diff": 41,
-    "pct": 0.00957,
+    "pct": 0.00951,
     "same_state": 37
    },
    "state": {
-    "days": 4284,
+    "days": 4312,
     "diff": 4,
     "pct": 0.00093
    },
    "action_any": {
-    "days": 2142,
+    "days": 2156,
     "diff": 22,
-    "pct": 0.01027
+    "pct": 0.0102
    }
   }
  },
@@ -418,139 +418,139 @@
  },
  "max": {
   "usdttwd_last": {
-   "date": "2026-12-06",
-   "close": 33.272
+   "date": "2026-12-13",
+   "close": 33.106
   },
   "coins": {
    "BTC": {
-    "basis_days": 3148,
+    "basis_days": 3155,
     "basis_first": "2018-04-25",
     "basis_bps_median": 0.1,
-    "basis_absbps_median": 7.5,
+    "basis_absbps_median": 7.4,
     "basis_absbps_p95": 83.3,
     "basis_365_median": 0.4,
-    "basis_365_absbps_p95": 8.3,
-    "own_chart_days": 3012,
-    "own_chart_state_diff_pct": 0.06275,
-    "own_chart_action_diff_pct": 0.09263,
-    "own_chart_state_diff_oos_pct": 0.0803,
+    "basis_365_absbps_p95": 8.6,
+    "own_chart_days": 3019,
+    "own_chart_state_diff_pct": 0.0626,
+    "own_chart_action_diff_pct": 0.09241,
+    "own_chart_state_diff_oos_pct": 0.07978,
     "flip_usdt": {
-     "f50": 68962.52,
-     "f200": 70728.94,
-     "close": 46428.74
+     "f50": 64097.03,
+     "f200": 69742.12,
+     "close": 47601.21
     },
     "flip_twd_approx": {
-     "f50": 2294521,
-     "f200": 2353293,
-     "close": 1544777
+     "f50": 2121996,
+     "f200": 2308883,
+     "close": 1575886
     },
     "flip_on_max_chart": {
-     "f50": 2268025,
-     "f200": 2275801,
-     "close": 1544895.8
+     "f50": 2112469,
+     "f200": 2247334,
+     "close": 1578031.4
     },
     "max_close": {
-     "date": "2026-12-06",
-     "close": 1544895.8
+     "date": "2026-12-13",
+     "close": 1578031.4
     }
    },
    "ETH": {
-    "basis_days": 3148,
+    "basis_days": 3155,
     "basis_first": "2018-04-25",
     "basis_bps_median": 0.5,
     "basis_absbps_median": 8.2,
-    "basis_absbps_p95": 101.8,
+    "basis_absbps_p95": 101.5,
     "basis_365_median": 0.7,
     "basis_365_absbps_p95": 12.3,
-    "own_chart_days": 3012,
-    "own_chart_state_diff_pct": 0.0332,
-    "own_chart_action_diff_pct": 0.05046,
-    "own_chart_state_diff_oos_pct": 0.03735,
+    "own_chart_days": 3019,
+    "own_chart_state_diff_pct": 0.03312,
+    "own_chart_action_diff_pct": 0.05035,
+    "own_chart_state_diff_oos_pct": 0.03711,
     "flip_usdt": {
-     "f50": 1983.18,
-     "f200": 2079.36,
-     "close": 1431.96
+     "f50": 1848.76,
+     "f200": 2057.78,
+     "close": 1469.86
     },
     "flip_twd_approx": {
-     "f50": 65984,
-     "f200": 69185,
-     "close": 47644
+     "f50": 61205,
+     "f200": 68125,
+     "close": 48661
     },
     "flip_on_max_chart": {
-     "f50": 65222,
-     "f200": 66897,
-     "close": 47665.5
+     "f50": 60935,
+     "f200": 66298,
+     "close": 48668.3
     },
     "max_close": {
-     "date": "2026-12-06",
-     "close": 47665.5
+     "date": "2026-12-13",
+     "close": 48668.3
     }
    }
   },
   "premium": {
-   "last_date": "2026-12-06",
-   "last": 0.01075,
-   "median_30d": 0.00384,
+   "last_date": "2026-12-13",
+   "last": 0.0021,
+   "median_30d": 0.00362,
    "note": "MAX USDT/TWD ÷ Yahoo TWD=X − 1（未除 USDT 美元價；USDT≈1）"
   },
   "staleness": {
    "rate_1d": {
     "median_bps": 16.5,
-    "p95_bps": 88.5
+    "p95_bps": 88.4
    },
    "rate_7d": {
     "median_bps": 43.1,
     "p95_bps": 187.3
    },
    "rate_30d": {
-    "median_bps": 99.3,
-    "p95_bps": 314.3
+    "median_bps": 99.2,
+    "p95_bps": 313.9
    },
    "premium_1d": {
-    "median_bps": 20.5,
-    "p95_bps": 101.6
+    "median_bps": 20.4,
+    "p95_bps": 101.7
    },
    "premium_7d": {
     "median_bps": 34.6,
-    "p95_bps": 171.2
+    "p95_bps": 171.8
    },
    "premium_30d": {
     "median_bps": 41.5,
-    "p95_bps": 197.0
+    "p95_bps": 196.8
    }
   },
   "coingecko": {
-   "first": "2025-12-07",
-   "last": "2026-12-06",
-   "premium_last": 0.00729,
-   "premium_median_30d": 0.00344,
-   "premium_p5_30d": 0.00135,
+   "first": "2025-12-14",
+   "last": "2026-12-13",
+   "premium_last": 0.00182,
+   "premium_median_30d": 0.00327,
+   "premium_p5_30d": 0.00134,
    "premium_p95_30d": 0.00939,
    "eval": {
     "cg_premium_1d": {
      "n": 345,
-     "median_bps": 15.0,
+     "median_bps": 14.7,
      "p95_bps": 59.0
     },
     "stale_rate_1d_same_days": {
      "n": 365,
-     "median_bps": 13.2,
-     "p95_bps": 60.4
+     "median_bps": 13.1,
+     "p95_bps": 61.3
     },
     "cg_premium_7d": {
      "n": 339,
-     "median_bps": 14.7,
-     "p95_bps": 64.6
+     "median_bps": 14.9,
+     "p95_bps": 64.8
     },
     "stale_rate_7d_same_days": {
      "n": 365,
-     "median_bps": 36.7,
-     "p95_bps": 120.5
+     "median_bps": 35.9,
+     "p95_bps": 121.2
     },
     "cg_premium_30d": {
      "n": 316,
-     "median_bps": 15.4,
-     "p95_bps": 56.2
+     "median_bps": 14.9,
+     "p95_bps": 54.0
     },
     "stale_rate_30d_same_days": {
      "n": 365,
@@ -558,9 +558,9 @@
      "p95_bps": 245.6
     }
    },
-   "fetched_at_utc": "2026-12-07T01:01:19Z",
+   "fetched_at_utc": "2026-12-14T00:58:37Z",
    "note": "App 用 CoinGecko 即時 tether→TWD ×（1＋最近 30 天 MAX 溢價中位數）估 MAX 的 USDT/TWD；抓不到才用檔案裡最後一根 MAX 收盤"
   },
-  "fetched_at_utc": "2026-12-07T01:01:28Z"
+  "fetched_at_utc": "2026-12-14T00:58:45Z"
  }
 }

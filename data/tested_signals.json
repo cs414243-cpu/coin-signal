@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-11T08:59:13+00:00",
- "as_of": "2026-12-11",
+ "generated_at": "2026-12-14T00:58:36+00:00",
+ "as_of": "2026-12-12",
  "champion": "trend_vt@1",
  "pass_p": 0.975,
  "oos_period": "2024-01-01 起（選模時沒有看過的期間），BTC＋ETH 合計",
  "source": "forecast/proposals/proto_*_results.json（backtest/tested_signals.py 只讀取）",
- "count": 122,
+ "count": 123,
  "topics": [
   {
    "key": "macro",
@@ -4165,6 +4165,41 @@
    "holm_p": 0.66186,
    "result_text": "2024 年起：範圍誤差 0.01973（冠軍 0.01997，越小越好），差 1.2%。只影響範圍的顯示，不影響買賣建議。",
    "judge_text": "小幅改善但不顯著（多重檢定後 p＝0.66），不值得換。"
+  },
+  {
+   "id": "up_volume",
+   "group": "new",
+   "topic": "new",
+   "name": "新測完的候選訊號（白話說明整理中）",
+   "what": "這個候選剛測完，白話說明還沒寫好；下面的數字直接讀自它的結果檔。",
+   "why": "沒有被登記成模型，詳細原因見提案檔",
+   "verdict": "未採用（說明整理中）",
+   "registered": false,
+   "generic": true,
+   "tested_on": "2026-12-12",
+   "file": "forecast/proposals/proto_up_volume_results.json",
+   "proposal": "forecast/proposals/P-up-volume.md",
+   "variant": "uv_hi_cut",
+   "is_failed": true,
+   "kind": "portfolio",
+   "oos": {
+    "sharpe": 0.801,
+    "cagr": 0.1371,
+    "maxdd": -0.169,
+    "brier": 0.25234
+   },
+   "champ_oos": {
+    "sharpe": 0.825,
+    "cagr": 0.1548,
+    "maxdd": -0.1842,
+    "brier": 0.25234
+   },
+   "is_sharpe": 0.362,
+   "champ_is_sharpe": 0.723,
+   "p_sharpe_better": 0.434,
+   "brier_dm_p": null,
+   "result_text": "2024 年起：夏普 0.801（冠軍 0.825）、年化 13.7%（15.5%）、最大跌幅 −16.9%（−18.4%）。",
+   "judge_text": "比冠軍差。"
   }
  ],
  "hold_less": [
@@ -4239,6 +4274,14 @@
  ],
  "earlier_source": "forecast/proposals/P-events-C-rejected.md",
  "missing": [],
- "unlisted": [],
- "errors": []
+ "unlisted": [
+  "leverage_effect",
+  "up_volume"
+ ],
+ "errors": [
+  {
+   "id": "leverage_effect",
+   "error": "ValueError: max() iterable argument is empty"
+  }
+ ]
 }

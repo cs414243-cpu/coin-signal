@@ -10,16 +10,16 @@
   "tsmom@1",
   "logit@1"
  ],
- "generated_at": "2026-12-07T09:00:53+08:00",
+ "generated_at": "2026-12-14T08:58:03+08:00",
  "last_bar": {
-  "BTC": "2026-12-06",
-  "ETH": "2026-12-06"
+  "BTC": "2026-12-13",
+  "ETH": "2026-12-13"
  },
  "all": {
   "label": "2022 年起",
   "start": "2022-01-01",
-  "end": "2026-11-29",
-  "n_days": 1794,
+  "end": "2026-12-06",
+  "n_days": 1801,
   "long_brier": {
    "trend_vt": 0.2522,
    "baseline": 0.2516,
@@ -32,131 +32,131 @@
   "windows": [
    {
     "days": 1,
-    "n": 1794,
-    "champ_beats_base": 0.495,
+    "n": 1801,
+    "champ_beats_base": 0.4953,
     "tie": 0.0,
-    "best_matches_long": 0.2029,
-    "champ_is_best": 0.1906
+    "best_matches_long": 0.2038,
+    "champ_is_best": 0.1899
    },
    {
     "days": 2,
-    "n": 1793,
-    "champ_beats_base": 0.5209,
+    "n": 1800,
+    "champ_beats_base": 0.5217,
     "tie": 0.0,
-    "best_matches_long": 0.2158,
-    "champ_is_best": 0.1913
+    "best_matches_long": 0.2161,
+    "champ_is_best": 0.1906
    },
    {
     "days": 3,
-    "n": 1792,
-    "champ_beats_base": 0.5195,
+    "n": 1799,
+    "champ_beats_base": 0.5203,
     "tie": 0.0,
-    "best_matches_long": 0.2126,
-    "champ_is_best": 0.2037
+    "best_matches_long": 0.2129,
+    "champ_is_best": 0.2029
    },
    {
     "days": 4,
-    "n": 1791,
-    "champ_beats_base": 0.5271,
+    "n": 1798,
+    "champ_beats_base": 0.5278,
     "tie": 0.0,
-    "best_matches_long": 0.215,
-    "champ_is_best": 0.2066
+    "best_matches_long": 0.2147,
+    "champ_is_best": 0.2058
    },
    {
     "days": 5,
-    "n": 1790,
-    "champ_beats_base": 0.5296,
+    "n": 1797,
+    "champ_beats_base": 0.5309,
     "tie": 0.0,
-    "best_matches_long": 0.2145,
-    "champ_is_best": 0.2168
+    "best_matches_long": 0.2142,
+    "champ_is_best": 0.2159
    },
    {
     "days": 6,
-    "n": 1789,
-    "champ_beats_base": 0.5238,
+    "n": 1796,
+    "champ_beats_base": 0.5251,
     "tie": 0.0,
-    "best_matches_long": 0.223,
-    "champ_is_best": 0.2102
+    "best_matches_long": 0.2222,
+    "champ_is_best": 0.2094
    },
    {
     "days": 7,
-    "n": 1788,
-    "champ_beats_base": 0.5235,
+    "n": 1795,
+    "champ_beats_base": 0.5253,
     "tie": 0.0,
-    "best_matches_long": 0.2226,
-    "champ_is_best": 0.2109
+    "best_matches_long": 0.2217,
+    "champ_is_best": 0.21
    },
    {
     "days": 14,
-    "n": 1781,
-    "champ_beats_base": 0.5126,
+    "n": 1788,
+    "champ_beats_base": 0.5145,
     "tie": 0.0,
-    "best_matches_long": 0.2274,
-    "champ_is_best": 0.2212
+    "best_matches_long": 0.2265,
+    "champ_is_best": 0.2204
    },
    {
     "days": 21,
-    "n": 1774,
-    "champ_beats_base": 0.5023,
+    "n": 1781,
+    "champ_beats_base": 0.5042,
     "tie": 0.0,
-    "best_matches_long": 0.2294,
-    "champ_is_best": 0.2559
+    "best_matches_long": 0.2285,
+    "champ_is_best": 0.2549
    },
    {
     "days": 28,
-    "n": 1767,
-    "champ_beats_base": 0.5133,
+    "n": 1774,
+    "champ_beats_base": 0.5152,
     "tie": 0.0,
-    "best_matches_long": 0.24,
-    "champ_is_best": 0.2671
+    "best_matches_long": 0.239,
+    "champ_is_best": 0.2661
    },
    {
     "days": 42,
-    "n": 1753,
-    "champ_beats_base": 0.4974,
+    "n": 1760,
+    "champ_beats_base": 0.4994,
     "tie": 0.0,
-    "best_matches_long": 0.251,
-    "champ_is_best": 0.3063
+    "best_matches_long": 0.25,
+    "champ_is_best": 0.3051
    },
    {
     "days": 56,
-    "n": 1739,
-    "champ_beats_base": 0.4738,
+    "n": 1746,
+    "champ_beats_base": 0.4759,
     "tie": 0.0,
-    "best_matches_long": 0.2363,
-    "champ_is_best": 0.3163
+    "best_matches_long": 0.2354,
+    "champ_is_best": 0.315
    },
    {
     "days": 84,
-    "n": 1711,
-    "champ_beats_base": 0.4483,
+    "n": 1718,
+    "champ_beats_base": 0.4505,
     "tie": 0.0,
-    "best_matches_long": 0.2519,
-    "champ_is_best": 0.2852
+    "best_matches_long": 0.2509,
+    "champ_is_best": 0.2841
    },
    {
     "days": 182,
-    "n": 1613,
-    "champ_beats_base": 0.3869,
+    "n": 1620,
+    "champ_beats_base": 0.3895,
     "tie": 0.0,
-    "best_matches_long": 0.349,
-    "champ_is_best": 0.2877
+    "best_matches_long": 0.3475,
+    "champ_is_best": 0.2864
    },
    {
     "days": 364,
-    "n": 1431,
-    "champ_beats_base": 0.1223,
+    "n": 1438,
+    "champ_beats_base": 0.1266,
     "tie": 0.0,
-    "best_matches_long": 0.5996,
-    "champ_is_best": 0.116
+    "best_matches_long": 0.5967,
+    "champ_is_best": 0.1168
    }
   ]
  },
  "oos": {
   "label": "2024 年起",
   "start": "2024-01-01",
-  "end": "2026-11-29",
-  "n_days": 1064,
+  "end": "2026-12-06",
+  "n_days": 1071,
   "long_brier": {
    "trend_vt": 0.2523,
    "baseline": 0.2512,
@@ -169,123 +169,123 @@
   "windows": [
    {
     "days": 1,
-    "n": 1064,
-    "champ_beats_base": 0.4915,
+    "n": 1071,
+    "champ_beats_base": 0.4921,
     "tie": 0.0,
-    "best_matches_long": 0.1476,
-    "champ_is_best": 0.1898
+    "best_matches_long": 0.1485,
+    "champ_is_best": 0.1886
    },
    {
     "days": 2,
-    "n": 1063,
-    "champ_beats_base": 0.5099,
+    "n": 1070,
+    "champ_beats_base": 0.5112,
     "tie": 0.0,
-    "best_matches_long": 0.1505,
-    "champ_is_best": 0.1844
+    "best_matches_long": 0.1495,
+    "champ_is_best": 0.1832
    },
    {
     "days": 3,
-    "n": 1062,
-    "champ_beats_base": 0.5113,
+    "n": 1069,
+    "champ_beats_base": 0.5126,
     "tie": 0.0,
-    "best_matches_long": 0.145,
-    "champ_is_best": 0.1996
+    "best_matches_long": 0.1441,
+    "champ_is_best": 0.1983
    },
    {
     "days": 4,
-    "n": 1061,
-    "champ_beats_base": 0.5146,
+    "n": 1068,
+    "champ_beats_base": 0.5159,
     "tie": 0.0,
-    "best_matches_long": 0.1404,
-    "champ_is_best": 0.2026
+    "best_matches_long": 0.1395,
+    "champ_is_best": 0.2013
    },
    {
     "days": 5,
-    "n": 1060,
-    "champ_beats_base": 0.5198,
+    "n": 1067,
+    "champ_beats_base": 0.522,
     "tie": 0.0,
-    "best_matches_long": 0.1349,
-    "champ_is_best": 0.2075
+    "best_matches_long": 0.134,
+    "champ_is_best": 0.2062
    },
    {
     "days": 6,
-    "n": 1059,
-    "champ_beats_base": 0.5137,
+    "n": 1066,
+    "champ_beats_base": 0.5159,
     "tie": 0.0,
     "best_matches_long": 0.1341,
-    "champ_is_best": 0.204
+    "champ_is_best": 0.2026
    },
    {
     "days": 7,
-    "n": 1058,
-    "champ_beats_base": 0.5104,
+    "n": 1065,
+    "champ_beats_base": 0.5136,
     "tie": 0.0,
-    "best_matches_long": 0.1465,
-    "champ_is_best": 0.1975
+    "best_matches_long": 0.1474,
+    "champ_is_best": 0.1962
    },
    {
     "days": 14,
-    "n": 1051,
-    "champ_beats_base": 0.4891,
+    "n": 1058,
+    "champ_beats_base": 0.4924,
     "tie": 0.0,
-    "best_matches_long": 0.1722,
-    "champ_is_best": 0.2017
+    "best_matches_long": 0.1777,
+    "champ_is_best": 0.2004
    },
    {
     "days": 21,
-    "n": 1044,
-    "champ_beats_base": 0.4866,
+    "n": 1051,
+    "champ_beats_base": 0.49,
     "tie": 0.0,
-    "best_matches_long": 0.1868,
-    "champ_is_best": 0.2088
+    "best_matches_long": 0.1922,
+    "champ_is_best": 0.2074
    },
    {
     "days": 28,
-    "n": 1037,
-    "champ_beats_base": 0.4889,
+    "n": 1044,
+    "champ_beats_base": 0.4923,
     "tie": 0.0,
-    "best_matches_long": 0.2122,
-    "champ_is_best": 0.2189
+    "best_matches_long": 0.2174,
+    "champ_is_best": 0.2174
    },
    {
     "days": 42,
-    "n": 1023,
-    "champ_beats_base": 0.4575,
+    "n": 1030,
+    "champ_beats_base": 0.4612,
     "tie": 0.0,
-    "best_matches_long": 0.1779,
-    "champ_is_best": 0.2336
+    "best_matches_long": 0.1835,
+    "champ_is_best": 0.232
    },
    {
     "days": 56,
-    "n": 1009,
-    "champ_beats_base": 0.439,
+    "n": 1016,
+    "champ_beats_base": 0.4429,
     "tie": 0.0,
-    "best_matches_long": 0.1774,
-    "champ_is_best": 0.2408
+    "best_matches_long": 0.1831,
+    "champ_is_best": 0.2392
    },
    {
     "days": 84,
-    "n": 981,
-    "champ_beats_base": 0.4067,
+    "n": 988,
+    "champ_beats_base": 0.4109,
     "tie": 0.0,
-    "best_matches_long": 0.2508,
-    "champ_is_best": 0.2039
+    "best_matches_long": 0.2561,
+    "champ_is_best": 0.2024
    },
    {
     "days": 182,
-    "n": 883,
-    "champ_beats_base": 0.3114,
+    "n": 890,
+    "champ_beats_base": 0.3169,
     "tie": 0.0,
-    "best_matches_long": 0.3749,
-    "champ_is_best": 0.1472
+    "best_matches_long": 0.3798,
+    "champ_is_best": 0.1461
    },
    {
     "days": 364,
-    "n": 701,
-    "champ_beats_base": 0.1213,
+    "n": 708,
+    "champ_beats_base": 0.1299,
     "tie": 0.0,
-    "best_matches_long": 0.4394,
-    "champ_is_best": 0.1084
+    "best_matches_long": 0.4421,
+    "champ_is_best": 0.1102
    }
   ]
  }

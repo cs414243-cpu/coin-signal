@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-07T09:01:01+08:00",
+ "generated_at": "2026-12-14T08:58:13+08:00",
  "source": "backtest/prem_wait.py (pre-registered docstring); premium = refresh_twcost.load_panel().max_prem; champion = flip_stats.frame",
  "model": "trend_vt@1",
  "as_of": "2026-12-04",
- "end_arg": "2026-12-06",
+ "end_arg": "2026-12-13",
  "is_only": false,
  "oos_start": "2024-01-01",
  "k": 3,

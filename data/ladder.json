@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-06",
+ "as_of": "2026-12-13",
  "moves": [
   -0.1,
   -0.05,
@@ -13,58 +13,58 @@
  "source": "backtest/price_ladder.py (Binance closed daily bars; frozen trend_vt@1 formula)",
  "coins": {
   "BTC": {
-   "last_date": "2026-12-06",
-   "last_close": 46428.74,
+   "last_date": "2026-12-13",
+   "last_close": 47601.21,
    "flips": {
-    "50": 68962.5204,
-    "200": 70728.9407
+    "50": 64097.0341,
+    "200": 69742.1247
    },
    "ladder": [
     {
      "move": -0.1,
-     "price": 41785.866,
+     "price": 42841.089,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": -0.05,
-     "price": 44107.303,
+     "price": 45221.1495,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": -0.02,
-     "price": 45500.1652,
+     "price": 46649.1858,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.0,
-     "price": 46428.74,
+     "price": 47601.21,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.02,
-     "price": 47357.3148,
+     "price": 48553.2342,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.05,
-     "price": 48750.177,
+     "price": 49981.2705,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.1,
-     "price": 51071.614,
+     "price": 52361.331,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
@@ -82,18 +82,18 @@
      "ge10": 0.0142
     },
     "oos": {
-     "n": 1436,
+     "n": 1443,
      "le10": 0.0021,
-     "le5": 0.023,
+     "le5": 0.0236,
      "le2": 0.1448,
-     "flat2": 0.6992,
-     "ge2": 0.156,
-     "ge5": 0.0327,
+     "flat2": 0.6985,
+     "ge2": 0.1566,
+     "ge5": 0.0333,
      "ge10": 0.0028
     }
    },
    "parity": {
-    "n": 3199,
+    "n": 3206,
     "max_abs_diff": 1.4988010832439613e-14
    },
    "oos_vol_dip": {
@@ -101,63 +101,63 @@
     "share": 1.0
    },
    "oos_small_move_changes": {
-    "n": 1436,
-    "share": 0.2242
+    "n": 1443,
+    "share": 0.2231
    }
   },
   "ETH": {
-   "last_date": "2026-12-06",
-   "last_close": 1431.96,
+   "last_date": "2026-12-13",
+   "last_close": 1469.86,
    "flips": {
-    "50": 1983.182,
-    "200": 2079.3615
+    "50": 1848.7559,
+    "200": 2057.7766
    },
    "ladder": [
     {
      "move": -0.1,
-     "price": 1288.764,
+     "price": 1322.874,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": -0.05,
-     "price": 1360.362,
+     "price": 1396.367,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": -0.02,
-     "price": 1403.3208,
+     "price": 1440.4628,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.0,
-     "price": 1431.96,
+     "price": 1469.86,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.02,
-     "price": 1460.5992,
+     "price": 1499.2572,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.05,
-     "price": 1503.558,
+     "price": 1543.353,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
     },
     {
      "move": 0.1,
-     "price": 1575.156,
+     "price": 1616.846,
      "trend3": 0.0,
      "exposure": 0.0,
      "level": "out"
@@ -175,18 +175,18 @@
      "ge10": 0.0284
     },
     "oos": {
-     "n": 1436,
-     "le10": 0.0063,
-     "le5": 0.0487,
-     "le2": 0.2061,
-     "flat2": 0.5877,
-     "ge2": 0.2061,
-     "ge5": 0.0606,
+     "n": 1443,
+     "le10": 0.0062,
+     "le5": 0.0485,
+     "le2": 0.2058,
+     "flat2": 0.5884,
+     "ge2": 0.2058,
+     "ge5": 0.061,
      "ge10": 0.0111
     }
    },
    "parity": {
-    "n": 3199,
+    "n": 3206,
     "max_abs_diff": 1.9872992140790302e-14
    },
    "oos_vol_dip": {
@@ -194,8 +194,8 @@
     "share": 1.0
    },
    "oos_small_move_changes": {
-    "n": 1436,
-    "share": 0.1184
+    "n": 1443,
+    "share": 0.1178
    }
   }
  }

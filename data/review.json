@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T08:55:35+08:00",
+ "generated_at": "2026-12-14T08:51:29+08:00",
  "review": {
-  "date": "2026-12-07",
-  "file": "review-2026-12-07.md",
+  "date": "2026-12-14",
+  "file": "review-2026-12-14.md",
   "dry_run": false,
   "champion": "trend_vt@1",
   "k": 4,
@@ -19,17 +19,17 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 25, 'ETH': 25}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2680 vs 冠軍 0.2582，P(較好)=0.000（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2639 vs 冠軍 0.2564，P(較好)=0.000（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -7.07 vs 冠軍 -3.43，P(較好)=0.004（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -5.28 vs 冠軍 -3.04，P(較好)=0.054（門檻 0.975）"
      },
      {
       "name": "live_dd",
@@ -39,7 +39,7 @@
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2516 vs 0.2522；夏普 0.13 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2516 vs 0.2522；夏普 0.14 vs 0.78（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
@@ -55,17 +55,17 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 25, 'ETH': 25}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2951 vs 冠軍 0.2582，P(較好)=0.003（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2803 vs 冠軍 0.2564，P(較好)=0.184（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -6.83 vs 冠軍 -3.43，P(較好)=0.007（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -4.88 vs 冠軍 -3.04，P(較好)=0.081（門檻 0.975）"
      },
      {
       "name": "live_dd",
@@ -75,7 +75,7 @@
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2573 vs 0.2522；夏普 -0.27 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2573 vs 0.2522；夏普 -0.24 vs 0.78（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
@@ -91,17 +91,17 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 25, 'ETH': 25}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2562 vs 冠軍 0.2582，P(較好)=0.663（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2559 vs 冠軍 0.2564，P(較好)=0.397（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -7.48 vs 冠軍 -3.43，P(較好)=0.045（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -6.56 vs 冠軍 -3.04，P(較好)=0.014（門檻 0.975）"
      },
      {
       "name": "live_dd",
@@ -111,7 +111,7 @@
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2527 vs 0.2522；夏普 0.38 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2527 vs 0.2522；夏普 0.38 vs 0.78（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
@@ -127,17 +127,17 @@
      {
       "name": "live_8_weeks",
       "passed": false,
-      "detail": "已評分且可配對的天數 {'BTC': 18, 'ETH': 18}（每個幣需 ≥ 56）"
+      "detail": "已評分且可配對的天數 {'BTC': 25, 'ETH': 25}（每個幣需 ≥ 56）"
      },
      {
       "name": "live_brier_better",
       "passed": false,
-      "detail": "Brier 挑戰者 0.2428 vs 冠軍 0.2582，P(較好)=1.000（門檻 0.975）"
+      "detail": "Brier 挑戰者 0.2446 vs 冠軍 0.2564，P(較好)=1.000（門檻 0.975）"
      },
      {
       "name": "live_sharpe_better",
       "passed": false,
-      "detail": "虛擬投資夏普 挑戰者 -8.37 vs 冠軍 -3.43，P(較好)=0.002（門檻 0.975）"
+      "detail": "虛擬投資夏普 挑戰者 -6.74 vs 冠軍 -3.04，P(較好)=0.013（門檻 0.975）"
      },
      {
       "name": "live_dd",
@@ -147,7 +147,7 @@
      {
       "name": "wf_not_worse",
       "passed": false,
-      "detail": "回測 Brier 0.2517 vs 0.2522；夏普 0.04 vs 0.79（Brier 最多差 0.002、夏普最多差 0.1）"
+      "detail": "回測 Brier 0.2517 vs 0.2522；夏普 0.04 vs 0.78（Brier 最多差 0.002、夏普最多差 0.1）"
      },
      {
       "name": "wf_dd",
@@ -157,7 +157,7 @@
     ]
    }
   ],
-  "written_at": "2026-12-07T08:55+08:00"
+  "written_at": "2026-12-14T08:51+08:00"
  },
  "champion_now": "trend_vt@1",
  "champion_name": "趨勢＋波動調整（v2/v3 的規則）",
@@ -185,33 +185,33 @@
  },
  "live": {
   "first_asof": "2026-11-10",
-  "days_logged": 25,
+  "days_logged": 32,
   "scored": {
    "baseline@1": {
-    "BTC": 18,
-    "ETH": 18
+    "BTC": 25,
+    "ETH": 25
    },
    "trend_vt@1": {
-    "BTC": 18,
-    "ETH": 18
+    "BTC": 25,
+    "ETH": 25
    },
    "knn@1": {
-    "BTC": 18,
-    "ETH": 18
+    "BTC": 25,
+    "ETH": 25
    },
    "tsmom@1": {
-    "BTC": 18,
-    "ETH": 18
+    "BTC": 25,
+    "ETH": 25
    },
    "logit@1": {
-    "BTC": 18,
-    "ETH": 18
+    "BTC": 25,
+    "ETH": 25
    }
   },
-  "scored_total": 180,
+  "scored_total": 250,
   "last_needed_asof": "2027-01-04",
   "scored_by": "2027-01-11",
   "earliest_change_review": "2027-01-18"
  },
- "next_review": "2026-12-14"
+ "next_review": "2026-12-21"
 }

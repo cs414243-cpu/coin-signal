@@ -75,54 +75,54 @@
    },
    "oos": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "n_days": 1071,
+    "end": "2026-12-13",
+    "n_days": 1078,
     "n_big": 18,
     "n_up": 12,
     "n_down": 6,
-    "base": 0.0168,
+    "base": 0.0167,
     "clues": {
      "finding": {
-      "n_on": 42,
-      "on_share": 0.0392,
+      "n_on": 45,
+      "on_share": 0.0417,
       "recall": 0.1111,
-      "precision": 0.0476,
-      "lift": 2.8333
+      "precision": 0.0444,
+      "lift": 2.6617
      },
      "prev_flag": {
       "n_on": 52,
-      "on_share": 0.0486,
+      "on_share": 0.0482,
       "recall": 0.2222,
       "precision": 0.0769,
-      "lift": 4.5769
+      "lift": 4.6068
      },
      "macro_day": {
-      "n_on": 91,
-      "on_share": 0.085,
+      "n_on": 93,
+      "on_share": 0.0863,
       "recall": 0.1667,
-      "precision": 0.033,
-      "lift": 1.9615
+      "precision": 0.0323,
+      "lift": 1.9319
      },
      "vol_top": {
-      "n_on": 388,
-      "on_share": 0.3623,
+      "n_on": 395,
+      "on_share": 0.3664,
       "recall": 0.6667,
-      "precision": 0.0309,
-      "lift": 1.8402
+      "precision": 0.0304,
+      "lift": 1.8194
      },
      "any": {
-      "n_on": 961,
-      "on_share": 0.8973,
+      "n_on": 968,
+      "on_share": 0.898,
       "recall": 1.0,
-      "precision": 0.0187,
-      "lift": 1.1145
+      "precision": 0.0186,
+      "lift": 1.1136
      }
     },
     "no_warning_share": 0.1667,
     "expo": {
      "down_mean": 0.2338,
      "up_mean": 0.3869,
-     "all_mean": 0.4222,
+     "all_mean": 0.4195,
      "down_zero_share": 0.5
     }
    },
@@ -187,54 +187,54 @@
    },
    "oos": {
     "start": "2024-01-01",
-    "end": "2026-12-06",
-    "n_days": 1071,
+    "end": "2026-12-13",
+    "n_days": 1078,
     "n_big": 27,
     "n_up": 17,
     "n_down": 10,
-    "base": 0.0252,
+    "base": 0.025,
     "clues": {
      "finding": {
       "n_on": 75,
-      "on_share": 0.07,
+      "on_share": 0.0696,
       "recall": 0.1111,
       "precision": 0.04,
-      "lift": 1.5867
+      "lift": 1.597
      },
      "prev_flag": {
       "n_on": 43,
-      "on_share": 0.0401,
+      "on_share": 0.0399,
       "recall": 0.1481,
       "precision": 0.093,
-      "lift": 3.6899
+      "lift": 3.714
      },
      "macro_day": {
-      "n_on": 91,
-      "on_share": 0.085,
+      "n_on": 93,
+      "on_share": 0.0863,
       "recall": 0.1111,
-      "precision": 0.033,
-      "lift": 1.3077
+      "precision": 0.0323,
+      "lift": 1.2879
      },
      "vol_top": {
-      "n_on": 413,
-      "on_share": 0.3856,
+      "n_on": 420,
+      "on_share": 0.3896,
       "recall": 0.5185,
-      "precision": 0.0339,
-      "lift": 1.3446
+      "precision": 0.0333,
+      "lift": 1.3309
      },
      "any": {
-      "n_on": 925,
-      "on_share": 0.8637,
+      "n_on": 932,
+      "on_share": 0.8646,
       "recall": 0.8889,
-      "precision": 0.0259,
-      "lift": 1.0292
+      "precision": 0.0258,
+      "lift": 1.0281
      }
     },
     "no_warning_share": 0.3704,
     "expo": {
      "down_mean": 0.0795,
      "up_mean": 0.2122,
-     "all_mean": 0.2438,
+     "all_mean": 0.2422,
      "down_zero_share": 0.8
     }
    },
@@ -249,14 +249,12 @@
    "expo": 0.0,
    "on": [
     "etf_out",
-    "y10_up",
     "fng_fear",
     "stable_shrink",
     "vol_top"
    ],
    "on_zh": [
     "ETF 近 3 個交易日淨流出 < 歷史 10 分位",
-    "美債 10 年殖利率 5 日升 ≥ 20bp",
     "恐懼貪婪 ≤ 20（極度恐懼）",
     "穩定幣總量 7 日減少",
     "最近 30 天波動在過去一年的前三分之一"
@@ -473,6 +471,6 @@
    ]
   }
  ],
- "as_of": "2026-12-06",
- "generated_at": "2026-12-07T09:00:55+08:00"
+ "as_of": "2026-12-13",
+ "generated_at": "2026-12-14T08:58:05+08:00"
 }

@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-07T01:00:30Z",
+ "generated_at": "2026-12-14T00:57:37Z",
  "source": "冠軍 trend_vt@1 逐日重做的建議比例（forecast/reports/walkforward，凍結程式碼、每天只用當天以前的資料）＋Binance 現貨日K（只用已收完的）＋paper_sim 成本",
  "model": "trend_vt@1",
  "as_of": "2026-12-06",
- "end_arg": "2026-12-06",
+ "end_arg": "2026-12-13",
  "is_only": false,
  "is_period": [
   "2022-01-01",
