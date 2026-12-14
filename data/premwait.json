@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-14T08:58:13+08:00",
+ "generated_at": "2026-12-14T16:44:51+08:00",
  "source": "backtest/prem_wait.py (pre-registered docstring); premium = refresh_twcost.load_panel().max_prem; champion = flip_stats.frame",
  "model": "trend_vt@1",
- "as_of": "2026-12-04",
+ "as_of": "2026-12-11",
  "end_arg": "2026-12-13",
  "is_only": false,
  "oos_start": "2024-01-01",
@@ -86,67 +86,67 @@
   },
   "oos": {
    "q95": {
-    "n_high": 29,
+    "n_high": 30,
     "n_episodes": 18,
     "k1": {
-     "n": 28,
-     "mean": 0.00325,
+     "n": 30,
+     "mean": 0.00318,
      "median": 0.00258,
-     "share_pos": 0.92857
+     "share_pos": 0.93333
     },
     "k3": {
-     "n": 28,
-     "mean": 0.00546,
-     "median": 0.00477,
-     "share_pos": 0.96429
+     "n": 30,
+     "mean": 0.00535,
+     "median": 0.00425,
+     "share_pos": 0.96667
     },
     "k5": {
-     "n": 28,
-     "mean": 0.00513,
-     "median": 0.00378,
+     "n": 29,
+     "mean": 0.00507,
+     "median": 0.00377,
      "share_pos": 1.0
     }
    },
    "q80": {
-    "n_high": 111,
+    "n_high": 112,
     "n_episodes": 26,
     "k1": {
-     "n": 110,
-     "mean": 0.00127,
+     "n": 112,
+     "mean": 0.00128,
      "median": 0.00132,
-     "share_pos": 0.74545
+     "share_pos": 0.75
     },
     "k3": {
-     "n": 109,
-     "mean": 0.00234,
+     "n": 112,
+     "mean": 0.00236,
      "median": 0.00191,
-     "share_pos": 0.84404
+     "share_pos": 0.84821
     },
     "k5": {
-     "n": 109,
-     "mean": 0.00227,
-     "median": 0.00195,
-     "share_pos": 0.83486
+     "n": 111,
+     "mean": 0.00228,
+     "median": 0.00202,
+     "share_pos": 0.83784
     }
    },
    "all": {
     "k1": {
-     "n": 715,
-     "mean": -0.0,
+     "n": 720,
+     "mean": 0.0,
      "median": -1e-05,
-     "share_pos": 0.4965
+     "share_pos": 0.49722
     },
     "k3": {
-     "n": 713,
-     "mean": 0.0,
+     "n": 718,
+     "mean": 1e-05,
      "median": 4e-05,
-     "share_pos": 0.50631
+     "share_pos": 0.50696
     },
     "k5": {
-     "n": 711,
+     "n": 716,
      "mean": 1e-05,
      "median": -1e-05,
-     "share_pos": 0.49789
+     "share_pos": 0.49721
     }
    }
   }
@@ -249,16 +249,16 @@
    },
    "oos": {
     "falls": true,
-    "net": -0.02025
+    "net": -0.02036
    }
   },
   "overall": "unclear"
  },
  "latest": {
-  "date": "2026-12-04",
-  "prem": 0.00695,
-  "q95": 0.00481,
-  "high": true
+  "date": "2026-12-11",
+  "prem": 0.0036,
+  "q95": 0.00506,
+  "high": false
  },
  "entries": [
   {
