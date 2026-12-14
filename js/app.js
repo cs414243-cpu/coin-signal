@@ -227,7 +227,7 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v152';   // v152: 修正 12/14 週檢 13 張卡（含 USDT 溢價）被舊資料算到的問題，重算到 12/14 早上 8 點收盤；首頁、建議不變
+const VERSION = 'v153';   // v153: 首頁「什麼時候會變」先留位置（正在用最新收盤計算…），每天第一次打開不再把整頁往下推；建議、數字不變
 // was: const VERSION = 'v151';   // v151: 進階「試過但沒通過的訊號」補 P-up-volume（山寨幣上漲日成交額占比）和 P-leverage-effect（槓桿效應）兩列的白話說明（原本是「說明整理中」或根本沒出現）；首頁、建議不變
 // was: const VERSION = 'v149';   // v149: 進階「幾點動手」用同一套事先登記的做法重算到 12/13 早上 8 點收盤（含 12/3、12/4 大跌），結論沒變（同一天內差別沒有證明、拖到隔天明顯較差）；首頁、建議不變
 // was: const VERSION = 'v148';   // v148: 進階「換個收盤時間還靈嗎」用同一套事先登記的做法重算到 12/12 早上 8 點收盤（含 12/3、12/4 大跌），排名和結論都沒變；首頁、建議不變
@@ -1263,10 +1263,19 @@ function heroTrigs() {
   else if (saved?.asof && saved.asof === asof && saved.lines) { for (const c of ['BTC', 'ETH']) o[c] = typeof saved.lines[c] === 'string' ? saved.lines[c] : ''; }
   return o;
 }
-function heroTrigHtml() { if (bnStale()) return ''; try { return NM.heroBlock(heroTrigs()); } catch { return ''; } }   // stale forecast: no trigger (same as the tiles)
+// v153: while 進階 is still loading the daily bars and no line is known for this forecast date yet, keep the box's place
+// (NM.heroWait, min-height = its last real height on this phone) instead of inserting ~170 px later; after the bars arrive
+// (or fail) pxUpdate → heroTrigUpdate replaces it with the line or with nothing.
+function trigH() { try { return Number(localStorage.getItem(NM.TRIG_H_KEY)) || NaN; } catch { return NaN; } }
+function heroTrigHtml() {
+  if (bnStale()) return '';   // stale forecast: no trigger (same as the tiles)
+  try { const h = NM.heroBlock(heroTrigs()); return h || (ADV === 'loading' ? NM.heroWait(trigH()) : ''); } catch { return ''; }
+}
 function heroTrigUpdate() {
   const w = document.getElementById('hero-trig'); if (!w) return;
-  const h = heroTrigHtml(); if (w.innerHTML !== h) w.innerHTML = h;
+  const h = heroTrigHtml(); if (w.innerHTML !== h) { w.innerHTML = h; NM.applyWait(w); }
+  const b = w.querySelector('#hero-trig-box:not([data-wait])');
+  if (b) { const px = Math.round(b.getBoundingClientRect().height); if (px >= 40 && px <= 600) { try { localStorage.setItem(NM.TRIG_H_KEY, String(px)); } catch { /* storage blocked */ } } }
 }
 // v123: the top of the page. One big line, one coloured tile per coin (the Binance verbs), then the live price.
 function heroCard() {
@@ -1580,7 +1589,7 @@ async function render(force = false) {
       const [lv, tb] = await Promise.allSettled([PF.LIVE, PF.TBAND]);
       if (lv.status === 'fulfilled' && lv.value) {
         LIVE = lv.value; if (tb.status === 'fulfilled' && tb.value) TBAND = tb.value;
-        try { el.innerHTML = heroCard() + binanceCard() + '<p class="loading">其他內容載入中…</p>'; bnWire(); } catch {}
+        try { el.innerHTML = heroCard() + binanceCard() + '<p class="loading">其他內容載入中…</p>'; NM.applyWait(el); bnWire(); } catch {}
       }
     }
   }
@@ -1674,6 +1683,7 @@ async function render(force = false) {
       <nav class="tabs" role="tablist"><button role="tab" data-coin="BTC" aria-selected="${coin === 'BTC'}">BTC</button><button role="tab" data-coin="ETH" aria-selected="${coin === 'ETH'}">ETH</button></nav>
       <div id="adv-body"><p class="loading">載入行情中…</p></div>
     </details>`;
+  NM.applyWait(el);   // v153
   $('#adv').addEventListener('toggle', e => localStorage.setItem('adv-open', e.target.open ? '1' : '0'));
   bnWire();   // v121
   updateOuts();

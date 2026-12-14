@@ -25,6 +25,17 @@ export function trigBlock(lines) {
 export function savedTrig(storage, asof) {
   try { const s = JSON.parse(storage.getItem('cs-v124-trig') || 'null'); return s?.asof && s.asof === asof && s.lines ? trigBlock(s.lines) : ''; } catch { return ''; }
 }
+// v153: placeholder while the day's 「什麼時候會變」 line is not known yet (new forecast date, phone's daily bars still loading).
+// min-height = the real box's last height on this phone (localStorage 'cs-v153-trigh', saved by app.js), so the box does not
+// push the page down ~170 px when the line arrives. Shows no number. Same markup as nextmove.js heroWait (tests/v153.test.mjs).
+export function trigWait(h) {
+  const mh = Number.isFinite(h) && h >= 40 && h <= 600 ? ` data-minh="${Math.round(h)}"` : '';   // CSP style-src 'self': no style="" in markup; applied by applyWait
+  return `<div class="hero-trig ht-wait" id="hero-trig-box" data-wait="1"${mh}><p class="ht-h">什麼時候會變（只看早上 8 點收盤，盤中碰到不算）</p><p class="ht-row ht-wait-row">正在用最新收盤計算…</p></div>`;
+}
+export function applyWait(root) {   // set the placeholder's min-height from data-minh through the CSSOM (allowed by the page's CSP)
+  try { const b = root?.querySelector?.('#hero-trig-box[data-minh]'); if (b) b.style.minHeight = b.dataset.minh + 'px'; } catch { /* optional */ }
+}
+export function savedH(storage) { try { return Number(storage.getItem('cs-v153-trigh')) || NaN; } catch { return NaN; } }
 export async function draw(BN, TB, TR, PX, live, tband, doc = document, storage = localStorage, now = Date.now()) {
   const el = doc.getElementById('content');
   if (!el || doc.getElementById('today') || !live?.coins) return false;   // the full page is already there (reopen from the phone's copy)
@@ -35,7 +46,8 @@ export async function draw(BN, TB, TR, PX, live, tband, doc = document, storage 
   const recs = {}; for (const c of ['BTC', 'ETH']) { const f = live.coins[c]; if (f) recs[c] = `${f.action_zh} ${Math.round(f.exposure * 100)}%`; }
   const label = closeLabel(any);
   let px = ''; try { px = PX.stripHtml({ last: PX.load(storage), lastTry: null, closes: { BTC: live.coins.BTC?.price_usd ?? null, ETH: live.coins.ETH?.price_usd ?? null }, closeLabel: label, now }); } catch { px = ''; }
-  el.innerHTML = `<section class="card hero lite" id="today">${BN.heroHtml({ plans, stale, recs, label })}<div id="px-wrap">${px}</div><div id="hero-trig">${stale ? '' : savedTrig(storage, any.asof)}</div><p class="small muted lite-note">其他內容載入中…</p></section>`;
+  el.innerHTML = `<section class="card hero lite" id="today">${BN.heroHtml({ plans, stale, recs, label })}<div id="px-wrap">${px}</div><div id="hero-trig">${stale ? '' : (savedTrig(storage, any.asof) || trigWait(savedH(storage)))}</div><p class="small muted lite-note">其他內容載入中…</p></section>`;
+  applyWait(el);
   return true;
 }
 // The rest of the app (js/app.js + its ~85 modules, preloaded from <template id="later">) is started right after the two fetches above, so

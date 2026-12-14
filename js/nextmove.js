@@ -107,6 +107,17 @@ export function heroBlock(lines) {
   const rows = ['BTC', 'ETH'].filter(c => lines?.[c]).map(c => `<p class="ht-row" data-trig="${c}"><span class="ht-coin">${c}</span>${esc(lines[c])}</p>`).join('');
   return rows ? `<div class="hero-trig" id="hero-trig-box"><p class="ht-h">什麼時候會變（只看早上 8 點收盤，盤中碰到不算）</p>${rows}</div>` : '';
 }
+// v153: placeholder while the day's 「什麼時候會變」 line is not known yet (new forecast date, phone's daily bars still loading).
+// min-height = the real box's last height on this phone (localStorage 'cs-v153-trigh', saved by app.js), so the box does not
+// push the page down ~170 px when the line arrives. Shows no number. Same markup in first.js trigWait (tests/v153.test.mjs).
+export const TRIG_H_KEY = 'cs-v153-trigh';
+export function heroWait(h) {
+  const mh = Number.isFinite(h) && h >= 40 && h <= 600 ? ` data-minh="${Math.round(h)}"` : '';   // CSP style-src 'self': no style="" in markup; applied by applyWait
+  return `<div class="hero-trig ht-wait" id="hero-trig-box" data-wait="1"${mh}><p class="ht-h">什麼時候會變（只看早上 8 點收盤，盤中碰到不算）</p><p class="ht-row ht-wait-row">正在用最新收盤計算…</p></div>`;
+}
+export function applyWait(root) {   // set the placeholder's min-height from data-minh through the CSSOM (allowed by the page's CSP)
+  try { const b = root?.querySelector?.('#hero-trig-box[data-minh]'); if (b) b.style.minHeight = b.dataset.minh + 'px'; } catch { /* optional */ }
+}
 /** v31: how much the suggestion becomes after the flip, in the same words as the top card's 「建議：」 line.
  *  v40: nextExpo = frozen rule with the next close just past the line (flips.ruleAfter) = the v39 ladder's flip row;
  *  backtest/flip_share_exact.py: within 5 points of the real share on 97% of 431 one-step flips (old today's-vol estimate

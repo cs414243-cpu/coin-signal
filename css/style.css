@@ -253,3 +253,4 @@ html[data-text] .num{overflow-wrap:anywhere}
 .hero-trig .ht-h{margin:0 0 4px;font-size:.8667rem;color:var(--mut)}
 .hero-trig .ht-row{margin:4px 0 0;font-size:.9333rem;line-height:1.45;color:#cfd7e6}
 .hero-trig .ht-coin{font-weight:700;margin-right:.5em}
+.hero-trig .ht-wait-row{color:var(--mut)}
