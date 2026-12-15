@@ -68,6 +68,7 @@ export async function fetchLive({ fetchImpl = globalThis.fetch, ref = null, now 
   return { status: 'error', errors, at: now() };
 }
 
+// v154: the 'saved' status (reopen; the fresh price comes about a second later) is a plain short line, not a warning box (the box made the strip 17 px taller, then it shrank)
 /** What to show. last = last good quote (from this session or saved), lastTry = result of the latest attempt. */
 export function state(last, lastTry, now) {
   if (!last?.prices) return lastTry?.status === 'error' ? 'fail' : 'loading';
@@ -90,12 +91,18 @@ const hms = t => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hou
 const fmtP = (c, p) => p.toLocaleString('en-US', { maximumFractionDigits: c === 'BTC' ? 0 : 2, minimumFractionDigits: c === 'BTC' ? 0 : 2 });
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
+const noteHtml = (closes, closeLabel) => `<p class="px-note small muted">漲跌是和${esc(closeLabel || '早上 8 點收盤')}比（${COINS.map(c => closes?.[c] ? `${c} ${fmtP(c, closes[c])}` : '').filter(Boolean).join('、')}）。</p>`;
 /** The price strip HTML. closes = {BTC, ETH} 08:00 close (USD≈USDT), closeLabel e.g. 「12/5 早上 8 點收盤」. */
 export function stripHtml({ last, lastTry, closes, closeLabel, now }) {
   const st = state(last, lastTry, now);
   const head = '<p class="px-head">現在價格<span class="px-ref">只供參考，建議看早上 8 點收盤</span></p>';
-  if (st === 'loading') return `<div class="px" id="px" data-px-state="loading">${head}<p class="px-status small muted">讀取即時價格中…</p></div>`;
-  if (st === 'fail') return `<div class="px" id="px" data-px-state="fail">${head}<p class="px-status small warn">抓不到即時價格（網路或交易所暫時沒回應），20 秒後再試。建議本身不受影響。</p></div>`;
+  // v154: the loading strip has the same rows and lines as the loaded one (price shown as —, no number), so the page below
+  // does not jump ~120 px when the price arrives (measured on the live page, iPhone 390 px, first open: 57 → 175 px).
+  const waitRows = COINS.map(c => `<div class="px-row px-wait" data-coin="${c}"><span class="px-coin">${c}</span><span class="px-val">—</span></div>`).join('');
+  if (st === 'loading') return `<div class="px" id="px" data-px-state="loading">${head}${waitRows}
+    <p class="px-status small muted">讀取即時價格中…</p>
+    ${noteHtml(closes, closeLabel)}</div>`;
+  if (st === 'fail') return `<div class="px" id="px" data-px-state="fail">${head}${waitRows}<p class="px-status small warn">抓不到即時價格（網路或交易所暫時沒回應），20 秒後再試。建議本身不受影響。</p>${noteHtml(closes, closeLabel)}</div>`;   // v154: same rows as loading (no shrink when the first try fails)
   const unit = last.quote === 'USDT' ? 'USDT' : '美元';
   const rows = COINS.map(c => {
     const p = last.prices[c], ch = vsClose(p, closes?.[c]);
@@ -106,10 +113,10 @@ export function stripHtml({ last, lastTry, closes, closeLabel, now }) {
   }).join('');
   const src = `${esc(last.source || '')}${last.quote === 'USDT' ? '' : '，美元報價'}`;
   const when = { ok: `更新於 ${hms(last.at)}（${src}）`, stale: `更新於 ${hms(last.at)}（${src}），可能不是最新`,
-    saved: `上次 ${hms(last.at)} 的價格（${src}），正在更新…`, 'failed-old': `更新失敗，顯示 ${hms(last.at)} 的價格（${src}）` }[st];
+    saved: `上次 ${hms(last.at)}（${src}），更新中…`, 'failed-old': `更新失敗，顯示 ${hms(last.at)} 的價格（${src}）` }[st];
   return `<div class="px" id="px" data-px-state="${st}">${head}${rows}
-    <p class="px-status small ${st === 'ok' ? 'muted' : 'warn'}">${when}</p>
-    <p class="px-note small muted">漲跌是和${esc(closeLabel || '早上 8 點收盤')}比（${COINS.map(c => closes?.[c] ? `${c} ${fmtP(c, closes[c])}` : '').filter(Boolean).join('、')}）。</p></div>`;
+    <p class="px-status small ${st === 'ok' || st === 'saved' ? 'muted' : 'warn'}">${when}</p>
+    ${noteHtml(closes, closeLabel)}</div>`;
 }
 
 /** Refresh loop: every REFRESH_MS while visible, paused when hidden, immediate refresh when shown again. Returns stop(). */

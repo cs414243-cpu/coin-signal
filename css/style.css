@@ -38,6 +38,9 @@ td.sig{color:var(--up);font-weight:700}td.nsig{color:var(--mut)}
 details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 summary{cursor:pointer;color:var(--blue);font-size:0.9rem;font-weight:600}
 .loading{text-align:center;color:var(--mut);padding:40px 0}
+/* v154: until the page is drawn, keep the footer below the screen (it jumped from y≈196 to below the fold on every open), and no top margin on the 載入中 line (the page moved up 15 px) */
+main{min-height:100vh}
+#content>.loading:first-child{margin-top:0}
 .foot{max-width:720px;margin:0 auto;padding:6px 16px calc(env(safe-area-inset-bottom) + 24px);font-size:0.8333rem;color:#c6cddb}
 .foot strong{color:var(--warn)}
 .nowrap{white-space:nowrap}
@@ -223,6 +226,7 @@ html[data-text] .num{overflow-wrap:anywhere}
 .px-val { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .px-unit { font-size: .8rem; opacity: .7; }
 .px-chg { font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.px-wait .px-val { opacity: .45; }
 .px-chg.up { color: #3ecf8e; } .px-chg.down { color: #ff6b6b; } .px-chg.flat { opacity: .75; }
 .px-status, .px-note { margin: .3rem 0 0; }
 .px-cross { margin: .4rem 0 0; color: #ffcc66; }
