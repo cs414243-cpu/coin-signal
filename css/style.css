@@ -258,3 +258,5 @@ html[data-text] .num{overflow-wrap:anywhere}
 .hero-trig .ht-row{margin:4px 0 0;font-size:.9333rem;line-height:1.45;color:#cfd7e6}
 .hero-trig .ht-coin{font-weight:700;margin-right:.5em}
 .hero-trig .ht-wait-row{color:var(--mut)}
+/* first visit ever: hidden filler that keeps the place of the two real rows (first.js trigWait / nextmove.js heroWait) */
+.hero-trig .ht-hold{visibility:hidden;-webkit-user-select:none;user-select:none}

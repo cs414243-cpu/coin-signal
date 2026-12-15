@@ -111,9 +111,16 @@ export function heroBlock(lines) {
 // min-height = the real box's last height on this phone (localStorage 'cs-v153-trigh', saved by app.js), so the box does not
 // push the page down ~170 px when the line arrives. Shows no number. Same markup in first.js trigWait (tests/v153.test.mjs).
 export const TRIG_H_KEY = 'cs-v153-trigh';
+// First visit ever (no saved height on this phone yet): the placeholder used to be one short row (about 60 px) and the real
+// box about 166 px, so the page still moved down about 100 px once. Now the placeholder holds the place of two rows the
+// length of a usual line (HOLD_EM full-width characters each, hidden by CSS .ht-hold: nothing of it is shown or read
+// aloud, and it holds no number). Being text, it wraps like the real line on any screen width and text size. With a saved height nothing changes.
+// Same constants in first.js trigWait (tests/trigwait_first.test.mjs compares the two).
+export const HOLD = '\u53e3', HOLD_EM = 48;   // 口: a plain full-width character (1 em wide, can wrap after every one)
 export function heroWait(h) {
   const mh = Number.isFinite(h) && h >= 40 && h <= 600 ? ` data-minh="${Math.round(h)}"` : '';   // CSP style-src 'self': no style="" in markup; applied by applyWait
-  return `<div class="hero-trig ht-wait" id="hero-trig-box" data-wait="1"${mh}><p class="ht-h">什麼時候會變（只看早上 8 點收盤，盤中碰到不算）</p><p class="ht-row ht-wait-row">正在用最新收盤計算…</p></div>`;
+  const hold = mh ? ['', ''] : [`<span class="ht-hold" aria-hidden="true">${HOLD.repeat(HOLD_EM - 10)}</span>`, `<p class="ht-row ht-hold" aria-hidden="true">${HOLD.repeat(HOLD_EM)}</p>`];
+  return `<div class="hero-trig ht-wait" id="hero-trig-box" data-wait="1"${mh}><p class="ht-h">什麼時候會變（只看早上 8 點收盤，盤中碰到不算）</p><p class="ht-row ht-wait-row">正在用最新收盤計算…${hold[0]}</p>${hold[1]}</div>`;
 }
 export function applyWait(root) {   // set the placeholder's min-height from data-minh through the CSSOM (allowed by the page's CSP)
   try { const b = root?.querySelector?.('#hero-trig-box[data-minh]'); if (b) b.style.minHeight = b.dataset.minh + 'px'; } catch { /* optional */ }
