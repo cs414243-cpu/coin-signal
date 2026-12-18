@@ -1,4 +1,4 @@
-{"generated":"2026-12-17T00:33:25Z","files":{
+{"generated":"2026-12-18T00:41:20Z","files":{
 "data/backtest.json":"761a28d82fa2a58b29732b22adab3a1ff68ff5b1709921461b0675353bb9a33a",
 "data/bandnoise.json":"9768d03c2d54e4a1b83e8f241e5012264ef5fd13002cc35ebfd60be1d5fb2441",
 "data/bigclues.json":"d94cd30e4299ce1aef06793a514178fb4eed879b655d39990885cc5006761730",
@@ -17,7 +17,7 @@
 "data/dipstop.json":"23115a9cfb12a5082ed89acd8dc977c903929e58dbcf8404de9b74c2bcfac6b6",
 "data/earlyentry.json":"44ce88e68e38286ef3cde44155c0a620dbb87edb0818834ef1f1a793bfc1b4a2",
 "data/etfroute.json":"277aab7718f38b2c5344dd265c07274804990b0770e2ba2f0beb10970b86a3f2",
-"data/events.json":"238717ed50dd9bdaa6b477eb107a6bcd765b3ab67820e42cb3b55cc896999c86",
+"data/events.json":"4100487bc3ba7b78ea75df9dd184f1dff351be3db7e3c6e21396da0ce5977ac1",
 "data/eventwait.json":"6ea5e3346a7d43cb7cc748e8786d497deecc54e497af69751953433ae50f55d8",
 "data/execlag.json":"6098b90666fb2fd7dc058176a896962b96d3d8597700b865cc7f07516c431ca0",
 "data/flipdrift.json":"d8dc62729ede451d90c7db696331be68d06a4dc5001924b726b92aaeeba7ac85",
@@ -30,7 +30,7 @@
 "data/ladder.json":"3d4fb258bf7d97aad3cbc4a5810b34c9bee9ed99f14fa74e6e842a882b7dd1b2",
 "data/lateentry.json":"7d80de4eeac450711de15e9c30ba3d63a1e5eb97568acf798dae07e6f46e5dd7",
 "data/limitorder.json":"9330fd2e0cdcb1309b209a0f5d0e8c2d0edf6bdcdc9f59b778e215a04d41dac6",
-"data/live.json":"1e0a1eaf6dc36b7b2e4a9ba251156b9cb16991fef46028b8f2b3f154f1aaec17",
+"data/live.json":"3ec0c3e258b38130ed8f9a06d1dc3d9fb3f90efddbf1e1f746d03ff0ed04b91b",
 "data/longflat.json":"ab078218115978ec8cae9cf0d61c3036da51037b855c879bfef5a7830291464f",
 "data/movewarn.json":"691bb26323a492258fc8fabbf7b2fb8c51d8545079f90914667d5371d449c4ab",
 "data/moveweeks.json":"7afdb38cab688dbe69a1efd4ae668120bcfe40f1826fcdc9da35aba92b364988",
@@ -51,7 +51,7 @@
 "data/review.json":"40a34b092d4725cee9c25b3951018b767706016ae4ef8418d5d272e7b81ebf3d",
 "data/sameavg.json":"7146c27203b96c20d09fc123cc9e3e10eb592490c4ddf65304bbe0cba7dd34dc",
 "data/scorenoise.json":"4bd3ac3dd31a8c4ed70f73e427a3c454d8c51163fd8981bd8d89df4bd912edcd",
-"data/signal.ics":"786345293edcfc6d033b68d7233abe4e2a3fd33c2b9a34b94eb13ad2bf95c8bb",
+"data/signal.ics":"3f42d87fc94bcaede049bcffcf49304a7927a176d8cfad1f58805a69c252f323",
 "data/sizeup.json":"3e00e7d0e26137a5575dd58714f397a5761396fbabdc38378219cd536304167c",
 "data/spells.json":"58d51b509db0f35903ee711b7d3457016ead4e83a74b6cd32cd793635ffc769c",
 "data/splitexit.json":"346e56f65ee943a4505e2b71f7452d2073abf25d7b47ab11478d4f80eb977c25",
@@ -62,7 +62,7 @@
 "data/tested_signals.json":"ef79d5f7d2a11bc2b08c9f492464e1f245279975307735ecc39b37d18ec9b98a",
 "data/tradeband.json":"b2f87a574a999a0db6fa363c2f53e3bb89ccbb44496e328339e6819ff8ee33ad",
 "data/trips.json":"309318eec28fcf4752cbb939004afbea21e5c94d28df8998ad6c4ee9adcfec0f",
-"data/trust.json":"20f1544c0de8020cf6da923287a234a0dc4b488e2e5e070715df356cf515ceb5",
+"data/trust.json":"0de7af62639c95926e92e5d7641a4a879a31d7ecf7756e5a3240170611c4baf2",
 "data/twdview.json":"589d1545c1f57f5c678ef27060115f1fb139957553ca8c39d2cfba39f8438186",
 "data/underwater.json":"d44bfbb9fbad33c0974687378bced302da875a387081645a4a9042d910f3ce36",
 "data/usdtpark.json":"d9c214d52adb7a5f6ec34f667884929db3e387cab51897c25d834522b22d2b3e",
@@ -71,8 +71,8 @@
 "data/xsrc.json":"41a674d7b5c22163123378212d9e76a1bb7d558b97105e2b8053fa853b495307",
 "data/years.json":"dfee563b32e5aeed51750391ac46d4e9e553a91120bcf52dbe63398315cfacf0",
 "ledger/events.jsonl":"1b1663c1117d0552f073dcfc5cc632e0dbef73db4b6cf26dfdb740f7eb1264ab",
-"ledger/forecasts.jsonl":"2f693f71686980c03e83c1627cfe596d2cffed781ad3357d2a1b30364d9aa1e3",
-"ledger/paper.jsonl":"305d5e45603d9de4be1e71fb896c9ce38e94d4e54a7cee387b541a815f363f3e",
+"ledger/forecasts.jsonl":"e0454a0309b48cd751de9faefb411049185fbe4e497389808da28128b7666f11",
+"ledger/paper.jsonl":"a1a74918aa53d33273c2e7b7d9441278db7c48baa3f1be71e9f2ea5b72ecf0a2",
 "ledger/registry.json":"70ee4b5032d5c532649c8e9968318cd568fbc6adb7b172557f9c5ac7ee6c7b50",
-"ledger/scores.jsonl":"36c8d47ac241cfec5ff7d99d1a9985fef036d4a4e1badb6e4c3454a0f259d00c"
+"ledger/scores.jsonl":"75ecc46ab5f6db32ca6acd54a969c856b20f12cf0c068fd6f12df79b82eccc7b"
 }}
