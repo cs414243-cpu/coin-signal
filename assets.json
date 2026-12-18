@@ -1,4 +1,4 @@
-{"version":"v158-2026-12-18","files":{
+{"version":"v159-2026-12-18","files":{
 "css/style.css":"26eeae17ab936b6f796afac6964ed8cb2b119d9eeb10441dfb84066da2e63158",
 "icons/apple-touch-icon.png":"307e31feeedf683ab1f3e226dca28bf7e3d63d3b5ada5cbd3cfe2cf9afb24a76",
 "icons/icon-192.png":"e653915b736041a191717e16fb91c443febc1feb30539905d3830b7302a43293",
@@ -7,7 +7,7 @@
 "index.html":"263add58bac27d4cc3e57968eb71bca4a0346ec55c6d8e333ddaf641d133cb79",
 "js/advgroups.js":"feaad151fb867297e82c7743f12cf7300df5b6a629d5279855618cb898f7000f",
 "js/answers.js":"f141a05afd6ca2c5a8b004fce08b1ccf874657f8dc18677dac923a740cc7d1ca",
-"js/app.js":"5fea258c0585ecfe274c3def94bcb0aa6d7fb14e083e7233ccb98514696b5402",
+"js/app.js":"bce9370a4b68816a7d5dac266a46e456ee5cb6bdb490793994c99d8d68d7db4d",
 "js/backup.js":"1a9433d4f0b22e7488bc7ac714d73c4903f8fccd5e9033e1d3935182cd228453",
 "js/bandregime.js":"715a046156d3639288307fb82e9d39079991b09f098477ad2204c043314ea0a7",
 "js/bigclues.js":"c585790fc35f3aee06b031f8f60e4741ed310589968732fc02c66024bb68da8a",

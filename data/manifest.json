@@ -1,4 +1,4 @@
-{"generated":"2026-12-18T00:46:30Z","files":{
+{"generated":"2026-12-18T04:35:59Z","files":{
 "data/backtest.json":"761a28d82fa2a58b29732b22adab3a1ff68ff5b1709921461b0675353bb9a33a",
 "data/bandnoise.json":"9768d03c2d54e4a1b83e8f241e5012264ef5fd13002cc35ebfd60be1d5fb2441",
 "data/bigclues.json":"d94cd30e4299ce1aef06793a514178fb4eed879b655d39990885cc5006761730",
@@ -59,7 +59,7 @@
 "data/stockweek.json":"cf9e297a2016df4a133c65256898b354e9055ce3b15df6bb3c99cff639dda97f",
 "data/takeprofit.json":"aeb485003fef10e3eb43442ab6a795a1410643d51d9606b9c17ea82aaea35875",
 "data/taxdrag.json":"dfd913933a2f407e425d7d433f9fc061533fb609d90486eb72253a41e35c596f",
-"data/tested_signals.json":"ef79d5f7d2a11bc2b08c9f492464e1f245279975307735ecc39b37d18ec9b98a",
+"data/tested_signals.json":"e9a5d69d32938e4292842cafd467925bdbc52860fe9352a139088e7495475b6f",
 "data/tradeband.json":"b2f87a574a999a0db6fa363c2f53e3bb89ccbb44496e328339e6819ff8ee33ad",
 "data/trips.json":"309318eec28fcf4752cbb939004afbea21e5c94d28df8998ad6c4ee9adcfec0f",
 "data/trust.json":"0de7af62639c95926e92e5d7641a4a879a31d7ecf7756e5a3240170611c4baf2",
