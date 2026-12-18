@@ -1,4 +1,4 @@
-{"generated":"2026-12-18T00:41:20Z","files":{
+{"generated":"2026-12-18T00:46:30Z","files":{
 "data/backtest.json":"761a28d82fa2a58b29732b22adab3a1ff68ff5b1709921461b0675353bb9a33a",
 "data/bandnoise.json":"9768d03c2d54e4a1b83e8f241e5012264ef5fd13002cc35ebfd60be1d5fb2441",
 "data/bigclues.json":"d94cd30e4299ce1aef06793a514178fb4eed879b655d39990885cc5006761730",
@@ -17,7 +17,7 @@
 "data/dipstop.json":"23115a9cfb12a5082ed89acd8dc977c903929e58dbcf8404de9b74c2bcfac6b6",
 "data/earlyentry.json":"44ce88e68e38286ef3cde44155c0a620dbb87edb0818834ef1f1a793bfc1b4a2",
 "data/etfroute.json":"277aab7718f38b2c5344dd265c07274804990b0770e2ba2f0beb10970b86a3f2",
-"data/events.json":"4100487bc3ba7b78ea75df9dd184f1dff351be3db7e3c6e21396da0ce5977ac1",
+"data/events.json":"c0402312b28b6344eb91af0a38137d4c29706359c4d6ec3cf37c6fadcabc3414",
 "data/eventwait.json":"6ea5e3346a7d43cb7cc748e8786d497deecc54e497af69751953433ae50f55d8",
 "data/execlag.json":"6098b90666fb2fd7dc058176a896962b96d3d8597700b865cc7f07516c431ca0",
 "data/flipdrift.json":"d8dc62729ede451d90c7db696331be68d06a4dc5001924b726b92aaeeba7ac85",
