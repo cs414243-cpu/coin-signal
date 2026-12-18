@@ -227,7 +227,7 @@ async function loadLive(sym, force) {
 }
 
 // ======================= v2: decision layer =======================
-const VERSION = 'v157';   // v157: Duet 第 2 項 data/manifest.json：打開時只問一個資料清單，清單說沒變的資料檔不再逐一詢問；預測面向 F1–F8 只加研究腳本與週報參考段落（F7 會把缺漏日補記成只增不改的帳本事件）；建議、數字、畫面不變
+const VERSION = 'v158';   // v158: 首頁不再等 backtest／decision／dca（只給進階用）；這三個檔任何一個讀不到時，首頁照常顯示，只有進階顯示讀不到
 // was: const VERSION = 'v156';   // v156: Duet 第 1 項：升版增量更新（只下載有變的檔，其餘沿用手機上的快取；任何意外退回整包下載）。 v155: Duet 兩個小 patch：Android 主畫面圖示（maskable）放進離線快取；第一次打開時「什麼時候會變」先留好兩行位置（隱藏填充字），不再把下面往下推約 100 px；建議、數字不變
 // was: const VERSION = 'v154';   // v154: 首頁價格列讀取中先留好兩行位置、開啟時頁尾不再跳動（版面不跳）；建議、數字不變
 // was: const VERSION = 'v153';   // v153: 首頁「什麼時候會變」先留位置（正在用最新收盤計算…），每天第一次打開不再把整頁往下推；建議、數字不變
@@ -1596,12 +1596,18 @@ async function render(force = false) {
       }
     }
   }
-  try {
-    if (btP) [BT, DEC, DCA] = await btP;
-    if (!BT || !DEC || !DCA) [BT, DEC, DCA] = await Promise.all(['backtest', 'decision', 'dca'].map(n => fetch(`data/${n}.json`).then(r => r.json())));
-  } catch (e) {
-    el.innerHTML = `<section class="card"><p class="warn">⚠️ ${esc(e.message || e)}</p><p class="small">請確認網路後按右上角 ↻ 重試。</p></section>`; return;
-  }
+  // v158 (Duet item 3): backtest.json / decision.json / dca.json are only used by the advanced cards (plus a few optional homepage
+  // lines when the user typed holdings or a Binance amount). Before, the homepage waited for them (backtest.json is the largest
+  // data file), and if any of the three failed the whole page became an error card. Now they load alongside, the homepage is
+  // drawn without waiting for them, and a failure only degrades the advanced section (see advFilesReady).
+  const advFilesReady = (async () => {
+    try {
+      if (btP) [BT, DEC, DCA] = await btP;
+      if (!BT || !DEC || !DCA) [BT, DEC, DCA] = await Promise.all(['backtest', 'decision', 'dca'].map(n => fetch(`data/${n}.json`).then(r => r.json())));
+      return !!(BT && DEC && DCA);
+    } catch { return false; }
+  })();
+  const advPending = !BT || !DEC || !DCA;   // v158: true when this render started without the advanced-only files
   try { LIVE = await PF.LIVE; } catch { LIVE = LIVE || null; OFFINFO = { saved: true, at: null }; }   // v41 (v119: started in PF above)
   try { EV = await PF.EV || EV; } catch { EV = EV || null; }
   try { OUTC = await PF.OUTC || OUTC; } catch { OUTC = OUTC || null; }
@@ -1690,11 +1696,25 @@ async function render(force = false) {
   $('#adv').addEventListener('toggle', e => localStorage.setItem('adv-open', e.target.open ? '1' : '0'));
   bnWire();   // v121
   updateOuts();
+  if (advPending) advFillLater(advFilesReady);   // v158: homepage lines that use decision.json are filled in when it arrives
   $('#meta').textContent = `版本 ${VERSION}${LIVE ? `｜預測 ${LIVE.coins.BTC?.asof || ''}｜冠軍模型 ${LIVE.champion.key}` : ''}`;
   devCheck();
   await bkEnv();   // v84: ask once to keep this phone's data (persistent storage) before the 進階 cards render
+  await advFilesReady;   // v158: the advanced section waits for its own files; the homepage above is already drawn
   await renderAdv(force);
   pxUpdate();   // v122: 進階 loaded the daily bars → the flip-price lines next to the live price can be computed now
+}
+// v158: the homepage no longer waits for decision.json. Lines that use it (the Binance plan's minimum trade size, the money
+// line and the plan under 「什麼時候會變」 when holdings are set) are redrawn once it has arrived — unless the user is typing in
+// the Binance inputs right now (their own input handler redraws the plan) or a newer render replaced the homepage.
+function advFillLater(ready) {
+  const out = $('#bn-out');
+  ready.then(ok => {
+    if (!ok || !DEC || !out || out !== $('#bn-out') || !LIVE) return;
+    const a = document.activeElement;
+    if (!(a && a.dataset && a.dataset.bn)) { try { BNIN = BN.loadInputs(localStorage); out.innerHTML = BN.resultHtml(bnPlans(), bnStale(), bnRecs()); } catch {} }
+    try { updateOuts(); } catch {}
+  });
 }
 // v9: re-verify the published ledger chain on this phone (once per render); refresh the top line and the 進階 card
 async function devCheck() {
